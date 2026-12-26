@@ -26,13 +26,13 @@
     },
     "ridge_only": {
       "log_loss": 0.62399,
-      "brier": 0.21736,
+      "brier": 0.21735,
       "accuracy": 0.6473,
       "margin_mae": 9.929
     },
     "huber_only": {
       "log_loss": 0.62335,
-      "brier": 0.21702,
+      "brier": 0.21701,
       "accuracy": 0.6489,
       "margin_mae": 9.939
     },
