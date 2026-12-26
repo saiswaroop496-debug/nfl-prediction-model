@@ -37,6 +37,50 @@ ALL_TEAMS: tuple[str, ...] = (
     "NYJ", "PHI", "PIT", "SEA", "SF", "TB", "TEN", "WAS",
 )
 
+TEAM_FULL_NAMES: dict[str, str] = {
+    "ARI": "Arizona Cardinals",
+    "ATL": "Atlanta Falcons",
+    "BAL": "Baltimore Ravens",
+    "BUF": "Buffalo Bills",
+    "CAR": "Carolina Panthers",
+    "CHI": "Chicago Bears",
+    "CIN": "Cincinnati Bengals",
+    "CLE": "Cleveland Browns",
+    "DAL": "Dallas Cowboys",
+    "DEN": "Denver Broncos",
+    "DET": "Detroit Lions",
+    "GB": "Green Bay Packers",
+    "HOU": "Houston Texans",
+    "IND": "Indianapolis Colts",
+    "JAX": "Jacksonville Jaguars",
+    "KC": "Kansas City Chiefs",
+    "LAC": "Los Angeles Chargers",
+    "LAR": "Los Angeles Rams",
+    "LV": "Las Vegas Raiders",
+    "MIA": "Miami Dolphins",
+    "MIN": "Minnesota Vikings",
+    "NE": "New England Patriots",
+    "NO": "New Orleans Saints",
+    "NYG": "New York Giants",
+    "NYJ": "New York Jets",
+    "PHI": "Philadelphia Eagles",
+    "PIT": "Pittsburgh Steelers",
+    "SEA": "Seattle Seahawks",
+    "SF": "San Francisco 49ers",
+    "TB": "Tampa Bay Buccaneers",
+    "TEN": "Tennessee Titans",
+    "WAS": "Washington Commanders",
+}
+
+
+def full_team_name(code: str | None) -> str:
+    if code is None:
+        return ""
+    norm = normalize_team(code)
+    if norm and norm in TEAM_FULL_NAMES:
+        return TEAM_FULL_NAMES[norm]
+    return str(code)
+
 DOME_ROOFS: frozenset[str] = frozenset({"dome", "closed", "retractable"})
 
 # Home stadium coordinates (lat, lon, utc_offset_std, elevation_ft) for travel & altitude modeling

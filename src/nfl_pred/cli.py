@@ -312,6 +312,7 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
             "season": int(row["season"]),
             "week": int(row["week"]),
             "gameday": str(row["gameday"])[:10],
+            "gametime": None if pd.isna(row.get("gametime")) else str(row.get("gametime"))[:5],
             "away_team": str(row["away_team"]),
             "home_team": str(row["home_team"]),
             "away_qb_id": row["away_qb_id"],
@@ -395,6 +396,8 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
         console.print("[yellow]Stage 3 skipped (player feature store not found in data/external_lake).[/yellow]")
 
     audit_res = run_six_gate_audit()
+    rl_sim_path = REPORTS_DIR / "self_improving_bankroll_simulation.json"
+    rl_sim_summary = json.loads(rl_sim_path.read_text(encoding="utf-8")) if rl_sim_path.exists() else None
     report_path = render_html_report(
         records,
         backtest_summary,
@@ -403,6 +406,7 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
         audit_res,
         player_summary=player_summary,
         player_projections=player_projs,
+        rl_sim_summary=rl_sim_summary,
     )
     clv_path = append_clv_log(records)
     clv_summary = compute_line_movement_and_clv()

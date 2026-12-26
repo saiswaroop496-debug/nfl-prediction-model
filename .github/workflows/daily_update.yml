@@ -2,7 +2,9 @@ name: Daily NFL Data Sync, Predictions & Pages Deploy
 
 on:
   schedule:
-    # Runs daily at 11:00 UTC (6:00 AM US Eastern / 4:30 PM IST)
+    # Runs twice daily at 00:30 UTC (6:00 AM IST) and 11:00 UTC (4:30 PM IST)
+    # Retrains on newly settled matches between game days and refreshes daily predictions
+    - cron: "30 0 * * *"
     - cron: "0 11 * * *"
   workflow_dispatch:
 
@@ -31,11 +33,12 @@ jobs:
       - name: Set up Python & install dependencies
         run: uv sync
 
-      - name: Sync latest NFL data, odds, backtest, and predictions
+      - name: Sync latest NFL data, odds, backtest, RL agent, and predictions
         run: |
           uv run nfl-pred sync --force
           uv run nfl-pred snapshot-odds || true
           uv run nfl-pred backtest
+          uv run python src/nfl_pred/self_improving_simulation.py --bankroll 1000.0 --start-year 2026 --mode closing --max-disagreement 2.5 --max-ev 0.10 --flat-staking
           uv run nfl-pred predict
 
       - name: Prepare static site in docs/

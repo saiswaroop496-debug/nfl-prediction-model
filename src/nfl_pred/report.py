@@ -6,10 +6,20 @@ import html
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from nfl_pred.config import DATA_DIR, REPORTS_DIR, ensure_dirs
+from nfl_pred.config import DATA_DIR, REPORTS_DIR, ensure_dirs, full_team_name
+from nfl_pred.risk import (
+    calc_spread_cover_probs,
+    calc_total_cover_probs,
+    expected_value_and_kelly,
+    format_sportsbook_spread,
+)
+
+IST_TZ = ZoneInfo("Asia/Kolkata")
+ET_TZ = ZoneInfo("America/New_York")
 
 
 def append_clv_log(predictions: list[dict]) -> Path:
@@ -51,6 +61,80 @@ def _fmt_spread(val: float | None, home_team: str) -> str:
     return f"{home_team} -{val:.1f}" if val >= 0 else f"{home_team} +{abs(val):.1f}"
 
 
+def _to_ist_kickoff(gameday: str | None, gametime: str | None) -> tuple[str, str, str]:
+    """Convert US Eastern gameday+gametime to IST (date_iso, display_str, sort_key)."""
+    if not gameday:
+        return "TBD", "TBD IST", "9999-99-99 99:99"
+    day_str = str(gameday)[:10]
+    time_str = str(gametime)[:5] if gametime and str(gametime).strip() not in ("", "None", "nan") else "13:00"
+    try:
+        dt_et = datetime.strptime(f"{day_str} {time_str}", "%Y-%m-%d %H:%M").replace(tzinfo=ET_TZ)
+        dt_ist = dt_et.astimezone(IST_TZ)
+        return (
+            dt_ist.strftime("%Y-%m-%d"),
+            dt_ist.strftime("%a %d %b · %I:%M %p IST"),
+            dt_ist.strftime("%Y-%m-%d %H:%M"),
+        )
+    except ValueError:
+        return day_str, f"{day_str} IST", f"{day_str} 99:99"
+
+
+def _fmt_matchup_full(matchup: str) -> str:
+    if "@" in matchup:
+        a, h = [x.strip() for x in matchup.split("@", 1)]
+        return f"{full_team_name(a)} @ {full_team_name(h)}"
+    return matchup
+
+
+def _build_filtered_picks(predictions: list[dict]) -> list[dict]:
+    """Apply disagreement ceiling (<= 2.5 pts, 2%-10% EV) for paper-trading picks."""
+    picks: list[dict] = []
+    for p in predictions:
+        a_full = full_team_name(p.get("away_team"))
+        h_full = full_team_name(p.get("home_team"))
+        ms = p.get("market_spread")
+        mt = p.get("market_total")
+        pm = p["pred_margin"]
+        pt = p["pred_total"]
+        _, ist_disp, _ = _to_ist_kickoff(p.get("gameday"), p.get("gametime"))
+
+        if ms is not None and pd.notna(ms):
+            hc, sp, ac = calc_spread_cover_probs(pm, float(ms), sigma=13.5)
+            ev_h, _ = expected_value_and_kelly(hc, sp, -110.0)
+            ev_a, _ = expected_value_and_kelly(ac, sp, -110.0)
+            dis = abs(pm - float(ms))
+            if 0.02 <= ev_h <= 0.10 and dis <= 2.5 and ev_h >= ev_a:
+                s, _ = format_sportsbook_spread(h_full, float(ms), True)
+                picks.append({
+                    "kickoff_ist": ist_disp, "matchup": f"{a_full} @ {h_full}",
+                    "market": "SPREAD", "selection": s, "prob": hc, "ev": ev_h, "edge": dis,
+                })
+            elif 0.02 <= ev_a <= 0.10 and dis <= 2.5:
+                s, _ = format_sportsbook_spread(a_full, float(ms), False)
+                picks.append({
+                    "kickoff_ist": ist_disp, "matchup": f"{a_full} @ {h_full}",
+                    "market": "SPREAD", "selection": s, "prob": ac, "ev": ev_a, "edge": dis,
+                })
+
+        if mt is not None and pd.notna(mt):
+            ov, tp, un = calc_total_cover_probs(pt, float(mt), sigma=10.5)
+            ev_o, _ = expected_value_and_kelly(ov, tp, -110.0)
+            ev_u, _ = expected_value_and_kelly(un, tp, -110.0)
+            dis_t = abs(pt - float(mt))
+            if 0.02 <= ev_o <= 0.10 and dis_t <= 2.5 and ev_o >= ev_u:
+                picks.append({
+                    "kickoff_ist": ist_disp, "matchup": f"{a_full} @ {h_full}",
+                    "market": "TOTAL", "selection": f"OVER {float(mt):g}", "prob": ov, "ev": ev_o, "edge": dis_t,
+                })
+            elif 0.02 <= ev_u <= 0.10 and dis_t <= 2.5:
+                picks.append({
+                    "kickoff_ist": ist_disp, "matchup": f"{a_full} @ {h_full}",
+                    "market": "TOTAL", "selection": f"UNDER {float(mt):g}", "prob": un, "ev": ev_u, "edge": dis_t,
+                })
+    picks.sort(key=lambda x: x["ev"], reverse=True)
+    return picks
+
+
 def render_html_report(
     predictions: list[dict],
     backtest_summary: dict | None,
@@ -59,6 +143,7 @@ def render_html_report(
     audit_result: dict | None = None,
     player_summary: dict | None = None,
     player_projections: list[dict] | None = None,
+    rl_sim_summary: dict | None = None,
     title: str = "NFL Quantitative Desk — Total Institutional Forecast & Props Report",
 ) -> Path:
     """Write a self-contained dark-mode institutional HTML report to reports/latest_report.html."""
@@ -116,7 +201,7 @@ def render_html_report(
     risk_html = ""
     if risk_positions is not None and portfolio_summary is not None:
         rows_html = "".join(
-            f"<tr><td>{html.escape(r['matchup'])}</td><td>{r['market']}</td><td><strong>{html.escape(r['selection'])}</strong></td>"
+            f"<tr><td>{html.escape(_fmt_matchup_full(r['matchup']))}</td><td>{r['market']}</td><td><strong>{html.escape(r['selection'])}</strong></td>"
             f"<td>{r['odds']:+.0f}</td><td>{r['model_prob']*100:.1f}%</td><td>{r['push_prob']*100:.1f}%</td>"
             f"<td class='pos'>+{r['ev_pct']:.2f}%</td><td>{r['stake_pct']:.2f}%</td><td>${r['stake_usd']:.0f}</td></tr>"
             for r in risk_positions
@@ -131,10 +216,77 @@ def render_html_report(
         </section>
         """
 
-    cards_html = []
+    filtered_picks = _build_filtered_picks(predictions)
+    filtered_rows = "".join(
+        f"<tr><td>{html.escape(fp['kickoff_ist'])}</td><td><strong>{html.escape(fp['matchup'])}</strong></td>"
+        f"<td>{fp['market']}</td><td><strong>{html.escape(fp['selection'])}</strong></td>"
+        f"<td>{fp['prob']*100:.1f}%</td><td>{fp['edge']:.2f} pts</td><td class='pos'>+{fp['ev']*100:.2f}%</td></tr>"
+        for fp in filtered_picks
+    )
+    rl_html = ""
+    if rl_sim_summary:
+        ag = rl_sim_summary.get("agent_final_state", {})
+        gate = rl_sim_summary.get("live_capital_gate", {})
+        wts = ag.get("active_ensemble_weights", [0.33, 0.33, 0.34])
+        if isinstance(wts, dict):
+            w_str = f"{wts.get('ridge', 0):.2f} / {wts.get('huber', 0):.2f} / {wts.get('lgb', 0):.2f}"
+        elif isinstance(wts, (list, tuple)) and len(wts) >= 3:
+            w_str = f"{float(wts[0]):.2f} / {float(wts[1]):.2f} / {float(wts[2]):.2f}"
+        else:
+            w_str = "0.33 / 0.33 / 0.34"
+        gate_status = gate.get("status", "BLOCKED")
+        rl_html = f"""
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Self-Improving RL Agent &amp; Disagreement-Ceiling Paper Slate</h2>
+            <span class="badge {'good' if gate_status == 'OPEN' else 'bad'}">Live Capital Gate: [{html.escape(gate_status)}] (₹0.00 Real Staked)</span>
+          </div>
+          <div class="rl-grid">
+            <div><span>RL Risk Multiplier</span><strong>{ag.get('rl_multiplier', 1.0)}x</strong></div>
+            <div><span>EV Threshold</span><strong>{ag.get('ev_threshold_pct', 2.0)}%</strong></div>
+            <div><span>Posterior P(Edge)</span><strong>{ag.get('posterior_prob_edge', 0.5)*100:.1f}%</strong></div>
+            <div><span>2026 Walk-Forward</span><strong>{html.escape(str(rl_sim_summary.get('graded_record', 'N/A')))} ({rl_sim_summary.get('overall_win_rate_pct', 0):.1f}%)</strong></div>
+            <div><span>Simulated Yield</span><strong>{rl_sim_summary.get('yield_roi_pct', 0):+.2f}%</strong></div>
+            <div><span>RL Weights (R / H / L)</span><strong>{w_str}</strong></div>
+          </div>
+          <div class="sub" style="margin:8px 0;">{html.escape(str(gate.get('reason', '')))}</div>
+          <h3 style="margin:12px 0 6px; font-size:0.95rem;">Filtered Paper-Trading Picks (|Pred − Mkt| ≤ 2.5 pts · 2.0% ≤ EV ≤ 10.0%)</h3>
+          {'<table><thead><tr><th>Kickoff (IST)</th><th>Matchup</th><th>Market</th><th>Selection</th><th>Cover %</th><th>Edge</th><th>Model EV</th></tr></thead><tbody>' + filtered_rows + '</tbody></table>' if filtered_rows else '<div class="sub">No games pass the disagreement ceiling filter on the current slate.</div>'}
+        </section>
+        """
+    elif filtered_rows:
+        rl_html = f"""
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Filtered Paper-Trading Picks (|Pred − Mkt| ≤ 2.5 pts · 2.0% ≤ EV ≤ 10.0%)</h2>
+            <span class="badge bad">Live Capital Gate: [BLOCKED] (₹0.00)</span>
+          </div>
+          <table><thead><tr><th>Kickoff (IST)</th><th>Matchup</th><th>Market</th><th>Selection</th><th>Cover %</th><th>Edge</th><th>Model EV</th></tr></thead><tbody>{filtered_rows}</tbody></table>
+        </section>
+        """
+
+    preds_with_ist = []
     for p in predictions:
+        ist_date, ist_disp, ist_sort = _to_ist_kickoff(p.get("gameday"), p.get("gametime"))
+        preds_with_ist.append((ist_sort, ist_date, ist_disp, p))
+    preds_with_ist.sort(key=lambda x: x[0])
+
+    unique_ist_dates: list[str] = []
+    for _, d_iso, _, _ in preds_with_ist:
+        if d_iso not in unique_ist_dates:
+            unique_ist_dates.append(d_iso)
+
+    date_buttons = "".join(
+        f'<button class="filter-btn" data-date="{d}" onclick="filterByDate(\'{d}\', this)">{datetime.strptime(d, "%Y-%m-%d").strftime("%a %d %b") if d != "TBD" else "TBD"}</button>'
+        for d in unique_ist_dates
+    )
+
+    cards_html = []
+    for _, ist_date, ist_disp, p in preds_with_ist:
         hp = p["pred_home_win_prob"] * 100.0
         ap = 100.0 - hp
+        a_full = full_team_name(p["away_team"])
+        h_full = full_team_name(p["home_team"])
         drivers_li = "".join(
             f"<li><span>{html.escape(str(d['feature']))}</span>"
             f"<span class=\"{'pos' if d['margin_impact'] >= 0 else 'neg'}\">{d['margin_impact']:+.2f} pts</span></li>"
@@ -144,19 +296,19 @@ def render_html_report(
         inj_h = ", ".join(f"{x['player']} ({x['pos']} {x['status']})" for x in p.get("home_notable_injuries", [])) or "None major"
         cards_html.append(
             f"""
-            <article class="card">
+            <article class="card" data-ist-date="{html.escape(ist_date)}">
               <div class="card-top">
-                <span class="meta">Season {p['season']} · Week {p['week']} · {html.escape(str(p.get('gameday', ''))[:10])}</span>
+                <span class="meta">Season {p['season']} · Week {p['week']} · <strong>{html.escape(ist_disp)}</strong></span>
                 <span class="badge neutral">Cover {p.get('home_cover_prob', 0.5)*100:.1f}% · Push {p.get('spread_push_prob', 0.0)*100:.1f}%</span>
               </div>
               <div class="matchup">
-                <div><strong>{p['away_team']}</strong> <span class="score">{p['pred_away_score']:.1f}</span><div class="qb">QB: {html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}</div></div>
+                <div><strong>{html.escape(a_full)}</strong> <span class="score">{p['pred_away_score']:.1f}</span><div class="qb">QB: {html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">{p['pred_home_score']:.1f}</span> <strong>{p['home_team']}</strong><div class="qb">QB: {html.escape(str(p.get('home_qb_name') or p.get('home_qb_id') or 'TBD'))}</div></div>
+                <div class="right"><span class="score">{p['pred_home_score']:.1f}</span> <strong>{html.escape(h_full)}</strong><div class="qb">QB: {html.escape(str(p.get('home_qb_name') or p.get('home_qb_id') or 'TBD'))}</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:{ap:.1f}%">{p['away_team']} {ap:.1f}%</div>
-                <div class="bar-home" style="width:{hp:.1f}%">{p['home_team']} {hp:.1f}%</div>
+                <div class="bar-away" style="width:{ap:.1f}%" title="{html.escape(a_full)} {ap:.1f}%">{html.escape(a_full)} {ap:.1f}%</div>
+                <div class="bar-home" style="width:{hp:.1f}%" title="{html.escape(h_full)} {hp:.1f}%">{html.escape(h_full)} {hp:.1f}%</div>
               </div>
               <div class="metrics">
                 <div><span>Model Spread</span><strong>{_fmt_spread(p['pred_margin'], p['home_team'])}</strong></div>
@@ -240,9 +392,15 @@ def render_html_report(
   .matchup .at {{ color:var(--muted); font-size:0.88rem; }}
   .score {{ color:var(--accent); font-weight:700; margin:0 5px; }}
   .qb {{ color:var(--muted); font-size:0.74rem; }}
-  .bar-wrap {{ display:flex; height:22px; border-radius:6px; overflow:hidden; font-size:0.72rem; font-weight:700; margin-bottom:10px; }}
-  .bar-away {{ background:#334155; display:flex; align-items:center; padding-left:7px; }}
-  .bar-home {{ background:#2563eb; display:flex; align-items:center; justify-content:flex-end; padding-right:7px; }}
+  .bar-wrap {{ display:flex; height:24px; border-radius:6px; overflow:hidden; font-size:0.70rem; font-weight:700; margin-bottom:10px; }}
+  .bar-away {{ background:#334155; display:flex; align-items:center; padding:0 7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
+  .bar-home {{ background:#2563eb; display:flex; align-items:center; justify-content:flex-end; padding:0 7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
+  .rl-grid {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; background:rgba(8,13,26,0.45); border-radius:8px; padding:10px; font-size:0.84rem; }}
+  .rl-grid span {{ display:block; color:var(--muted); font-size:0.72rem; }}
+  .filter-bar {{ max-width:1320px; margin:0 auto 14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }}
+  .filter-btn {{ background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:6px 12px; border-radius:999px; font-size:0.8rem; font-weight:600; cursor:pointer; }}
+  .filter-btn.active, .filter-btn:hover {{ background:#1d4ed8; border-color:#3b82f6; color:#fff; }}
+  @media (max-width: 640px) {{ body {{ padding:12px; }} .grid {{ grid-template-columns:1fr; }} }}
   .metrics {{ display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; background:rgba(8,13,26,0.45); border-radius:8px; padding:7px; margin-bottom:8px; font-size:0.78rem; }}
   .metrics span {{ display:block; color:var(--muted); font-size:0.68rem; }}
   .ci {{ color:var(--muted); font-size:0.74rem; margin-bottom:6px; }}
@@ -255,13 +413,39 @@ def render_html_report(
 <body>
   <header>
     <h1>{html.escape(title)}</h1>
-    <div class="sub">Generated {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} · 3-Family Stacked Ensemble + Snap-Weighted Injuries + Discrete Key-Number Pricing + 6-Gate Institutional Audit</div>
+    <div class="sub">Generated {datetime.now(IST_TZ).strftime('%a %d %b %Y, %I:%M %p IST')} ({datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}) · Auto-Retrained Daily · 3-Family Ensemble + Bayesian RL Agent</div>
   </header>
   {audit_html}
+  {rl_html}
   {bench_html}
   {risk_html}
   {player_html}
-  <section class="grid">{''.join(cards_html)}</section>
+  <section class="filter-bar">
+    <span class="sub" style="margin-right:4px;"><strong>Match Day (IST):</strong></span>
+    <button class="filter-btn active" onclick="filterByDate('ALL', this)">All Upcoming ({len(cards_html)})</button>
+    <button class="filter-btn" onclick="filterToday(this)">Today (IST)</button>
+    <button class="filter-btn" onclick="filterTomorrow(this)">Tomorrow (IST)</button>
+    {date_buttons}
+  </section>
+  <section class="grid" id="match-grid">{''.join(cards_html)}</section>
+  <script>
+    function setActive(btn) {{
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }}
+    function istDateString(offsetDays) {{
+      const now = new Date(Date.now() + offsetDays * 86400000);
+      return new Intl.DateTimeFormat('en-CA', {{ timeZone: 'Asia/Kolkata' }}).format(now);
+    }}
+    function filterByDate(dateStr, btn) {{
+      setActive(btn);
+      document.querySelectorAll('#match-grid .card').forEach(c => {{
+        c.style.display = (dateStr === 'ALL' || c.dataset.istDate === dateStr) ? '' : 'none';
+      }});
+    }}
+    function filterToday(btn) {{ filterByDate(istDateString(0), btn); }}
+    function filterTomorrow(btn) {{ filterByDate(istDateString(1), btn); }}
+  </script>
 </body>
 </html>
 """
