@@ -50,14 +50,14 @@
 <body>
   <header>
     <h1>NFL Quantitative Desk — Total Institutional Forecast &amp; Props Report</h1>
-    <div class="sub">Generated 2026-12-25 19:04 UTC · 3-Family Stacked Ensemble + Snap-Weighted Injuries + Discrete Key-Number Pricing + 6-Gate Institutional Audit</div>
+    <div class="sub">Generated 2026-12-26 15:02 UTC · 3-Family Stacked Ensemble + Snap-Weighted Injuries + Discrete Key-Number Pricing + 6-Gate Institutional Audit</div>
   </header>
-  <section class="gates"><div class="gate ok"><strong>GATE1 RAW DATA INTEGRITY</strong><span class="badge good">PASS</span><div class="sub">All 5 raw Parquet SHA-256 digests match manifest.</div></div><div class="gate ok"><strong>GATE2 AUDIT LEDGER CHAIN</strong><span class="badge good">PASS</span><div class="sub">Hash chain intact.</div></div><div class="gate ok"><strong>GATE3 BENCHMARK BEATS ELO</strong><span class="badge good">PASS</span><div class="sub">Beats Elo on Log-Loss, Brier, CRPS &amp; Margin MAE.</div></div><div class="gate ok"><strong>GATE4 CALIBRATION ACCURACY</strong><span class="badge good">PASS</span><div class="sub">ECE=0.0274 (&lt;0.04), Margin 90%CI=90.3%, Total 90%CI=91.4%.</div></div><div class="gate ok"><strong>GATE5 IMMUTABLE RUN INTEGRITY</strong><span class="badge good">PASS</span><div class="sub">Run 2026_w16_20261225T190403Z predictions &amp; risk hashes verified.</div></div><div class="gate ok"><strong>GATE6 ADVERSARIAL STRESS SUITE</strong><span class="badge good">PASS</span><div class="sub">All 5 adversarial stress tests passed.</div></div><div class="gate ok"><strong>GATE7 CONCEPT DRIFT DETECTOR</strong><span class="badge good">PASS</span><div class="sub">Stable regime (2026 total 46.2 vs hist 45.9, Δ=+0.3 pts, KS p=0.9863).</div></div></section>
+  <section class="gates"><div class="gate ok"><strong>GATE1 RAW DATA INTEGRITY</strong><span class="badge good">PASS</span><div class="sub">All 5 raw Parquet SHA-256 digests match manifest.</div></div><div class="gate ok"><strong>GATE2 AUDIT LEDGER CHAIN</strong><span class="badge good">PASS</span><div class="sub">Hash chain intact.</div></div><div class="gate ok"><strong>GATE3 BENCHMARK BEATS ELO</strong><span class="badge good">PASS</span><div class="sub">Beats Elo on Log-Loss, Brier, CRPS &amp; Margin MAE.</div></div><div class="gate ok"><strong>GATE4 CALIBRATION ACCURACY</strong><span class="badge good">PASS</span><div class="sub">ECE=0.0258 (&lt;0.04), Margin 90%CI=90.2%, Total 90%CI=91.5%.</div></div><div class="gate ok"><strong>GATE5 IMMUTABLE RUN INTEGRITY</strong><span class="badge good">PASS</span><div class="sub">Run 2026_w16_20261226T150251Z predictions &amp; risk hashes verified.</div></div><div class="gate ok"><strong>GATE6 ADVERSARIAL STRESS SUITE</strong><span class="badge good">PASS</span><div class="sub">All 5 adversarial stress tests passed.</div></div><div class="gate ok"><strong>GATE7 CONCEPT DRIFT DETECTOR</strong><span class="badge good">PASS</span><div class="sub">Stable regime (2026 total 46.1 vs hist 45.9, Δ=+0.2 pts, KS p=0.9940).</div></div></section>
   
         <section class="panel">
           <div class="panel-head">
-            <h2>Walk-Forward Out-of-Sample Benchmark (2020–2026 · 1902 Games)</h2>
-            <span class="badge good">Bootstrap vs Elo Log-Loss p=0.0</span>
+            <h2>Walk-Forward Out-of-Sample Benchmark (2020–2026 · 1921 Games)</h2>
+            <span class="badge good">Bootstrap vs Elo Log-Loss p=0.002</span>
           </div>
           <table>
             <thead>
@@ -66,91 +66,80 @@
             <tbody>
               <tr class="highlight">
                 <td><strong>3-Family Stacked Ensemble (Pure Football)</strong></td>
-                <td>0.6222</td><td>0.2164</td><td>64.8%</td>
-                <td>0.0274</td><td>9.95</td><td>7.20</td>
-                <td>10.52</td><td>M:90.3% / T:91.4%</td>
+                <td>0.6228</td><td>0.2167</td><td>65.2%</td>
+                <td>0.0258</td><td>9.93</td><td>7.18</td>
+                <td>10.52</td><td>M:90.2% / T:91.5%</td>
               </tr>
-              <tr><td>Ridge Only</td><td>0.6232</td><td>0.2170</td><td>64.7%</td><td>—</td><td>9.95</td><td>—</td><td>—</td><td>—</td></tr>
-              <tr><td>Huber Robust Only</td><td>0.6225</td><td>0.2167</td><td>64.8%</td><td>—</td><td>9.96</td><td>—</td><td>—</td><td>—</td></tr>
-              <tr><td>LightGBM Only</td><td>0.6248</td><td>0.2176</td><td>64.8%</td><td>—</td><td>10.00</td><td>—</td><td>—</td><td>—</td></tr>
-              <tr><td>Dynamic Elo Baseline</td><td>0.6336</td><td>0.2215</td><td>63.7%</td><td>0.0372</td><td>10.11</td><td>7.29</td><td>—</td><td>—</td></tr>
-              <tr><td>Closing Market Lines (Benchmark)</td><td>0.6067</td><td>0.2098</td><td>66.6%</td><td>0.0216</td><td>9.72</td><td>7.04</td><td>10.34</td><td>—</td></tr>
-              <tr class='highlight'><td><strong>Stage 2B: Market-Residual Hybrid (1633g)</strong></td><td>0.6099</td><td>—</td><td>—</td><td>—</td><td>9.73</td><td>7.04</td><td>10.38</td><td>—</td></tr>
+              <tr><td>Ridge Only</td><td>0.6240</td><td>0.2174</td><td>64.7%</td><td>—</td><td>9.93</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>Huber Robust Only</td><td>0.6234</td><td>0.2170</td><td>64.9%</td><td>—</td><td>9.94</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>LightGBM Only</td><td>0.6251</td><td>0.2178</td><td>64.9%</td><td>—</td><td>9.99</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>Dynamic Elo Baseline</td><td>0.6334</td><td>0.2215</td><td>63.7%</td><td>0.0373</td><td>10.08</td><td>7.27</td><td>—</td><td>—</td></tr>
+              <tr><td>Closing Market Lines (Benchmark)</td><td>0.6074</td><td>0.2101</td><td>66.6%</td><td>0.0215</td><td>9.70</td><td>7.02</td><td>10.31</td><td>—</td></tr>
+              <tr class='highlight'><td><strong>Stage 2B: Market-Residual Hybrid (1652g)</strong></td><td>0.6105</td><td>—</td><td>—</td><td>—</td><td>9.71</td><td>7.03</td><td>10.34</td><td>—</td></tr>
             </tbody>
           </table>
-          <div class="sub" style="margin-top:8px;">Historical 0.25x Kelly Paper-Portfolio: 617-623-21 (49.8% ATS) · Yield: -4.04% · Max Drawdown: 46.14%</div>
+          <div class="sub" style="margin-top:8px;">Historical 0.25x Kelly Paper-Portfolio: 616-628-22 (49.5% ATS) · Yield: -4.66% · Max Drawdown: 49.52%</div>
         </section>
         
   
         <section class="panel">
           <div class="panel-head">
             <h2>Institutional Portfolio Sizing (0.25x Fractional Kelly · Min EV +2.0%)</h2>
-            <span class="badge neutral">24 Positions · Slate Exposure: 10.00% ($1000)</span>
+            <span class="badge neutral">26 Positions · Slate Exposure: 10.00% ($1000)</span>
           </div>
-          <table><thead><tr><th>Matchup</th><th>Market</th><th>Selection</th><th>Odds</th><th>Model Prob</th><th>Push %</th><th>EV %</th><th>Stake %</th><th>Stake ($)</th></tr></thead><tbody><tr><td>ARI @ NO</td><td>MONEYLINE</td><td><strong>ARI ML</strong></td><td>+233</td><td>41.0%</td><td>0.0%</td><td class='pos'>+36.50%</td><td>0.46%</td><td>$46</td></tr><tr><td>TEN @ LV</td><td>MONEYLINE</td><td><strong>TEN ML</strong></td><td>+129</td><td>57.0%</td><td>0.0%</td><td class='pos'>+30.51%</td><td>0.46%</td><td>$46</td></tr><tr><td>HOU @ PHI</td><td>TOTAL</td><td><strong>OVER 35.5</strong></td><td>-110</td><td>68.3%</td><td>0.0%</td><td class='pos'>+30.41%</td><td>0.46%</td><td>$46</td></tr><tr><td>CIN @ IND</td><td>TOTAL</td><td><strong>UNDER 53.5</strong></td><td>-110</td><td>67.4%</td><td>0.0%</td><td class='pos'>+28.73%</td><td>0.46%</td><td>$46</td></tr><tr><td>WAS @ MIN</td><td>MONEYLINE</td><td><strong>WAS ML</strong></td><td>+265</td><td>35.3%</td><td>0.0%</td><td class='pos'>+28.70%</td><td>0.46%</td><td>$46</td></tr><tr><td>NE @ NYJ</td><td>MONEYLINE</td><td><strong>NE ML</strong></td><td>+132</td><td>54.6%</td><td>0.0%</td><td class='pos'>+26.76%</td><td>0.46%</td><td>$46</td></tr><tr><td>LAR @ SEA</td><td>TOTAL</td><td><strong>OVER 38.5</strong></td><td>-110</td><td>66.1%</td><td>0.0%</td><td class='pos'>+26.19%</td><td>0.46%</td><td>$46</td></tr><tr><td>CIN @ IND</td><td>MONEYLINE</td><td><strong>IND ML</strong></td><td>+321</td><td>28.6%</td><td>0.0%</td><td class='pos'>+20.62%</td><td>0.29%</td><td>$29</td></tr><tr><td>LAC @ MIA</td><td>TOTAL</td><td><strong>UNDER 42.5</strong></td><td>-110</td><td>61.2%</td><td>0.0%</td><td class='pos'>+16.80%</td><td>0.46%</td><td>$46</td></tr><tr><td>TB @ ATL</td><td>TOTAL</td><td><strong>UNDER 42.5</strong></td><td>-110</td><td>60.8%</td><td>0.0%</td><td class='pos'>+16.03%</td><td>0.46%</td><td>$46</td></tr><tr><td>GB @ CHI</td><td>MONEYLINE</td><td><strong>GB ML</strong></td><td>+153</td><td>45.6%</td><td>0.0%</td><td class='pos'>+15.44%</td><td>0.46%</td><td>$46</td></tr><tr><td>JAX @ DAL</td><td>TOTAL</td><td><strong>UNDER 55.5</strong></td><td>-110</td><td>60.4%</td><td>0.0%</td><td class='pos'>+15.35%</td><td>0.46%</td><td>$46</td></tr><tr><td>TEN @ LV</td><td>TOTAL</td><td><strong>UNDER 51.5</strong></td><td>-110</td><td>60.4%</td><td>0.0%</td><td class='pos'>+15.33%</td><td>0.46%</td><td>$46</td></tr><tr><td>GB @ CHI</td><td>TOTAL</td><td><strong>OVER 47.5</strong></td><td>-110</td><td>60.3%</td><td>0.0%</td><td class='pos'>+15.12%</td><td>0.46%</td><td>$46</td></tr><tr><td>CAR @ PIT</td><td>MONEYLINE</td><td><strong>PIT ML</strong></td><td>+127</td><td>49.6%</td><td>0.0%</td><td class='pos'>+12.61%</td><td>0.46%</td><td>$46</td></tr><tr><td>BUF @ DEN</td><td>MONEYLINE</td><td><strong>DEN ML</strong></td><td>+142</td><td>46.5%</td><td>0.0%</td><td class='pos'>+12.41%</td><td>0.42%</td><td>$42</td></tr><tr><td>BUF @ DEN</td><td>TOTAL</td><td><strong>UNDER 53.5</strong></td><td>-110</td><td>58.4%</td><td>0.0%</td><td class='pos'>+11.57%</td><td>0.46%</td><td>$46</td></tr><tr><td>LAC @ MIA</td><td>MONEYLINE</td><td><strong>MIA ML</strong></td><td>+174</td><td>39.9%</td><td>0.0%</td><td class='pos'>+9.27%</td><td>0.29%</td><td>$29</td></tr><tr><td>NYG @ DET</td><td>SPREAD</td><td><strong>DET -6.0</strong></td><td>-110</td><td>55.7%</td><td>3.0%</td><td class='pos'>+9.26%</td><td>0.46%</td><td>$46</td></tr><tr><td>CLE @ BAL</td><td>MONEYLINE</td><td><strong>CLE ML</strong></td><td>+136</td><td>45.5%</td><td>0.0%</td><td class='pos'>+7.29%</td><td>0.28%</td><td>$28</td></tr><tr><td>CAR @ PIT</td><td>TOTAL</td><td><strong>OVER 42.5</strong></td><td>-110</td><td>56.1%</td><td>0.0%</td><td class='pos'>+7.08%</td><td>0.41%</td><td>$41</td></tr><tr><td>NYG @ DET</td><td>TOTAL</td><td><strong>OVER 50.5</strong></td><td>-110</td><td>56.0%</td><td>0.0%</td><td class='pos'>+6.83%</td><td>0.39%</td><td>$39</td></tr><tr><td>CLE @ BAL</td><td>TOTAL</td><td><strong>UNDER 41.5</strong></td><td>-110</td><td>55.9%</td><td>0.0%</td><td class='pos'>+6.72%</td><td>0.39%</td><td>$39</td></tr><tr><td>ARI @ NO</td><td>TOTAL</td><td><strong>UNDER 44.5</strong></td><td>-110</td><td>54.3%</td><td>0.0%</td><td class='pos'>+3.63%</td><td>0.22%</td><td>$22</td></tr></tbody></table>
+          <table><thead><tr><th>Matchup</th><th>Market</th><th>Selection</th><th>Odds</th><th>Model Prob</th><th>Push %</th><th>EV %</th><th>Stake %</th><th>Stake ($)</th></tr></thead><tbody><tr><td>ARI @ NO</td><td>MONEYLINE</td><td><strong>ARI ML</strong></td><td>+225</td><td>45.8%</td><td>0.0%</td><td class='pos'>+48.75%</td><td>0.46%</td><td>$46</td></tr><tr><td>CIN @ IND</td><td>MONEYLINE</td><td><strong>IND ML</strong></td><td>+357</td><td>30.2%</td><td>0.0%</td><td class='pos'>+37.83%</td><td>0.46%</td><td>$46</td></tr><tr><td>CIN @ IND</td><td>TOTAL</td><td><strong>UNDER 54.5</strong></td><td>-110</td><td>71.0%</td><td>0.0%</td><td class='pos'>+35.55%</td><td>0.46%</td><td>$46</td></tr><tr><td>TEN @ LV</td><td>MONEYLINE</td><td><strong>TEN ML</strong></td><td>+132</td><td>56.4%</td><td>0.0%</td><td class='pos'>+30.73%</td><td>0.46%</td><td>$46</td></tr><tr><td>WAS @ MIN</td><td>MONEYLINE</td><td><strong>WAS ML</strong></td><td>+278</td><td>34.1%</td><td>0.0%</td><td class='pos'>+29.01%</td><td>0.46%</td><td>$46</td></tr><tr><td>HOU @ PHI</td><td>TOTAL</td><td><strong>OVER 35.5</strong></td><td>-110</td><td>67.5%</td><td>0.0%</td><td class='pos'>+28.94%</td><td>0.46%</td><td>$46</td></tr><tr><td>LAR @ SEA</td><td>TOTAL</td><td><strong>OVER 38.5</strong></td><td>-110</td><td>64.8%</td><td>0.0%</td><td class='pos'>+23.67%</td><td>0.46%</td><td>$46</td></tr><tr><td>NE @ NYJ</td><td>SPREAD</td><td><strong>NE +3.0</strong></td><td>-110</td><td>59.6%</td><td>3.1%</td><td class='pos'>+16.86%</td><td>0.46%</td><td>$46</td></tr><tr><td>GB @ CHI</td><td>MONEYLINE</td><td><strong>GB ML</strong></td><td>+153</td><td>45.7%</td><td>0.0%</td><td class='pos'>+15.52%</td><td>0.46%</td><td>$46</td></tr><tr><td>BUF @ DEN</td><td>TOTAL</td><td><strong>UNDER 53.5</strong></td><td>-110</td><td>60.2%</td><td>0.0%</td><td class='pos'>+14.83%</td><td>0.46%</td><td>$46</td></tr><tr><td>JAX @ DAL</td><td>TOTAL</td><td><strong>UNDER 55.5</strong></td><td>-110</td><td>60.0%</td><td>0.0%</td><td class='pos'>+14.47%</td><td>0.46%</td><td>$46</td></tr><tr><td>LAC @ MIA</td><td>TOTAL</td><td><strong>UNDER 42.5</strong></td><td>-110</td><td>59.0%</td><td>0.0%</td><td class='pos'>+12.71%</td><td>0.46%</td><td>$46</td></tr><tr><td>GB @ CHI</td><td>TOTAL</td><td><strong>OVER 47.5</strong></td><td>-110</td><td>58.7%</td><td>0.0%</td><td class='pos'>+12.14%</td><td>0.46%</td><td>$46</td></tr><tr><td>LAC @ MIA</td><td>MONEYLINE</td><td><strong>MIA ML</strong></td><td>+178</td><td>39.9%</td><td>0.0%</td><td class='pos'>+10.89%</td><td>0.28%</td><td>$28</td></tr><tr><td>NYG @ DET</td><td>SPREAD</td><td><strong>DET -6.0</strong></td><td>-110</td><td>56.0%</td><td>3.3%</td><td class='pos'>+10.27%</td><td>0.46%</td><td>$46</td></tr><tr><td>TEN @ LV</td><td>TOTAL</td><td><strong>UNDER 51.5</strong></td><td>-110</td><td>57.7%</td><td>0.0%</td><td class='pos'>+10.21%</td><td>0.46%</td><td>$46</td></tr><tr><td>CAR @ PIT</td><td>TOTAL</td><td><strong>OVER 42.5</strong></td><td>-110</td><td>57.0%</td><td>0.0%</td><td class='pos'>+8.74%</td><td>0.44%</td><td>$44</td></tr><tr><td>BUF @ DEN</td><td>MONEYLINE</td><td><strong>DEN ML</strong></td><td>+144</td><td>44.5%</td><td>0.0%</td><td class='pos'>+8.60%</td><td>0.28%</td><td>$28</td></tr><tr><td>ARI @ NO</td><td>TOTAL</td><td><strong>UNDER 45.5</strong></td><td>-110</td><td>56.7%</td><td>0.0%</td><td class='pos'>+8.23%</td><td>0.46%</td><td>$46</td></tr><tr><td>SF @ KC</td><td>TOTAL</td><td><strong>OVER 46.5</strong></td><td>-110</td><td>56.4%</td><td>0.0%</td><td class='pos'>+7.60%</td><td>0.38%</td><td>$38</td></tr><tr><td>CLE @ BAL</td><td>SPREAD</td><td><strong>CLE +3.0</strong></td><td>-110</td><td>54.1%</td><td>3.2%</td><td class='pos'>+6.46%</td><td>0.33%</td><td>$33</td></tr><tr><td>CAR @ PIT</td><td>SPREAD</td><td><strong>PIT +3.0</strong></td><td>-110</td><td>53.9%</td><td>3.0%</td><td class='pos'>+5.91%</td><td>0.31%</td><td>$31</td></tr><tr><td>NYG @ DET</td><td>TOTAL</td><td><strong>OVER 50.5</strong></td><td>-110</td><td>54.8%</td><td>0.0%</td><td class='pos'>+4.56%</td><td>0.26%</td><td>$26</td></tr><tr><td>LAR @ SEA</td><td>MONEYLINE</td><td><strong>LAR ML</strong></td><td>+171</td><td>38.5%</td><td>0.0%</td><td class='pos'>+4.39%</td><td>0.12%</td><td>$12</td></tr><tr><td>SF @ KC</td><td>MONEYLINE</td><td><strong>KC ML</strong></td><td>+132</td><td>44.8%</td><td>0.0%</td><td class='pos'>+3.82%</td><td>0.13%</td><td>$13</td></tr><tr><td>NE @ NYJ</td><td>TOTAL</td><td><strong>OVER 41.5</strong></td><td>-110</td><td>53.8%</td><td>0.0%</td><td class='pos'>+2.65%</td><td>0.13%</td><td>$13</td></tr></tbody></table>
         </section>
         
   
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Stage 3: Top Player &amp; Props Projections (NGS + QBR + Snap Share · P10–P90 Calibrated Ranges)</h2>
-            <span class="badge neutral">Top 40 of 404 Active Skill Players</span>
-          </div>
-          <table>
-            <thead><tr><th>Player</th><th>Pos</th><th>Matchup</th><th>Status</th><th>R4 Snap %</th><th>NGS / QBR</th><th>Projected Props (P10–P90)</th><th>PPR Pts</th></tr></thead>
-            <tbody><tr><td><strong>Jahmyr Gibbs</strong></td><td>RB</td><td>DET vs NYG</td><td>Active</td><td>76%</td><td>RYOE/att +0.41</td><td>100 rush yd (72–136) · 34 rec yd</td><td><strong>23.6</strong></td></tr><tr><td><strong>Josh Allen</strong></td><td>QB</td><td>BUF @ DEN</td><td>Active</td><td>98%</td><td>QBR 72.7</td><td>246 pass yd (154–339) · 1.7 TD</td><td><strong>22.5</strong></td></tr><tr><td><strong>Jaxon Smith-Njigba</strong></td><td>WR</td><td>SEA vs LAR</td><td>Active</td><td>86%</td><td>Sep 2.66 yd</td><td>104 rec yd (74–142) · 7.1 rec</td><td><strong>22.3</strong></td></tr><tr><td><strong>Amon-Ra St. Brown</strong></td><td>WR</td><td>DET vs NYG</td><td>Active</td><td>78%</td><td>Sep 2.95 yd</td><td>90 rec yd (61–129) · 7.2 rec</td><td><strong>21.2</strong></td></tr><tr><td><strong>Puka Nacua</strong></td><td>WR</td><td>LAR @ SEA</td><td>Active</td><td>89%</td><td>Sep 3.22 yd</td><td>92 rec yd (62–131) · 8.5 rec</td><td><strong>21.2</strong></td></tr><tr><td><strong>Christian McCaffrey</strong></td><td>RB</td><td>SF @ KC</td><td>Active</td><td>72%</td><td>RYOE/att +0.27</td><td>66 rush yd (38–102) · 38 rec yd</td><td><strong>20.8</strong></td></tr><tr><td><strong>Brock Purdy</strong></td><td>QB</td><td>SF @ KC</td><td>Active</td><td>98%</td><td>QBR 76.7</td><td>255 pass yd (163–348) · 1.8 TD</td><td><strong>20.3</strong></td></tr><tr><td><strong>Joe Burrow</strong></td><td>QB</td><td>CIN @ IND</td><td>Active</td><td>98%</td><td>QBR 77.1</td><td>275 pass yd (183–368) · 2.2 TD</td><td><strong>19.8</strong></td></tr><tr><td><strong>Jared Goff</strong></td><td>QB</td><td>DET vs NYG</td><td>Active</td><td>99%</td><td>QBR 57.7</td><td>281 pass yd (189–374) · 2.1 TD</td><td><strong>19.7</strong></td></tr><tr><td><strong>Caleb Williams</strong></td><td>QB</td><td>CHI vs GB</td><td>Active</td><td>96%</td><td>QBR 72.3</td><td>255 pass yd (164–349) · 2.0 TD</td><td><strong>19.7</strong></td></tr><tr><td><strong>Bijan Robinson</strong></td><td>RB</td><td>ATL vs TB</td><td>Active</td><td>80%</td><td>RYOE/att +1.12</td><td>85 rush yd (56–121) · 26 rec yd</td><td><strong>19.5</strong></td></tr><tr><td><strong>Ja&#x27;Marr Chase</strong></td><td>WR</td><td>CIN @ IND</td><td>Active</td><td>89%</td><td>Sep 3.01 yd</td><td>89 rec yd (59–127) · 7.2 rec</td><td><strong>19.4</strong></td></tr><tr><td><strong>Trevor Lawrence</strong></td><td>QB</td><td>JAX @ DAL</td><td>Active</td><td>95%</td><td>QBR 68.9</td><td>255 pass yd (164–349) · 2.0 TD</td><td><strong>19.1</strong></td></tr><tr><td><strong>Case Keenum</strong></td><td>QB</td><td>CHI vs GB</td><td>Active</td><td>100%</td><td>QBR 73.6</td><td>269 pass yd (178–362) · 2.0 TD</td><td><strong>19.0</strong></td></tr><tr><td><strong>Chuba Hubbard</strong></td><td>RB</td><td>CAR @ PIT</td><td>Active</td><td>84%</td><td>RYOE/att +0.96</td><td>76 rush yd (47–111) · 26 rec yd</td><td><strong>19.0</strong></td></tr><tr><td><strong>Drake Maye</strong></td><td>QB</td><td>NE @ NYJ</td><td>Active</td><td>95%</td><td>QBR 71.4</td><td>238 pass yd (146–331) · 1.6 TD</td><td><strong>18.9</strong></td></tr><tr><td><strong>CeeDee Lamb</strong></td><td>WR</td><td>DAL vs JAX</td><td>Active</td><td>85%</td><td>Sep 2.77 yd</td><td>83 rec yd (53–121) · 6.3 rec</td><td><strong>18.9</strong></td></tr><tr><td><strong>Dak Prescott</strong></td><td>QB</td><td>DAL vs JAX</td><td>Active</td><td>100%</td><td>QBR 75.4</td><td>274 pass yd (182–367) · 2.0 TD</td><td><strong>18.7</strong></td></tr><tr><td><strong>Bo Nix</strong></td><td>QB</td><td>DEN vs BUF</td><td>Active</td><td>100%</td><td>QBR 48.2</td><td>230 pass yd (138–323) · 1.6 TD</td><td><strong>18.6</strong></td></tr><tr><td><strong>C.J. Stroud</strong></td><td>QB</td><td>HOU @ PHI</td><td>Active</td><td>97%</td><td>QBR 70.3</td><td>250 pass yd (158–343) · 2.0 TD</td><td><strong>18.5</strong></td></tr><tr><td><strong>Patrick Mahomes</strong></td><td>QB</td><td>KC vs SF</td><td>Active</td><td>98%</td><td>QBR 58.8</td><td>258 pass yd (166–351) · 1.7 TD</td><td><strong>18.4</strong></td></tr><tr><td><strong>Tyler Shough</strong></td><td>QB</td><td>NO vs ARI</td><td>Active</td><td>99%</td><td>QBR 59.5</td><td>241 pass yd (149–334) · 1.7 TD</td><td><strong>18.3</strong></td></tr><tr><td><strong>Jordan Love</strong></td><td>QB</td><td>GB @ CHI</td><td>Active</td><td>97%</td><td>QBR 69.6</td><td>258 pass yd (166–351) · 1.9 TD</td><td><strong>18.1</strong></td></tr><tr><td><strong>Jaylen Warren</strong></td><td>RB</td><td>PIT vs CAR</td><td>Active</td><td>70%</td><td>RYOE/att +1.32</td><td>75 rush yd (47–111) · 22 rec yd</td><td><strong>17.9</strong></td></tr><tr><td><strong>Kenneth Walker III</strong></td><td>RB</td><td>KC vs SF</td><td>Active</td><td>76%</td><td>RYOE/att +1.60</td><td>87 rush yd (59–123) · 20 rec yd</td><td><strong>17.9</strong></td></tr><tr><td><strong>Kirk Cousins</strong></td><td>QB</td><td>MIN vs WAS</td><td>Active</td><td>100%</td><td>QBR 62.2</td><td>255 pass yd (163–348) · 2.0 TD</td><td><strong>17.6</strong></td></tr><tr><td><strong>James Cook</strong></td><td>RB</td><td>BUF @ DEN</td><td>Active</td><td>62%</td><td>RYOE/att +0.78</td><td>94 rush yd (66–130) · 17 rec yd</td><td><strong>17.6</strong></td></tr><tr><td><strong>Kyler Murray</strong></td><td>QB</td><td>MIN vs WAS</td><td>Active</td><td>100%</td><td>QBR 53.6</td><td>213 pass yd (122–307) · 1.4 TD</td><td><strong>17.4</strong></td></tr><tr><td><strong>D&#x27;Andre Swift</strong></td><td>RB</td><td>CHI vs GB</td><td>Active</td><td>70%</td><td>RYOE/att -0.61</td><td>71 rush yd (43–107) · 22 rec yd</td><td><strong>17.4</strong></td></tr><tr><td><strong>Lamar Jackson</strong></td><td>QB</td><td>BAL vs CLE</td><td>Active</td><td>88%</td><td>QBR 82.6</td><td>221 pass yd (129–314) · 1.6 TD</td><td><strong>17.3</strong></td></tr><tr><td><strong>Chase Brown</strong></td><td>RB</td><td>CIN @ IND</td><td>Active</td><td>67%</td><td>RYOE/att -0.14</td><td>64 rush yd (36–100) · 24 rec yd</td><td><strong>17.0</strong></td></tr><tr><td><strong>Jayden Daniels</strong></td><td>QB</td><td>WAS @ MIN</td><td>Active</td><td>100%</td><td>QBR 62.4</td><td>202 pass yd (110–296) · 1.1 TD</td><td><strong>16.8</strong></td></tr><tr><td><strong>Sam Darnold</strong></td><td>QB</td><td>SEA vs LAR</td><td>Active</td><td>100%</td><td>QBR 49.7</td><td>232 pass yd (140–326) · 1.6 TD</td><td><strong>16.6</strong></td></tr><tr><td><strong>George Pickens</strong></td><td>WR</td><td>DAL vs JAX</td><td>Active</td><td>73%</td><td>Sep 2.44 yd</td><td>77 rec yd (47–115) · 5.3 rec</td><td><strong>16.4</strong></td></tr><tr><td><strong>Jonathan Taylor</strong></td><td>RB</td><td>IND vs CIN</td><td>Active</td><td>69%</td><td>RYOE/att -0.09</td><td>69 rush yd (40–104) · 21 rec yd</td><td><strong>16.1</strong></td></tr><tr><td><strong>Chris Olave</strong></td><td>WR</td><td>NO vs ARI</td><td>Active</td><td>78%</td><td>Sep 2.69 yd</td><td>76 rec yd (47–115) · 5.9 rec</td><td><strong>16.1</strong></td></tr><tr><td><strong>Jalen Hurts</strong></td><td>QB</td><td>PHI vs HOU</td><td>Active</td><td>98%</td><td>QBR 60.1</td><td>198 pass yd (106–291) · 1.2 TD</td><td><strong>16.0</strong></td></tr><tr><td><strong>Bryce Young</strong></td><td>QB</td><td>CAR @ PIT</td><td>Active</td><td>94%</td><td>QBR 58.0</td><td>243 pass yd (152–337) · 1.5 TD</td><td><strong>16.0</strong></td></tr><tr><td><strong>Jaxson Dart</strong></td><td>QB</td><td>NYG @ DET</td><td>Active</td><td>100%</td><td>—</td><td>174 pass yd (82–267) · 1.1 TD</td><td><strong>16.0</strong></td></tr><tr><td><strong>Bucky Irving</strong></td><td>RB</td><td>TB @ ATL</td><td>Active</td><td>62%</td><td>RYOE/att +0.50</td><td>88 rush yd (60–124) · 17 rec yd</td><td><strong>16.0</strong></td></tr></tbody>
-          </table>
-        </section>
-        
   <section class="grid">
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-24</span>
-                <span class="badge neutral">Cover 48.4% · Push 0.0%</span>
+                <span class="badge neutral">Cover 48.2% · Push 0.0%</span>
               </div>
               <div class="matchup">
-                <div><strong>HOU</strong> <span class="score">24.3</span><div class="qb">QB: C.J. Stroud</div></div>
+                <div><strong>HOU</strong> <span class="score">24.2</span><div class="qb">QB: C.J. Stroud</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">17.5</span> <strong>PHI</strong><div class="qb">QB: Joe Milton III</div></div>
+                <div class="right"><span class="score">17.4</span> <strong>PHI</strong><div class="qb">QB: Joe Milton III</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:71.9%">HOU 71.9%</div>
-                <div class="bar-home" style="width:28.1%">PHI 28.1%</div>
+                <div class="bar-away" style="width:72.0%">HOU 72.0%</div>
+                <div class="bar-home" style="width:28.0%">PHI 28.0%</div>
               </div>
               <div class="metrics">
                 <div><span>Model Spread</span><strong>PHI +6.8</strong></div>
                 <div><span>Market Spread</span><strong>PHI +6.5</strong></div>
-                <div><span>Model Total</span><strong>41.9</strong></div>
+                <div><span>Model Total</span><strong>41.6</strong></div>
                 <div><span>Market Total</span><strong>35.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-27.9, +16.1] · 90% Total CI: [21.8, 65.8]</div>
+              <div class="ci">90% Margin CI: [-27.8, +16.2] · 90% Total CI: [21.4, 65.5]</div>
               <div class="ci">Injuries — HOU: Henry To&#x27;oTo&#x27;o (LB Out), Ed Ingram (G Out), Tommy Togiai (DT Out) | PHI: Joe Milton III (QB Out), Riq Woolen (CB Out), Darius Cooper (WR Out), Byron Young (DT Out)</div>
-              <ul class="drivers"><li><span>inj_qb_risk_diff</span><span class="neg">-1.25 pts</span></li><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.59 pts</span></li><li><span>elo_diff</span><span class="neg">-0.52 pts</span></li></ul>
+              <ul class="drivers"><li><span>inj_qb_risk_diff</span><span class="neg">-1.27 pts</span></li><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.56 pts</span></li><li><span>elo_diff</span><span class="neg">-0.50 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-25</span>
-                <span class="badge neutral">Cover 54.3% · Push 3.2%</span>
+                <span class="badge neutral">Cover 52.6% · Push 3.0%</span>
               </div>
               <div class="matchup">
                 <div><strong>BUF</strong> <span class="score">25.9</span><div class="qb">QB: Josh Allen</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">24.9</span> <strong>DEN</strong><div class="qb">QB: Bo Nix</div></div>
+                <div class="right"><span class="score">24.3</span> <strong>DEN</strong><div class="qb">QB: Bo Nix</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:53.5%">BUF 53.5%</div>
-                <div class="bar-home" style="width:46.5%">DEN 46.5%</div>
+                <div class="bar-away" style="width:55.5%">BUF 55.5%</div>
+                <div class="bar-home" style="width:44.5%">DEN 44.5%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>DEN +1.0</strong></div>
+                <div><span>Model Spread</span><strong>DEN +1.6</strong></div>
                 <div><span>Market Spread</span><strong>DEN +3.0</strong></div>
-                <div><span>Model Total</span><strong>50.8</strong></div>
+                <div><span>Model Total</span><strong>50.3</strong></div>
                 <div><span>Market Total</span><strong>53.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-22.1, +21.9] · 90% Total CI: [30.7, 74.7]</div>
+              <div class="ci">90% Margin CI: [-22.6, +21.4] · 90% Total CI: [30.0, 74.1]</div>
               <div class="ci">Injuries — BUF: Landon Jackson (DE Out) | DEN: Alex Singleton (LB Out), Jonathon Cooper (LB Out)</div>
-              <ul class="drivers"><li><span>is_high_altitude</span><span class="pos">+0.60 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.56 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.46 pts</span></li><li><span>away_qb_rating</span><span class="neg">-0.39 pts</span></li></ul>
+              <ul class="drivers"><li><span>is_high_altitude</span><span class="pos">+0.57 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.52 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.45 pts</span></li><li><span>away_qb_rating</span><span class="neg">-0.38 pts</span></li></ul>
             </article>
             
             <article class="card">
@@ -159,209 +148,209 @@
                 <span class="badge neutral">Cover 42.1% · Push 0.0%</span>
               </div>
               <div class="matchup">
-                <div><strong>GB</strong> <span class="score">24.8</span><div class="qb">QB: Jordan Love</div></div>
+                <div><strong>GB</strong> <span class="score">24.6</span><div class="qb">QB: Jordan Love</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">26.1</span> <strong>CHI</strong><div class="qb">QB: Caleb Williams</div></div>
+                <div class="right"><span class="score">25.9</span> <strong>CHI</strong><div class="qb">QB: Caleb Williams</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:45.6%">GB 45.6%</div>
-                <div class="bar-home" style="width:54.4%">CHI 54.4%</div>
+                <div class="bar-away" style="width:45.7%">GB 45.7%</div>
+                <div class="bar-home" style="width:54.3%">CHI 54.3%</div>
               </div>
               <div class="metrics">
                 <div><span>Model Spread</span><strong>CHI -1.3</strong></div>
                 <div><span>Market Spread</span><strong>CHI -3.5</strong></div>
-                <div><span>Model Total</span><strong>51.0</strong></div>
+                <div><span>Model Total</span><strong>50.5</strong></div>
                 <div><span>Market Total</span><strong>47.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-19.8, +24.2] · 90% Total CI: [30.9, 74.9]</div>
+              <div class="ci">90% Margin CI: [-19.7, +24.3] · 90% Total CI: [30.3, 74.4]</div>
               <div class="ci">Injuries — GB: Brandon Cisse (CB Out), Collin Oliver (LB Out) | CHI: Kyler Gordon (CB Out), Clark Phillips III (CB Out)</div>
-              <ul class="drivers"><li><span>away_qb_rating</span><span class="neg">-0.46 pts</span></li><li><span>elo_diff</span><span class="pos">+0.43 pts</span></li><li><span>away_short_week</span><span class="neg">-0.35 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.30 pts</span></li></ul>
+              <ul class="drivers"><li><span>away_qb_rating</span><span class="neg">-0.45 pts</span></li><li><span>elo_diff</span><span class="pos">+0.41 pts</span></li><li><span>away_short_week</span><span class="neg">-0.34 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.30 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-25</span>
-                <span class="badge neutral">Cover 50.1% · Push 0.0%</span>
+                <span class="badge neutral">Cover 49.2% · Push 0.0%</span>
               </div>
               <div class="matchup">
-                <div><strong>LAR</strong> <span class="score">20.2</span><div class="qb">QB: Matthew Stafford</div></div>
+                <div><strong>LAR</strong> <span class="score">20.1</span><div class="qb">QB: Matthew Stafford</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">23.8</span> <strong>SEA</strong><div class="qb">QB: Sam Darnold</div></div>
+                <div class="right"><span class="score">23.5</span> <strong>SEA</strong><div class="qb">QB: Sam Darnold</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:37.7%">LAR 37.7%</div>
-                <div class="bar-home" style="width:62.3%">SEA 62.3%</div>
+                <div class="bar-away" style="width:38.5%">LAR 38.5%</div>
+                <div class="bar-home" style="width:61.5%">SEA 61.5%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>SEA -3.7</strong></div>
+                <div><span>Model Spread</span><strong>SEA -3.4</strong></div>
                 <div><span>Market Spread</span><strong>SEA -3.5</strong></div>
-                <div><span>Model Total</span><strong>44.0</strong></div>
+                <div><span>Model Total</span><strong>43.5</strong></div>
                 <div><span>Market Total</span><strong>38.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-17.4, +26.6] · 90% Total CI: [23.9, 68.0]</div>
+              <div class="ci">90% Margin CI: [-17.6, +26.5] · 90% Total CI: [23.3, 67.4]</div>
               <div class="ci">Injuries — LAR: Davante Adams (WR Out) | SEA: Josh Jobe (CB Out), Zach Charbonnet (RB Out)</div>
-              <ul class="drivers"><li><span>adj_pts_total_est</span><span class="pos">+0.43 pts</span></li><li><span>away_short_week</span><span class="neg">-0.35 pts</span></li><li><span>coach_margin_diff</span><span class="pos">+0.31 pts</span></li><li><span>away_qb_rating</span><span class="neg">-0.29 pts</span></li></ul>
+              <ul class="drivers"><li><span>adj_pts_total_est</span><span class="pos">+0.43 pts</span></li><li><span>away_short_week</span><span class="neg">-0.34 pts</span></li><li><span>coach_margin_diff</span><span class="pos">+0.30 pts</span></li><li><span>qb_delta_diff</span><span class="pos">+0.29 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-26</span>
-                <span class="badge neutral">Cover 55.7% · Push 0.0%</span>
+                <span class="badge neutral">Cover 60.7% · Push 0.0%</span>
               </div>
               <div class="matchup">
-                <div><strong>CIN</strong> <span class="score">27.1</span><div class="qb">QB: Joe Burrow</div></div>
+                <div><strong>CIN</strong> <span class="score">26.7</span><div class="qb">QB: Joe Burrow</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">20.5</span> <strong>IND</strong><div class="qb">QB: Anthony Richardson</div></div>
+                <div class="right"><span class="score">20.6</span> <strong>IND</strong><div class="qb">QB: Anthony Richardson</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:71.3%">CIN 71.3%</div>
-                <div class="bar-home" style="width:28.6%">IND 28.6%</div>
+                <div class="bar-away" style="width:69.8%">CIN 69.8%</div>
+                <div class="bar-home" style="width:30.2%">IND 30.2%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>IND +6.6</strong></div>
-                <div><span>Market Spread</span><strong>IND +8.5</strong></div>
-                <div><span>Model Total</span><strong>47.7</strong></div>
-                <div><span>Market Total</span><strong>53.5</strong></div>
+                <div><span>Model Spread</span><strong>IND +6.1</strong></div>
+                <div><span>Market Spread</span><strong>IND +9.5</strong></div>
+                <div><span>Model Total</span><strong>47.3</strong></div>
+                <div><span>Market Total</span><strong>54.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-27.7, +16.3] · 90% Total CI: [27.6, 71.6]</div>
+              <div class="ci">90% Margin CI: [-27.1, +16.9] · 90% Total CI: [27.1, 71.2]</div>
               <div class="ci">Injuries — CIN: None major | IND: Justin Walley (CB Out)</div>
-              <ul class="drivers"><li><span>qb_rating_diff</span><span class="neg">-0.81 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.72 pts</span></li><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>elo_diff</span><span class="neg">-0.60 pts</span></li></ul>
+              <ul class="drivers"><li><span>qb_rating_diff</span><span class="neg">-0.79 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.68 pts</span></li><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>elo_diff</span><span class="neg">-0.58 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-26</span>
-                <span class="badge neutral">Cover 39.4% · Push 3.1%</span>
+                <span class="badge neutral">Cover 40.5% · Push 3.2%</span>
               </div>
               <div class="matchup">
-                <div><strong>WAS</strong> <span class="score">19.1</span><div class="qb">QB: Jayden Daniels</div></div>
+                <div><strong>WAS</strong> <span class="score">18.9</span><div class="qb">QB: Jayden Daniels</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">23.5</span> <strong>MIN</strong><div class="qb">QB: Kirk Cousins</div></div>
+                <div class="right"><span class="score">23.7</span> <strong>MIN</strong><div class="qb">QB: Kirk Cousins</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:35.3%">WAS 35.3%</div>
-                <div class="bar-home" style="width:64.7%">MIN 64.7%</div>
+                <div class="bar-away" style="width:34.1%">WAS 34.1%</div>
+                <div class="bar-home" style="width:65.9%">MIN 65.9%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>MIN -4.4</strong></div>
+                <div><span>Model Spread</span><strong>MIN -4.8</strong></div>
                 <div><span>Market Spread</span><strong>MIN -7.0</strong></div>
-                <div><span>Model Total</span><strong>42.7</strong></div>
+                <div><span>Model Total</span><strong>42.6</strong></div>
                 <div><span>Market Total</span><strong>42.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-16.6, +27.4] · 90% Total CI: [22.6, 66.6]</div>
+              <div class="ci">90% Margin CI: [-16.2, +27.8] · 90% Total CI: [22.4, 66.5]</div>
               <div class="ci">Injuries — WAS: Treylon Burks (WR Out), Charles Omenihu (DE Out), Quan Martin (S Out) | MIN: Josh Oliver (TE Out), Kyle Van Noy (LB Out)</div>
-              <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_pts_total_est</span><span class="pos">+0.65 pts</span></li><li><span>elo_diff</span><span class="pos">+0.56 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.45 pts</span></li></ul>
+              <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_pts_total_est</span><span class="pos">+0.65 pts</span></li><li><span>elo_diff</span><span class="pos">+0.53 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.43 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-27</span>
-                <span class="badge neutral">Cover 36.9% · Push 0.0%</span>
+                <span class="badge neutral">Cover 32.6% · Push 0.0%</span>
               </div>
               <div class="matchup">
-                <div><strong>ARI</strong> <span class="score">20.3</span><div class="qb">QB: Kedon Slovis</div></div>
+                <div><strong>ARI</strong> <span class="score">21.1</span><div class="qb">QB: Kedon Slovis</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">22.9</span> <strong>NO</strong><div class="qb">QB: Spencer Rattler</div></div>
+                <div class="right"><span class="score">22.3</span> <strong>NO</strong><div class="qb">QB: Spencer Rattler</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:41.0%">ARI 41.0%</div>
-                <div class="bar-home" style="width:59.0%">NO 59.0%</div>
+                <div class="bar-away" style="width:45.8%">ARI 45.8%</div>
+                <div class="bar-home" style="width:54.2%">NO 54.2%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>NO -2.7</strong></div>
+                <div><span>Model Spread</span><strong>NO -1.2</strong></div>
                 <div><span>Market Spread</span><strong>NO -6.5</strong></div>
-                <div><span>Model Total</span><strong>43.2</strong></div>
-                <div><span>Market Total</span><strong>44.5</strong></div>
+                <div><span>Model Total</span><strong>43.4</strong></div>
+                <div><span>Market Total</span><strong>45.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-18.4, +25.6] · 90% Total CI: [23.1, 67.1]</div>
-              <div class="ci">Injuries — ARI: None major | NO: None major</div>
-              <ul class="drivers"><li><span>away_qb_rating</span><span class="pos">+0.40 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.40 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.37 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.36 pts</span></li></ul>
+              <div class="ci">90% Margin CI: [-19.8, +24.3] · 90% Total CI: [23.2, 67.3]</div>
+              <div class="ci">Injuries — ARI: Kedon Slovis (QB Out) | NO: Tyler Shough (QB Out), Martin Emerson (CB Out)</div>
+              <ul class="drivers"><li><span>inj_qb_risk_diff</span><span class="neg">-0.65 pts</span></li><li><span>away_qb_rating</span><span class="pos">+0.39 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.38 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.36 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-27</span>
-                <span class="badge neutral">Cover 57.2% · Push 3.3%</span>
+                <span class="badge neutral">Cover 53.9% · Push 3.0%</span>
               </div>
               <div class="matchup">
-                <div><strong>CAR</strong> <span class="score">22.4</span><div class="qb">QB: Bryce Young</div></div>
+                <div><strong>CAR</strong> <span class="score">23.1</span><div class="qb">QB: Bryce Young</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">22.3</span> <strong>PIT</strong><div class="qb">QB: Will Howard</div></div>
+                <div class="right"><span class="score">21.8</span> <strong>PIT</strong><div class="qb">QB: Will Howard</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:50.4%">CAR 50.4%</div>
-                <div class="bar-home" style="width:49.6%">PIT 49.6%</div>
+                <div class="bar-away" style="width:54.1%">CAR 54.1%</div>
+                <div class="bar-home" style="width:45.9%">PIT 45.9%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>PIT +0.1</strong></div>
+                <div><span>Model Spread</span><strong>PIT +1.2</strong></div>
                 <div><span>Market Spread</span><strong>PIT +3.0</strong></div>
-                <div><span>Model Total</span><strong>44.6</strong></div>
+                <div><span>Model Total</span><strong>44.9</strong></div>
                 <div><span>Market Total</span><strong>42.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-21.2, +22.8] · 90% Total CI: [24.5, 68.6]</div>
-              <div class="ci">Injuries — CAR: None major | PIT: None major</div>
-              <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.49 pts</span></li><li><span>coach_margin_diff</span><span class="pos">+0.45 pts</span></li><li><span>qb_rating_diff</span><span class="neg">-0.44 pts</span></li></ul>
+              <div class="ci">90% Margin CI: [-22.2, +21.8] · 90% Total CI: [24.7, 68.8]</div>
+              <div class="ci">Injuries — CAR: Patrick Jones II (LB Out) | PIT: Mason Rudolph (QB Out), Mason McCormick (G Out)</div>
+              <ul class="drivers"><li><span>inj_qb_risk_diff</span><span class="neg">-0.90 pts</span></li><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.46 pts</span></li><li><span>qb_delta_diff</span><span class="neg">-0.44 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-27</span>
-                <span class="badge neutral">Cover 42.3% · Push 3.2%</span>
+                <span class="badge neutral">Cover 42.7% · Push 3.2%</span>
               </div>
               <div class="matchup">
-                <div><strong>CLE</strong> <span class="score">19.2</span><div class="qb">QB: Shedeur Sanders</div></div>
+                <div><strong>CLE</strong> <span class="score">20.6</span><div class="qb">QB: Shedeur Sanders</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">20.5</span> <strong>BAL</strong><div class="qb">QB: Jacoby Brissett</div></div>
+                <div class="right"><span class="score">22.0</span> <strong>BAL</strong><div class="qb">QB: Jacoby Brissett</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:45.5%">CLE 45.5%</div>
-                <div class="bar-home" style="width:54.5%">BAL 54.5%</div>
+                <div class="bar-away" style="width:45.1%">CLE 45.1%</div>
+                <div class="bar-home" style="width:54.9%">BAL 54.9%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>BAL -1.3</strong></div>
+                <div><span>Model Spread</span><strong>BAL -1.4</strong></div>
                 <div><span>Market Spread</span><strong>BAL -3.0</strong></div>
-                <div><span>Model Total</span><strong>39.7</strong></div>
+                <div><span>Model Total</span><strong>42.6</strong></div>
                 <div><span>Market Total</span><strong>41.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-19.7, +24.3] · 90% Total CI: [19.6, 63.6]</div>
-              <div class="ci">Injuries — CLE: None major | BAL: None major</div>
-              <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>away_qb_rating</span><span class="pos">+0.39 pts</span></li><li><span>short_explosive_diff</span><span class="pos">+0.31 pts</span></li><li><span>adj_pts_total_est</span><span class="pos">+0.30 pts</span></li></ul>
+              <div class="ci">90% Margin CI: [-19.5, +24.5] · 90% Total CI: [22.4, 66.5]</div>
+              <div class="ci">Injuries — CLE: Tyson Campbell (CB Out) | BAL: Nate Wiggins (CB Doubtful), Mike Green (LB Out)</div>
+              <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_expl_diff</span><span class="pos">+0.48 pts</span></li><li><span>away_qb_rating</span><span class="pos">+0.38 pts</span></li><li><span>adj_pts_total_est</span><span class="pos">+0.29 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-27</span>
-                <span class="badge neutral">Cover 46.7% · Push 0.0%</span>
+                <span class="badge neutral">Cover 47.3% · Push 0.0%</span>
               </div>
               <div class="matchup">
                 <div><strong>JAX</strong> <span class="score">28.2</span><div class="qb">QB: Trevor Lawrence</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">23.9</span> <strong>DAL</strong><div class="qb">QB: Dak Prescott</div></div>
+                <div class="right"><span class="score">24.1</span> <strong>DAL</strong><div class="qb">QB: Dak Prescott</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:64.4%">JAX 64.4%</div>
-                <div class="bar-home" style="width:35.6%">DAL 35.6%</div>
+                <div class="bar-away" style="width:63.7%">JAX 63.7%</div>
+                <div class="bar-home" style="width:36.3%">DAL 36.3%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>DAL +4.3</strong></div>
+                <div><span>Model Spread</span><strong>DAL +4.1</strong></div>
                 <div><span>Market Spread</span><strong>DAL +3.5</strong></div>
-                <div><span>Model Total</span><strong>52.1</strong></div>
+                <div><span>Model Total</span><strong>52.3</strong></div>
                 <div><span>Market Total</span><strong>55.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-25.4, +18.6] · 90% Total CI: [32.1, 76.1]</div>
+              <div class="ci">90% Margin CI: [-25.1, +18.9] · 90% Total CI: [32.1, 76.2]</div>
               <div class="ci">Injuries — JAX: None major | DAL: None major</div>
-              <ul class="drivers"><li><span>adj_pts_total_est</span><span class="neg">-0.86 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.85 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.79 pts</span></li><li><span>elo_diff</span><span class="neg">-0.78 pts</span></li></ul>
+              <ul class="drivers"><li><span>adj_pts_total_est</span><span class="neg">-0.86 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.80 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.75 pts</span></li><li><span>elo_diff</span><span class="neg">-0.74 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-27</span>
-                <span class="badge neutral">Cover 54.5% · Push 0.0%</span>
+                <span class="badge neutral">Cover 54.4% · Push 0.0%</span>
               </div>
               <div class="matchup">
-                <div><strong>LAC</strong> <span class="score">20.9</span><div class="qb">QB: Justin Herbert</div></div>
+                <div><strong>LAC</strong> <span class="score">21.3</span><div class="qb">QB: Justin Herbert</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">17.9</span> <strong>MIA</strong><div class="qb">QB: Kyle McCord</div></div>
+                <div class="right"><span class="score">18.3</span> <strong>MIA</strong><div class="qb">QB: Kyle McCord</div></div>
               </div>
               <div class="bar-wrap">
                 <div class="bar-away" style="width:60.1%">LAC 60.1%</div>
@@ -370,137 +359,137 @@
               <div class="metrics">
                 <div><span>Model Spread</span><strong>MIA +3.0</strong></div>
                 <div><span>Market Spread</span><strong>MIA +4.5</strong></div>
-                <div><span>Model Total</span><strong>38.9</strong></div>
+                <div><span>Model Total</span><strong>39.6</strong></div>
                 <div><span>Market Total</span><strong>42.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-24.1, +19.9] · 90% Total CI: [18.8, 62.8]</div>
-              <div class="ci">Injuries — LAC: None major | MIA: None major</div>
-              <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.53 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.46 pts</span></li><li><span>adj_pts_total_est</span><span class="pos">+0.39 pts</span></li></ul>
+              <div class="ci">90% Margin CI: [-24.0, +20.0] · 90% Total CI: [19.4, 63.5]</div>
+              <div class="ci">Injuries — LAC: Tre Harris (WR Out), Daiyan Henley (LB Out) | MIA: Jonah Savaiinaea (G Out), Zayne Anderson (S Out)</div>
+              <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.52 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.44 pts</span></li><li><span>adj_sr_diff</span><span class="neg">-0.40 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-27</span>
-                <span class="badge neutral">Cover 33.7% · Push 3.1%</span>
+                <span class="badge neutral">Cover 37.3% · Push 3.1%</span>
               </div>
               <div class="matchup">
-                <div><strong>NE</strong> <span class="score">21.8</span><div class="qb">QB: Tommy DeVito</div></div>
+                <div><strong>NE</strong> <span class="score">21.6</span><div class="qb">QB: Tommy DeVito</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">20.5</span> <strong>NYJ</strong><div class="qb">QB: Geno Smith</div></div>
+                <div class="right"><span class="score">21.4</span> <strong>NYJ</strong><div class="qb">QB: Geno Smith</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:54.6%">NE 54.6%</div>
-                <div class="bar-home" style="width:45.4%">NYJ 45.4%</div>
+                <div class="bar-away" style="width:50.7%">NE 50.7%</div>
+                <div class="bar-home" style="width:49.3%">NYJ 49.3%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>NYJ +1.4</strong></div>
+                <div><span>Model Spread</span><strong>NYJ +0.2</strong></div>
                 <div><span>Market Spread</span><strong>NYJ -3.0</strong></div>
-                <div><span>Model Total</span><strong>42.3</strong></div>
+                <div><span>Model Total</span><strong>42.9</strong></div>
                 <div><span>Market Total</span><strong>41.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-22.4, +21.6] · 90% Total CI: [22.2, 66.2]</div>
-              <div class="ci">Injuries — NE: None major | NYJ: None major</div>
-              <ul class="drivers"><li><span>coach_margin_diff</span><span class="neg">-0.77 pts</span></li><li><span>elo_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.57 pts</span></li><li><span>away_qb_rating</span><span class="pos">+0.41 pts</span></li></ul>
+              <div class="ci">90% Margin CI: [-21.2, +22.8] · 90% Total CI: [22.7, 66.8]</div>
+              <div class="ci">Injuries — NE: Drake Maye (QB Out), Tommy DeVito (QB Questionable) | NYJ: None major</div>
+              <ul class="drivers"><li><span>inj_qb_risk_diff</span><span class="pos">+1.38 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.73 pts</span></li><li><span>elo_diff</span><span class="neg">-0.63 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.54 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-27</span>
-                <span class="badge neutral">Cover 48.4% · Push 3.5%</span>
+                <span class="badge neutral">Cover 52.8% · Push 0.0%</span>
               </div>
               <div class="matchup">
-                <div><strong>SF</strong> <span class="score">25.8</span><div class="qb">QB: Brock Purdy</div></div>
+                <div><strong>SF</strong> <span class="score">25.1</span><div class="qb">QB: Brock Purdy</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">23.0</span> <strong>KC</strong><div class="qb">QB: Patrick Mahomes</div></div>
+                <div class="right"><span class="score">23.6</span> <strong>KC</strong><div class="qb">QB: Patrick Mahomes</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:59.4%">SF 59.4%</div>
-                <div class="bar-home" style="width:40.6%">KC 40.6%</div>
+                <div class="bar-away" style="width:55.2%">SF 55.2%</div>
+                <div class="bar-home" style="width:44.8%">KC 44.8%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>KC +2.8</strong></div>
-                <div><span>Market Spread</span><strong>KC +3.0</strong></div>
-                <div><span>Model Total</span><strong>48.8</strong></div>
-                <div><span>Market Total</span><strong>47.5</strong></div>
+                <div><span>Model Spread</span><strong>KC +1.6</strong></div>
+                <div><span>Market Spread</span><strong>KC +2.5</strong></div>
+                <div><span>Model Total</span><strong>48.7</strong></div>
+                <div><span>Market Total</span><strong>46.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-23.9, +20.1] · 90% Total CI: [28.7, 72.7]</div>
-              <div class="ci">Injuries — SF: None major | KC: None major</div>
-              <ul class="drivers"><li><span>away_qb_rating</span><span class="neg">-0.72 pts</span></li><li><span>elo_diff</span><span class="neg">-0.55 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.46 pts</span></li><li><span>qb_rating_diff</span><span class="neg">-0.41 pts</span></li></ul>
+              <div class="ci">90% Margin CI: [-22.5, +21.5] · 90% Total CI: [28.5, 72.6]</div>
+              <div class="ci">Injuries — SF: Deommodore Lenoir (CB Out), Dominick Puni (G Out), Mike Evans (WR Out), Deebo Samuel Sr. (WR Out) | KC: Felix Anudike-Uzomah (DE Out)</div>
+              <ul class="drivers"><li><span>away_qb_rating</span><span class="neg">-0.70 pts</span></li><li><span>elo_diff</span><span class="neg">-0.52 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.43 pts</span></li><li><span>rest_diff</span><span class="neg">-0.40 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-27</span>
-                <span class="badge neutral">Cover 48.5% · Push 3.6%</span>
+                <span class="badge neutral">Cover 47.1% · Push 3.5%</span>
               </div>
               <div class="matchup">
-                <div><strong>TB</strong> <span class="score">20.9</span><div class="qb">QB: Baker Mayfield</div></div>
+                <div><strong>TB</strong> <span class="score">21.9</span><div class="qb">QB: Baker Mayfield</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">18.1</span> <strong>ATL</strong><div class="qb">QB: Daniel Jones</div></div>
+                <div class="right"><span class="score">18.7</span> <strong>ATL</strong><div class="qb">QB: Daniel Jones</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:59.2%">TB 59.2%</div>
-                <div class="bar-home" style="width:40.8%">ATL 40.8%</div>
+                <div class="bar-away" style="width:60.7%">TB 60.7%</div>
+                <div class="bar-home" style="width:39.3%">ATL 39.3%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>ATL +2.7</strong></div>
+                <div><span>Model Spread</span><strong>ATL +3.2</strong></div>
                 <div><span>Market Spread</span><strong>ATL +3.0</strong></div>
-                <div><span>Model Total</span><strong>39.0</strong></div>
-                <div><span>Market Total</span><strong>42.5</strong></div>
+                <div><span>Model Total</span><strong>40.6</strong></div>
+                <div><span>Market Total</span><strong>41.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-23.8, +20.2] · 90% Total CI: [18.9, 62.9]</div>
-              <div class="ci">Injuries — TB: None major | ATL: None major</div>
-              <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.52 pts</span></li><li><span>home_qb_delta</span><span class="neg">-0.40 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.38 pts</span></li></ul>
+              <div class="ci">90% Margin CI: [-24.2, +19.9] · 90% Total CI: [20.3, 64.5]</div>
+              <div class="ci">Injuries — TB: Antoine Winfield Jr. (S Out), Bucky Irving (RB Out) | ATL: Drake London (WR Out), Billy Bowman Jr. (CB Out), Bijan Robinson (RB Out)</div>
+              <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.49 pts</span></li><li><span>home_qb_delta</span><span class="neg">-0.42 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.37 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-27</span>
-                <span class="badge neutral">Cover 31.6% · Push 3.1%</span>
+                <span class="badge neutral">Cover 32.2% · Push 3.1%</span>
               </div>
               <div class="matchup">
-                <div><strong>TEN</strong> <span class="score">25.1</span><div class="qb">QB: Cam Ward</div></div>
+                <div><strong>TEN</strong> <span class="score">25.4</span><div class="qb">QB: Cam Ward</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">23.0</span> <strong>LV</strong><div class="qb">QB: Fernando Mendoza</div></div>
+                <div class="right"><span class="score">23.6</span> <strong>LV</strong><div class="qb">QB: Fernando Mendoza</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:57.0%">TEN 57.0%</div>
-                <div class="bar-home" style="width:43.0%">LV 43.0%</div>
+                <div class="bar-away" style="width:56.4%">TEN 56.4%</div>
+                <div class="bar-home" style="width:43.6%">LV 43.6%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>LV +2.1</strong></div>
+                <div><span>Model Spread</span><strong>LV +1.9</strong></div>
                 <div><span>Market Spread</span><strong>LV -3.0</strong></div>
-                <div><span>Model Total</span><strong>48.1</strong></div>
+                <div><span>Model Total</span><strong>49.0</strong></div>
                 <div><span>Market Total</span><strong>51.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-23.1, +20.9] · 90% Total CI: [28.1, 72.1]</div>
-              <div class="ci">Injuries — TEN: None major | LV: None major</div>
-              <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.60 pts</span></li><li><span>short_success_diff</span><span class="neg">-0.39 pts</span></li><li><span>is_dome</span><span class="neg">-0.32 pts</span></li></ul>
+              <div class="ci">90% Margin CI: [-22.9, +21.2] · 90% Total CI: [28.8, 72.9]</div>
+              <div class="ci">Injuries — TEN: Carnell Tate (WR Out), John Franklin-Myers (DE Out) | LV: Jeremy Chinn (S Out), Michael Mayer (TE Out)</div>
+              <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.60 pts</span></li><li><span>qb_delta_diff</span><span class="neg">-0.31 pts</span></li><li><span>is_dome</span><span class="neg">-0.31 pts</span></li></ul>
             </article>
             
             <article class="card">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · 2026-12-28</span>
-                <span class="badge neutral">Cover 55.7% · Push 3.0%</span>
+                <span class="badge neutral">Cover 56.0% · Push 3.3%</span>
               </div>
               <div class="matchup">
-                <div><strong>NYG</strong> <span class="score">22.1</span><div class="qb">QB: J.J. McCarthy</div></div>
+                <div><strong>NYG</strong> <span class="score">21.9</span><div class="qb">QB: J.J. McCarthy</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">30.5</span> <strong>DET</strong><div class="qb">QB: Jared Goff</div></div>
+                <div class="right"><span class="score">30.4</span> <strong>DET</strong><div class="qb">QB: Jared Goff</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:23.7%">NYG 23.7%</div>
-                <div class="bar-home" style="width:76.3%">DET 76.3%</div>
+                <div class="bar-away" style="width:23.4%">NYG 23.4%</div>
+                <div class="bar-home" style="width:76.6%">DET 76.6%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>DET -8.4</strong></div>
+                <div><span>Model Spread</span><strong>DET -8.5</strong></div>
                 <div><span>Market Spread</span><strong>DET -6.0</strong></div>
-                <div><span>Model Total</span><strong>52.6</strong></div>
+                <div><span>Model Total</span><strong>52.2</strong></div>
                 <div><span>Market Total</span><strong>50.5</strong></div>
               </div>
-              <div class="ci">90% Margin CI: [-12.7, +31.3] · 90% Total CI: [32.5, 76.5]</div>
+              <div class="ci">90% Margin CI: [-12.5, +31.6] · 90% Total CI: [32.0, 76.1]</div>
               <div class="ci">Injuries — NYG: None major | DET: None major</div>
-              <ul class="drivers"><li><span>qb_returning_diff</span><span class="pos">+0.65 pts</span></li><li><span>qb_rating_diff</span><span class="pos">+0.61 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.55 pts</span></li><li><span>elo_diff</span><span class="pos">+0.55 pts</span></li></ul>
+              <ul class="drivers"><li><span>qb_returning_diff</span><span class="pos">+0.65 pts</span></li><li><span>qb_rating_diff</span><span class="pos">+0.59 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.53 pts</span></li><li><span>elo_diff</span><span class="pos">+0.53 pts</span></li></ul>
             </article>
             </section>
 </body>
