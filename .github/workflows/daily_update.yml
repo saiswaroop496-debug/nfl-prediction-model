@@ -1,0 +1,65 @@
+name: Daily NFL Data Sync, Predictions & Pages Deploy
+
+on:
+  schedule:
+    # Runs daily at 11:00 UTC (6:00 AM US Eastern / 4:30 PM IST)
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  update-and-publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Set up Python & install dependencies
+        run: uv sync
+
+      - name: Sync latest NFL data, odds, backtest, and predictions
+        run: |
+          uv run nfl-pred sync --force
+          uv run nfl-pred snapshot-odds || true
+          uv run nfl-pred backtest
+          uv run nfl-pred predict
+
+      - name: Prepare static site in docs/
+        run: |
+          mkdir -p docs
+          cp reports/latest_report.html docs/index.html
+          cp reports/backtest_summary.json docs/backtest_summary.json || true
+
+      - name: Commit updated predictions & CLV log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/ data/clv_log.csv
+          git diff --staged --quiet || git commit -m "chore: daily NFL predictions update [skip ci]"
+          git push
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

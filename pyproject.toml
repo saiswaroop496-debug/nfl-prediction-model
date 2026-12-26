@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nfl-pred"
+version = "0.1.0"
+description = "Leakage-proof NFL game prediction model with opponent-adjusted EPA, QB adjustment, LightGBM+Ridge ensemble, calibrated score distributions, and Elo/Market benchmarks."
+requires-python = ">=3.11"
+dependencies = [
+    "nflreadpy>=0.1.0",
+    "polars>=1.0.0",
+    "pandas>=2.2.0",
+    "pyarrow>=17.0.0",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "scikit-learn>=1.5.0",
+    "lightgbm>=4.5.0",
+    "requests>=2.32.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.7.0",
+    "joblib>=1.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+nfl-pred = "nfl_pred.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nfl_pred"]
