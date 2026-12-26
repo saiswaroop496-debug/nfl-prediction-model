@@ -283,6 +283,7 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
         res_preds = res_model.predict(merged)
         merged = merged.merge(res_preds, on="game_id", how="left")
 
+    gt_map = dict(zip(sched["game_id"].astype(str), sched["gametime"])) if "gametime" in sched.columns else {}
     records: list[dict] = []
     table = Table(title=f"Institutional Predictions — {target_season} Week {target_week}")
     table.add_column("Matchup", style="bold")
@@ -312,7 +313,11 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
             "season": int(row["season"]),
             "week": int(row["week"]),
             "gameday": str(row["gameday"])[:10],
-            "gametime": None if pd.isna(row.get("gametime")) else str(row.get("gametime"))[:5],
+            "gametime": (
+                None
+                if pd.isna(gt_map.get(str(row["game_id"])))
+                else str(gt_map.get(str(row["game_id"])))[:5]
+            ),
             "away_team": str(row["away_team"]),
             "home_team": str(row["home_team"]),
             "away_qb_id": row["away_qb_id"],

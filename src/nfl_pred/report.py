@@ -294,12 +294,18 @@ def render_html_report(
         )
         inj_a = ", ".join(f"{x['player']} ({x['pos']} {x['status']})" for x in p.get("away_notable_injuries", [])) or "None major"
         inj_h = ", ".join(f"{x['player']} ({x['pos']} {x['status']})" for x in p.get("home_notable_injuries", [])) or "None major"
+        act_a = p.get("actual_away_score")
+        act_h = p.get("actual_home_score")
+        if act_a is not None and act_h is not None and pd.notna(act_a) and pd.notna(act_h):
+            top_badge = f'<span class="badge good">FINAL {int(act_a)}–{int(act_h)}</span>'
+        else:
+            top_badge = f'<span class="badge neutral">Cover {p.get("home_cover_prob", 0.5)*100:.1f}% · Push {p.get("spread_push_prob", 0.0)*100:.1f}%</span>'
         cards_html.append(
             f"""
             <article class="card" data-ist-date="{html.escape(ist_date)}">
               <div class="card-top">
                 <span class="meta">Season {p['season']} · Week {p['week']} · <strong>{html.escape(ist_disp)}</strong></span>
-                <span class="badge neutral">Cover {p.get('home_cover_prob', 0.5)*100:.1f}% · Push {p.get('spread_push_prob', 0.0)*100:.1f}%</span>
+                {top_badge}
               </div>
               <div class="matchup">
                 <div><strong>{html.escape(a_full)}</strong> <span class="score">{p['pred_away_score']:.1f}</span><div class="qb">QB: {html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}</div></div>
