@@ -1061,7 +1061,7 @@ if __name__ == "__main__":
     parser.add_argument("--mode", type=str, default="closing", choices=["closing", "originator_synthetic"], help="Execution mode")
     parser.add_argument("--retrain-every", type=int, default=1, help="Retraining cadence in weeks (default: 1)")
     parser.add_argument("--max-disagreement", type=float, default=999.0, help="Max disagreement in points (deadband ceiling)")
-    parser.add_argument("--max-ev", type=float, default=1.0, help="Max perceived EV ceiling (e.g. 0.10 for 10%)")
+    parser.add_argument("--max-ev", type=float, default=1.0, help="Max perceived EV ceiling (e.g. 0.10 for 10 pct)")
     parser.add_argument("--flat-staking", action="store_true", help="Use equal-weight flat slate sizing policy")
     args = parser.parse_args()
 
