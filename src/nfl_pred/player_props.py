@@ -14,6 +14,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from nfl_pred.config import DATA_DIR, REPORTS_DIR, ensure_dirs, normalize_team
+from nfl_pred.player_features import build_player_week_features
 
 EXT_FEAT_PW = DATA_DIR / "external_lake" / "nfl_model" / "data" / "features" / "player_week.parquet"
 EXT_LAKE_PW = DATA_DIR / "external_lake" / "nfl_model" / "data" / "lake" / "player_week.parquet"
@@ -118,23 +119,29 @@ INJ_STATUS_MAP = {"out": 1.0, "doubtful": 0.78, "questionable": 0.25}
 
 
 def _load_player_modeling_frame(game_features_df: pd.DataFrame) -> pd.DataFrame:
-    if not (EXT_FEAT_PW.exists() and EXT_LAKE_PW.exists()):
+    if not EXT_LAKE_PW.exists():
         raise FileNotFoundError(
-            "Player feature store not found under data/external_lake/nfl_model/data/features/player_week.parquet."
+            "Raw player lake not found under data/external_lake/nfl_model/data/lake/player_week.parquet."
         )
 
-    pw = pd.read_parquet(EXT_FEAT_PW)
+    # Use the corruption-tested in-repo point-in-time generator (never the frozen external feature archive)
+    pw = build_player_week_features(min_season=2016)
     pw = pw[pw["position"].isin(["QB", "RB", "WR", "TE"])].copy()
     pw["team"] = pw["team"].map(normalize_team)
     pw["opponent_team"] = pw["opponent_team"].map(normalize_team)
-    pw["inj_status_num"] = (
-        pw["inj_report_status"].fillna("").astype(str).str.lower().str.strip().map(INJ_STATUS_MAP).fillna(0.0)
-    )
+    if "inj_report_status" in pw.columns:
+        pw["inj_status_num"] = (
+            pw["inj_report_status"].fillna("").astype(str).str.lower().str.strip().map(INJ_STATUS_MAP).fillna(0.0)
+        )
+    elif "inj_status_num" not in pw.columns:
+        pw["inj_status_num"] = 0.0
 
     # Join actual targets from raw weekly player stats (strictly on season, week, player_id)
     target_cols = ["season", "week", "player_id", "passing_yards", "passing_tds", "rushing_yards", "receiving_yards", "receptions", "fantasy_points_ppr"]
-    raw_cols = [c for c in target_cols if c in pd.read_parquet(EXT_LAKE_PW, columns=["player_id"]).columns or True]
     raw_pw = pd.read_parquet(EXT_LAKE_PW, columns=target_cols).drop_duplicates(subset=["season", "week", "player_id"])
+    drop_overlap = [c for c in target_cols if c not in ("season", "week", "player_id") and c in pw.columns]
+    if drop_overlap:
+        pw = pw.drop(columns=drop_overlap)
 
     df = pw.merge(raw_pw, on=["season", "week", "player_id"], how="left")
 

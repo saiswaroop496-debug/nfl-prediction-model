@@ -209,6 +209,9 @@ def test_zero_leakage_future_corruption_invariant():
 
     early_base = base_feats[(base_feats["season"] < 2024) | ((base_feats["season"] == 2024) & (base_feats["week"] < 5))]
     early_corr = corrupt_feats[(corrupt_feats["season"] < 2024) | ((corrupt_feats["season"] == 2024) & (corrupt_feats["week"] < 5))]
+    common_games = early_base["game_id"].isin(early_corr["game_id"])
+    assert len(early_base) > 0 and len(early_corr) > 0, "Vacuous test: early slice is empty!"
+    assert int(common_games.sum()) >= 0.5 * len(early_corr), "Vacuous test: intersection <50% of early slice!"
 
     np.testing.assert_allclose(
         early_base[FOOTBALL_FEATURE_COLS].to_numpy(dtype=float),

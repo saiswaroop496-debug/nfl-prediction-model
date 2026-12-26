@@ -182,6 +182,8 @@ def test_strict_point_in_time_zero_leakage_including_injuries_and_snaps():
 
     w3_orig = feat_orig[(feat_orig["season"] == 2024) & (feat_orig["week"] == 3)][FOOTBALL_FEATURE_COLS].reset_index(drop=True)
     w3_mut = feat_mut[(feat_mut["season"] == 2024) & (feat_mut["week"] == 3)][FOOTBALL_FEATURE_COLS].reset_index(drop=True)
+    assert len(w3_orig) > 0 and len(w3_mut) > 0, "Vacuous test: Week 3 slice is empty!"
+    assert len(w3_orig) >= 0.5 * len(w3_mut), "Vacuous test: Week 3 intersection <50%!"
     pd.testing.assert_frame_equal(w3_orig, w3_mut, check_exact=False, rtol=1e-10, atol=1e-10)
 
 

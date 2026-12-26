@@ -178,8 +178,12 @@ def test_end_to_end_outcome_corruption_2024_week5_identical():
         .reset_index(drop=True)
     )
 
-    assert len(w5_clean) > 0
+    assert len(w5_clean) > 0, "Vacuous test: w5_clean is empty!"
+    assert len(w5_corrupt) > 0, "Vacuous test: w5_corrupt is empty!"
     assert len(w5_clean) == len(w5_corrupt)
+    common_ids = set(w5_clean["player_id"]).intersection(set(w5_corrupt["player_id"]))
+    assert len(common_ids) > 0, "Vacuous test: common player_id intersection is empty!"
+    assert len(common_ids) >= 0.5 * len(w5_corrupt), "Vacuous test: intersection covers <50% of truncated slice!"
     assert (w5_clean["player_id"] == w5_corrupt["player_id"]).all()
 
     for col in PLAYER_FEATURE_COLS:

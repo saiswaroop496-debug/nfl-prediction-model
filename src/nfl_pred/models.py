@@ -117,15 +117,35 @@ class NFLEnsembleModel:
         self.margin_weights_: tuple[float, float, float] = (0.45, 0.30, 0.25)
         self.total_weights_: tuple[float, float, float] = (0.45, 0.30, 0.25)
         self.calibration_: ResidualCalibration | None = None
+        self.ridge_cv_diagnostics_: dict = {}
 
     def _make_ridge(self) -> Pipeline:
         return Pipeline(
             steps=[
                 ("imputer", SimpleImputer(strategy="median")),
                 ("scaler", StandardScaler()),
-                ("ridge", RidgeCV(alphas=np.logspace(0.8, 4.2, 25))),
+                ("ridge", RidgeCV(alphas=np.logspace(0.8, 4.2, 25), store_cv_results=True)),
             ]
         )
+
+    @staticmethod
+    def _extract_ridge_cv(pipe: Pipeline) -> dict:
+        reg = pipe.named_steps["ridge"]
+        info: dict = {
+            "selected_alpha": float(reg.alpha_),
+            "alphas": [float(a) for a in reg.alphas],
+        }
+        cv_arr = getattr(reg, "cv_results_", None)
+        if cv_arr is None:
+            cv_arr = getattr(reg, "cv_values_", None)
+        if cv_arr is not None:
+            mse = np.mean(np.asarray(cv_arr, dtype=float), axis=0)
+            info["cv_mse"] = [float(x) for x in mse]
+            min_mse = float(np.min(mse))
+            info["min_cv_mse"] = min_mse
+            # Plateau width: how many alphas sit within 1% of the minimum CV MSE
+            info["plateau_count_1pct"] = int(np.sum(mse <= min_mse * 1.01))
+        return info
 
     def _make_huber(self) -> Pipeline:
         return Pipeline(
@@ -317,6 +337,10 @@ class NFLEnsembleModel:
 
         self.margin_ridge_ = self._make_ridge().fit(X, y_margin)
         self.total_ridge_ = self._make_ridge().fit(X, y_total)
+        self.ridge_cv_diagnostics_ = {
+            "margin": self._extract_ridge_cv(self.margin_ridge_),
+            "total": self._extract_ridge_cv(self.total_ridge_),
+        }
         self.margin_huber_ = self._make_huber().fit(X, y_margin)
         self.total_huber_ = self._make_huber().fit(X, y_total)
         self.lgb_imputer_ = SimpleImputer(strategy="median").fit(X)

@@ -354,6 +354,16 @@ def sync_nflverse_data(
         ]
         injuries = injuries[keep_inj].copy()
         injuries["team"] = injuries["team"].map(normalize_team)
+        # Resolve duplicate (season, week, team, gsis_id) rows deterministically by keeping highest severity status
+        if {"season", "week", "team", "gsis_id"}.issubset(injuries.columns):
+            _sev = {"out": 4, "ir": 4, "pup": 4, "doubtful": 3, "questionable": 2, "probable": 1}
+            if "report_status" in injuries.columns:
+                injuries["_sev"] = injuries["report_status"].fillna("").astype(str).str.lower().str.strip().map(_sev).fillna(0)
+                injuries = injuries.sort_values("_sev", ascending=False).drop(columns=["_sev"])
+            injuries = injuries.drop_duplicates(subset=["season", "week", "team", "gsis_id"], keep="first").reset_index(drop=True)
+            assert len(injuries) == len(injuries.drop_duplicates(subset=["season", "week", "team", "gsis_id"])), (
+                "Injuries grain violation: duplicate (season, week, team, gsis_id) rows remain!"
+            )
     if not snap_counts.empty:
         keep_snp = [
             c
