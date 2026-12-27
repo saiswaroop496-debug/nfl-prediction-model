@@ -11,8 +11,8 @@
   "n_games": 1923,
   "models": {
     "ensemble_pure_football": {
-      "log_loss": 0.62287,
-      "brier": 0.2167,
+      "log_loss": 0.62288,
+      "brier": 0.21671,
       "accuracy": 0.6519,
       "ece": 0.0259,
       "margin_mae": 9.935,
@@ -66,7 +66,7 @@
   "bootstrap_vs_elo": {
     "log_loss": {
       "mean_diff": -0.01081,
-      "ci95_low": -0.01855,
+      "ci95_low": -0.01854,
       "ci95_high": -0.00333,
       "p_value_better": 0.002
     },
@@ -109,7 +109,7 @@
     "log_loss": {
       "n_games": 1916,
       "n_weeks": 147,
-      "mean_diff": 0.0153,
+      "mean_diff": 0.01531,
       "ci95_low": 0.00845,
       "ci95_high": 0.0219,
       "p_value_better": 1.0
