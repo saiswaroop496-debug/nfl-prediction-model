@@ -29,6 +29,7 @@ from nfl_pred.features import build_feature_table
 from nfl_pred.injuries import build_point_in_time_injury_features
 from nfl_pred.market_residual import MarketResidualModel, evaluate_market_residual_walk_forward
 from nfl_pred.models import NFLEnsembleModel
+from nfl_pred.ot_bookset import EMPIRICAL_NFL_OT_EXCESS_PTS, estimate_pregame_ot_prob, prob_over_regulation
 from nfl_pred.player_props import run_player_props_pipeline
 from nfl_pred.report import append_clv_log, render_html_report
 from nfl_pred.risk import build_slate_risk_recommendations
@@ -312,6 +313,7 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
         drivers = model.explain_row(merged.loc[[idx]], top_k=5)
         hyb_m = None if pd.isna(row.get("hybrid_margin")) else round(float(row["hybrid_margin"]), 2)
         hyb_t = None if pd.isna(row.get("hybrid_total")) else round(float(row["hybrid_total"]), 2)
+        p_ot_pre = estimate_pregame_ot_prob(float(row["pred_margin"]), float(row["pred_total"]))
         rec = {
             "game_id": str(row["game_id"]),
             "season": int(row["season"]),
@@ -332,6 +334,9 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
             "sim_home_win_prob": round(sim["sim_home_win_prob"], 4),
             "pred_margin": round(float(row["pred_margin"]), 2),
             "pred_total": round(float(row["pred_total"]), 2),
+            "pred_total_reg": round(float(row["pred_total"]) - p_ot_pre * EMPIRICAL_NFL_OT_EXCESS_PTS, 2),
+            "p_ot": p_ot_pre,
+            "reg_draw_be_odds": round(1.0 / max(0.001, p_ot_pre), 2),
             "hybrid_margin": hyb_m,
             "hybrid_total": hyb_t,
             "residual_spread_adj": None if pd.isna(row.get("residual_spread_adj")) else round(float(row["residual_spread_adj"]), 2),
@@ -354,6 +359,7 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
             "home_cover_prob": None if pd.isna(row.get("home_cover_prob")) else round(float(row["home_cover_prob"]), 4),
             "spread_push_prob": None if pd.isna(row.get("spread_push_prob")) else round(float(row["spread_push_prob"]), 4),
             "over_prob": None if pd.isna(row.get("over_prob")) else round(float(row["over_prob"]), 4),
+            "over_prob_reg": None if mt_val is None else round(prob_over_regulation(float(row["pred_total"]), mt_val, p_ot=p_ot_pre), 4),
             "total_push_prob": None if pd.isna(row.get("total_push_prob")) else round(float(row["total_push_prob"]), 4),
             "market_spread": None if pd.isna(row["market_spread"]) else float(row["market_spread"]),
             "market_total": None if pd.isna(row["market_total"]) else float(row["market_total"]),

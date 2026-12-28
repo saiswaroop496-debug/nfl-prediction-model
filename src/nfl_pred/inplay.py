@@ -11,6 +11,8 @@ import math
 
 from scipy.stats import norm
 
+from nfl_pred.ot_bookset import estimate_live_ot_prob, estimate_pregame_ot_prob
+
 REGULATION_SECONDS = 3600.0
 QUARTER_SECONDS = 900.0
 
@@ -74,6 +76,7 @@ def compute_inplay_projection(
     market_spread: float | None = None,
     market_total: float | None = None,
     possession_ep: float = 0.0,
+    period: int = 1,
 ) -> dict[str, float | None]:
     """Compute conditional live win %, cover %, projected final scores, and remaining uncertainty."""
     f = max(0.0, min(1.0, float(frac_remaining)))
@@ -101,6 +104,7 @@ def compute_inplay_projection(
             "live_sigma_margin": 0.0,
             "live_home_cover_prob": h_cov,
             "live_over_prob": over_p,
+            "live_p_ot": 1.0 if int(period) >= 5 or abs(diff_now) < 1e-6 else 0.0,
         }
 
     # Conditional Brownian-Bridge final margin & total given current score and possession
@@ -133,6 +137,16 @@ def compute_inplay_projection(
     if market_total is not None and math.isfinite(float(market_total)):
         over_p = float(max(0.001, min(0.999, norm.cdf((live_total - float(market_total)) / live_sigma_t))))
 
+    p_ot = estimate_live_ot_prob(
+        pregame_margin=pregame_margin,
+        pregame_total=pregame_total,
+        home_score=home_score,
+        away_score=away_score,
+        frac_remaining=f,
+        period=period,
+        possession_ep=possession_ep,
+        sigma_margin=sigma_margin,
+    )
     return {
         "live_home_win_prob": round(hw_prob, 4),
         "live_away_win_prob": round(1.0 - hw_prob, 4),
@@ -143,4 +157,6 @@ def compute_inplay_projection(
         "live_sigma_margin": round(live_sigma_m, 2),
         "live_home_cover_prob": None if h_cov is None else round(h_cov, 4),
         "live_over_prob": None if over_p is None else round(over_p, 4),
+        "live_p_ot": p_ot,
+        "reg_draw_be_odds": round(1.0 / max(0.001, p_ot), 2),
     }

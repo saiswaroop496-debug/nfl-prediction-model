@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from nfl_pred.config import DATA_DIR, REPORTS_DIR, ensure_dirs, full_team_name
+from nfl_pred.ot_bookset import estimate_pregame_ot_prob, prob_over_regulation
 from nfl_pred.risk import (
     calc_spread_cover_probs,
     calc_total_cover_probs,
@@ -330,9 +331,22 @@ def render_html_report(
             home_qb_prefix = ""
         ms_attr = "" if p.get("market_spread") is None or pd.isna(p.get("market_spread")) else f"{float(p['market_spread']):.2f}"
         mt_attr = "" if p.get("market_total") is None or pd.isna(p.get("market_total")) else f"{float(p['market_total']):.2f}"
+        p_ot_val = p.get("p_ot")
+        if p_ot_val is None or pd.isna(p_ot_val):
+            p_ot_val = estimate_pregame_ot_prob(float(p["pred_margin"]), float(p["pred_total"]))
+        else:
+            p_ot_val = float(p_ot_val)
+        x_be_val = round(1.0 / max(0.001, p_ot_val), 2)
+        ov_ot = p.get("over_prob")
+        ov_reg = p.get("over_prob_reg")
+        if ov_reg is None and mt_attr != "":
+            ov_reg = prob_over_regulation(float(p["pred_total"]), float(mt_attr), p_ot=p_ot_val)
+        ot_line_str = f"OT Risk: <strong>{p_ot_val*100:.2f}%</strong> (1xBet 'X' BE {x_be_val:.2f})"
+        if ov_ot is not None and pd.notna(ov_ot) and ov_reg is not None and pd.notna(ov_reg):
+            ot_line_str += f" · Total Over: {float(ov_ot)*100:.1f}% (Incl.OT) vs {float(ov_reg)*100:.1f}% (Reg-Only)"
         cards_html.append(
             f"""
-            <article class="card" data-game-id="{html.escape(str(p['game_id']))}" data-season="{int(p['season'])}" data-week="{int(p['week'])}" data-home="{html.escape(str(p['home_team']))}" data-away="{html.escape(str(p['away_team']))}" data-home-full="{html.escape(h_full)}" data-away-full="{html.escape(a_full)}" data-pre-home="{p['pred_home_score']:.1f}" data-pre-away="{p['pred_away_score']:.1f}" data-away-qb="{html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}" data-home-qb="{html.escape(str(p.get('home_qb_name') or p.get('home_qb_id') or 'TBD'))}" data-pred-margin="{float(p['pred_margin']):.4f}" data-pred-total="{float(p['pred_total']):.4f}" data-market-spread="{ms_attr}" data-market-total="{mt_attr}" data-ist-date="{html.escape(ist_date)}" data-final="{1 if is_final else 0}">
+            <article class="card" data-game-id="{html.escape(str(p['game_id']))}" data-season="{int(p['season'])}" data-week="{int(p['week'])}" data-home="{html.escape(str(p['home_team']))}" data-away="{html.escape(str(p['away_team']))}" data-home-full="{html.escape(h_full)}" data-away-full="{html.escape(a_full)}" data-pre-home="{p['pred_home_score']:.1f}" data-pre-away="{p['pred_away_score']:.1f}" data-away-qb="{html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}" data-home-qb="{html.escape(str(p.get('home_qb_name') or p.get('home_qb_id') or 'TBD'))}" data-pred-margin="{float(p['pred_margin']):.4f}" data-pred-total="{float(p['pred_total']):.4f}" data-p-ot="{p_ot_val:.4f}" data-market-spread="{ms_attr}" data-market-total="{mt_attr}" data-ist-date="{html.escape(ist_date)}" data-final="{1 if is_final else 0}">
               <div class="card-top">
                 <span class="meta">Season {p['season']} · Week {p['week']} · <strong>{html.escape(ist_disp)}</strong></span>
                 {top_badge}
@@ -353,6 +367,7 @@ def render_html_report(
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">{p['pred_total']:.1f}</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">{f"{p['market_total']:.1f}" if p.get('market_total') is not None and pd.notna(p.get('market_total')) else 'N/A'}</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">{ot_line_str}</div>
               <div class="ci">90% Margin CI: [{p['margin_p05']:+.1f}, {p['margin_p95']:+.1f}] · 90% Total CI: [{p['total_p05']:.1f}, {p['total_p95']:.1f}]</div>
               <div class="ci">Injuries — {p['away_team']}: {html.escape(inj_a)} | {p['home_team']}: {html.escape(inj_h)}</div>
               <ul class="drivers">{drivers_li}</ul>
@@ -428,6 +443,12 @@ def render_html_report(
   @keyframes pulseLive {{ 0%, 100% {{ opacity:1; }} 50% {{ opacity:0.68; }} }}
   .live-strip {{ background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.35); border-radius:8px; padding:6px 10px; margin-bottom:8px; font-size:0.77rem; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }}
   .live-banner {{ max-width:1320px; margin:0 auto 14px; background:var(--panel); border:1px solid rgba(56,189,248,0.35); border-radius:10px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:0.82rem; }}
+  .ot-grid {{ display:grid; grid-template-columns:1.25fr 1fr; gap:14px; }}
+  @media (max-width: 960px) {{ .ot-grid {{ grid-template-columns:1fr; }} }}
+  .ot-form {{ display:grid; grid-template-columns:1fr 1fr; gap:8px; background:rgba(8,13,26,0.45); border-radius:8px; padding:10px; font-size:0.78rem; }}
+  .ot-form label {{ display:block; color:var(--muted); }}
+  .ot-form input, .ot-form select {{ width:100%; margin-top:3px; padding:5px 7px; border-radius:6px; border:1px solid var(--border); background:#0b1325; color:var(--text); font-size:0.8rem; }}
+  .ot-out {{ margin-top:10px; background:rgba(8,13,26,0.55); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:0.8rem; }}
   .matchup {{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; margin-bottom:8px; font-size:1.08rem; }}
   .matchup .right {{ text-align:right; }}
   .matchup .at {{ color:var(--muted); font-size:0.88rem; }}
@@ -461,6 +482,44 @@ def render_html_report(
   {bench_html}
   {risk_html}
   {player_html}
+  <section class="panel" id="ot-advisor-panel">
+    <div class="panel-head">
+      <h2>NFL Overtime Predictor, Live OT Radar &amp; 1xBet &quot;X&quot; / Bookset Hedge Advisor (5.66% NFL OT Base · +7.17 Avg OT Pts)</h2>
+      <span class="badge neutral" id="ot-settlement-note">Settlement Guard: Full-Game / Props Include OT · 1X2 / Q4 / 1H = Regulation Only</span>
+    </div>
+    <div class="ot-grid">
+      <div>
+        <div class="sub" style="margin-bottom:6px;">Auto-ranked live &amp; upcoming OT probability with 1xBet &quot;X&quot; (Reg Draw = OT occurs) breakeven odds. Click <strong>Bookset</strong> to load any game:</div>
+        <table>
+          <thead><tr><th>Matchup</th><th>Clock</th><th>Score</th><th>Live P(OT)</th><th>1xBet &quot;X&quot; BE</th><th>Alert</th><th></th></tr></thead>
+          <tbody id="ot-radar-tbody"><tr><td colspan="7" class="sub">Syncing live OT radar...</td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <div class="sub" style="margin-bottom:6px;" id="ot-selected-label"><strong>Bookset / &quot;X&quot; Insurance Calculator</strong> — Loading top OT game...</div>
+        <div class="ot-form">
+          <label>Live P(OT) %<input id="ot-in-pot" type="number" step="0.1" value="5.7" /></label>
+          <label>Position Held
+            <select id="ot-in-pos">
+              <option value="under">Under Total (Incl. OT Threat)</option>
+              <option value="spread">Point Spread (Incl. OT)</option>
+              <option value="reg_home">1X2 Home (Reg Only)</option>
+              <option value="reg_away">1X2 Away (Reg Only)</option>
+              <option value="over">Over Total (Incl. OT)</option>
+              <option value="home_ml">Home ML (2-Way Incl. OT)</option>
+              <option value="away_ml">Away ML (2-Way Incl. OT)</option>
+            </select>
+          </label>
+          <label>Your Stake<input id="ot-in-stake" type="number" step="10" value="100" /></label>
+          <label>Entry Odds (Dec)<input id="ot-in-entry" type="number" step="0.01" value="1.91" /></label>
+          <label>Live Opposite Hedge Odds (Dec)<input id="ot-in-hedge" type="number" step="0.01" value="0" /></label>
+          <label>1xBet &quot;X&quot; Reg-Draw Odds (Dec)<input id="ot-in-xodds" type="number" step="0.1" value="15.0" /></label>
+        </div>
+        <button class="filter-btn" style="margin-top:8px;width:100%;" onclick="computeNflOtBooksetPlan()">Compute OT Bookset &amp; &quot;X&quot; Hedge Plan</button>
+        <div class="ot-out" id="ot-plan-out">Select a matchup or click Compute OT Bookset &amp; &quot;X&quot; Hedge Plan.</div>
+      </div>
+    </div>
+  </section>
   <section class="live-banner">
     <div>
       <strong>⚡ Real-Time Live In-Play Conditional Engine (Brownian Bridge):</strong>
@@ -518,6 +577,70 @@ def render_html_report(
       if (val === null || val === undefined || Number.isNaN(val)) return 'N/A';
       if (Math.abs(val) < 0.05) return `${{home}} PK`;
       return val > 0 ? `${{home}} -${{val.toFixed(1)}}` : `${{home}} +${{Math.abs(val).toFixed(1)}}`;
+    }}
+    function estimateNflPregameOtProb(preMargin, preTotal) {{
+      const z = -2.6717 - 0.0677 * Math.abs(preMargin) + 0.0699 * Math.max(-15, Math.min(15, preTotal - 45.0));
+      const p = 1.0 / (1.0 + Math.exp(-Math.max(-20, Math.min(20, z))));
+      return Math.max(0.008, Math.min(0.18, p));
+    }}
+    function estimateNflLiveOtProb(preMargin, preTotal, hScore, aScore, fRem, period, possEP) {{
+      const diff = hScore - aScore;
+      if (Number(period) >= 5) return 1.0;
+      const f = Math.max(0.0, Math.min(1.0, fRem));
+      if (f <= 0.0) return Math.abs(diff) < 1e-6 ? 1.0 : 0.0;
+      if (f >= 0.999 && hScore === 0 && aScore === 0) return estimateNflPregameOtProb(preMargin, preTotal);
+      const pPre = estimateNflPregameOtProb(preMargin, preTotal);
+      const remMean = diff + preMargin * f + possEP * (0.65 + 0.35 * (1.0 - f));
+      const remSig = Math.max(1.0, 13.5 * Math.sqrt(f));
+      const bandProb = normCdf((0.5 - remMean) / remSig) - normCdf((-0.5 - remMean) / remSig);
+      let pDyn = Math.min(0.65, 1.44 * bandProb);
+      const absD = Math.abs(diff);
+      if (f <= 0.30 && (absD === 0 || absD === 3 || absD === 6 || absD === 7 || absD === 8)) {{
+        const lateWt = (0.30 - f) / 0.30;
+        if (absD === 0) pDyn = Math.max(pDyn, 0.16 + 0.28 * lateWt);
+        else if (absD === 3) pDyn = Math.max(pDyn, 0.10 + 0.14 * lateWt);
+        else if (absD === 7 || absD === 8) pDyn = Math.max(pDyn, 0.06 + 0.10 * lateWt);
+      }}
+      const wDyn = 1.0 - Math.pow(f, 0.75) * 0.45;
+      return Math.max(0.001, Math.min(0.75, (1.0 - wDyn) * pPre + wDyn * pDyn));
+    }}
+    let CURRENT_OT_ROWS = [];
+    function loadOtGame(gameId, userClicked) {{
+      const row = CURRENT_OT_ROWS.find(r => r.gameId === gameId) || CURRENT_OT_ROWS[0];
+      if (!row) return;
+      const lbl = document.getElementById('ot-selected-label');
+      if (userClicked) lbl.dataset.userLocked = '1';
+      lbl.innerHTML = `<strong>Bookset Advisor: ${{escHtml(row.matchup)}}</strong> (${{escHtml(row.clock)}} · Live P(OT) ${{(row.pOt*100).toFixed(2)}}%)`;
+      document.getElementById('ot-in-pot').value = (row.pOt * 100.0).toFixed(2);
+      computeNflOtBooksetPlan();
+    }}
+    function computeNflOtBooksetPlan() {{
+      const pot = Math.max(0.001, Math.min(0.999, (Number(document.getElementById('ot-in-pot').value) || 5.7) / 100.0));
+      const pos = document.getElementById('ot-in-pos').value || 'under';
+      const stk = Math.max(0, Number(document.getElementById('ot-in-stake').value) || 0);
+      const ent = Math.max(1.01, Number(document.getElementById('ot-in-entry').value) || 1.91);
+      const hedge = Number(document.getElementById('ot-in-hedge').value) || 0;
+      const xOdds = Number(document.getElementById('ot-in-xodds').value) || 0;
+      const xBe = (1.0 / pot).toFixed(2);
+      const xEv = xOdds > 1.0 ? ((pot * xOdds - 1.0) * 100.0).toFixed(2) : null;
+      const outEl = document.getElementById('ot-plan-out');
+      if (stk > 0 && hedge > 1.01) {{
+        const gross = stk * ent;
+        const hStake = gross / hedge;
+        const gPnl = gross - stk - hStake;
+        if (gPnl > 0.01) {{
+          outEl.innerHTML = `<span class="badge good">BOOKSET_LOCK</span> <strong>Lock Guaranteed +${{gPnl.toFixed(2)}}</strong><div class="sub" style="margin-top:4px;">Hedge opposite stake: <strong>${{hStake.toFixed(2)}}</strong> @ ${{hedge.toFixed(2)}} · 1xBet 'X' BE: ${{xBe}}${{xEv !== null ? ` · X EV: ${{Number(xEv)>=0?'+':''}}${{xEv}}%` : ''}}</div>`;
+          return;
+        }}
+      }}
+      const otVuln = (pos === 'under' || pos === 'reg_home' || pos === 'reg_away' || pos === 'spread');
+      if (stk > 0 && otVuln && pot >= 0.095 && xOdds > 1.05) {{
+        const xStake = stk / (xOdds - 1.0);
+        const regNet = stk * (ent - 1.0) - xStake;
+        outEl.innerHTML = `<span class="badge live">INSURE_X</span> <strong>Protect Against OT (+7.17 Avg OT Pts)</strong><div class="sub" style="margin-top:4px;">Stake <strong>${{xStake.toFixed(2)}}</strong> on 1xBet 'X' @ ${{xOdds.toFixed(2)}} → 0.00 net loss if OT hits; Reg win net: ${{regNet>=0?'+':''}}${{regNet.toFixed(2)}} · X BE: ${{xBe}}</div>`;
+        return;
+      }}
+      outEl.innerHTML = `<span class="badge neutral">HOLD</span> <strong>P(OT) ${{(pot*100).toFixed(2)}}% · 1xBet 'X' BE ${{xBe}}</strong><div class="sub" style="margin-top:4px;">${{xEv !== null ? `X EV @ ${{xOdds.toFixed(2)}}: <strong class="${{Number(xEv)>=0?'pos':'neg'}}">${{Number(xEv)>=0?'+':''}}${{xEv}}%</strong> · ` : ''}}Trigger BOOKSET_LOCK if live hedge locks profit, or INSURE_X if P(OT) ≥ 9.5% on Unders / Reg-Only bets.</div>`;
     }}
     function setActive(btn) {{
       document.querySelectorAll('.filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
@@ -580,11 +703,23 @@ def render_html_report(
 
       let liveCount = 0;
       let finalCount = 0;
+      const otRows = [];
       for (const card of cards) {{
         const keyW = `${{card.dataset.week}}|${{card.dataset.away}}|${{card.dataset.home}}`;
         const keyN = `${{card.dataset.away}}|${{card.dataset.home}}`;
         const item = byMatch.get(keyW) || byMatch.get(keyN);
-        if (!item) continue;
+        const preMargin = Number(card.dataset.predMargin || 0);
+        const preTotal = Number(card.dataset.predTotal || 44);
+        const prePOt = Number(card.dataset.pOt || estimateNflPregameOtProb(preMargin, preTotal));
+        if (!item) {{
+          if (card.dataset.final !== '1') {{
+            otRows.push({{
+              gameId: card.dataset.gameId, matchup: `${{card.dataset.away}} @ ${{card.dataset.home}}`,
+              clock: `W${{card.dataset.week}} Pre`, score: '—', pOt: prePOt, isLive: false, fRem: 1.0,
+            }});
+          }}
+          continue;
+        }}
 
         const st = (item.ev.status && item.ev.status.type && item.ev.status.type.state) || 'pre';
         const detail = (item.ev.status && item.ev.status.type && item.ev.status.type.shortDetail) || '';
@@ -592,8 +727,6 @@ def render_html_report(
         const clockSec = item.ev.status ? item.ev.status.clock : 900;
         const hScore = Number(item.home.score || 0);
         const aScore = Number(item.away.score || 0);
-        const preMargin = Number(card.dataset.predMargin || 0);
-        const preTotal = Number(card.dataset.predTotal || 44);
         const sigma = 13.5;
 
         // Pick up freshly posted ESPN odds if card lacked market lines
@@ -669,6 +802,14 @@ def render_html_report(
           barA.textContent = `${{card.dataset.awayFull}} ${{aw.toFixed(1)}}%`;
           barH.style.width = `${{hw.toFixed(1)}}%`;
           barH.textContent = `${{card.dataset.homeFull}} ${{hw.toFixed(1)}}%`;
+
+          const livePOt = estimateNflLiveOtProb(preMargin, preTotal, hScore, aScore, f, period, possEP);
+          const otEl = card.querySelector('[data-role="ot-line"]');
+          if (otEl) otEl.innerHTML = `Live OT Risk: <strong>${{(livePOt*100).toFixed(2)}}%</strong> (1xBet 'X' BE ${{(1.0/Math.max(0.001,livePOt)).toFixed(2)}})`;
+          otRows.push({{
+            gameId: card.dataset.gameId, matchup: `${{card.dataset.away}} @ ${{card.dataset.home}}`,
+            clock: `LIVE ${{detail}}`, score: `${{aScore}}–${{hScore}}`, pOt: livePOt, isLive: true, fRem: f,
+          }});
         }} else if (st === 'post') {{
           finalCount += 1;
           card.dataset.live = '0';
@@ -695,7 +836,28 @@ def render_html_report(
           barA.textContent = `${{card.dataset.awayFull}} ${{aw.toFixed(0)}}%`;
           barH.style.width = `${{hw.toFixed(1)}}%`;
           barH.textContent = `${{card.dataset.homeFull}} ${{hw.toFixed(0)}}%`;
+        }} else {{
+          otRows.push({{
+            gameId: card.dataset.gameId, matchup: `${{card.dataset.away}} @ ${{card.dataset.home}}`,
+            clock: `W${{card.dataset.week}} Pre`, score: '—', pOt: prePOt, isLive: false, fRem: 1.0,
+          }});
         }}
+      }}
+
+      otRows.sort((a, b) => (Number(b.isLive) - Number(a.isLive)) || (b.pOt - a.pOt));
+      CURRENT_OT_ROWS = otRows;
+      const otTbody = document.getElementById('ot-radar-tbody');
+      if (otTbody) {{
+        otTbody.innerHTML = otRows.slice(0, 8).map(r => {{
+          const be = (1.0 / Math.max(0.001, r.pOt)).toFixed(2);
+          const isAlert = r.isLive && r.fRem <= 0.35 && r.pOt >= 0.12;
+          const badgeCls = isAlert ? 'live' : (r.pOt >= 0.065 ? 'bad' : 'neutral');
+          const alertTxt = isAlert ? 'BOOKSET ALERT' : (r.pOt >= 0.065 ? 'WATCH OT' : 'NORMAL');
+          return `<tr><td><strong>${{escHtml(r.matchup)}}</strong></td><td>${{escHtml(r.clock)}}</td><td>${{escHtml(r.score)}}</td><td><strong>${{(r.pOt*100).toFixed(2)}}%</strong></td><td>${{be}}</td><td><span class="badge ${{badgeCls}}">${{alertTxt}}</span></td><td><button class="filter-btn" style="padding:3px 9px;font-size:0.72rem;" onclick="loadOtGame('${{escHtml(r.gameId)}}', true)">Bookset</button></td></tr>`;
+        }}).join('') || '<tr><td colspan="7" class="sub">All games on slate completed.</td></tr>';
+      }}
+      if (otRows.length && !document.getElementById('ot-selected-label').dataset.userLocked) {{
+        loadOtGame(otRows[0].gameId);
       }}
 
       const liveBtn = document.getElementById('btn-live-only');
