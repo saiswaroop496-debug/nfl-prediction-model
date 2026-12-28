@@ -385,10 +385,25 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
 
     console.print(table)
 
-    risk_records = [
-        r for r in records
-        if r.get("actual_home_score") is None
-    ]
+    from zoneinfo import ZoneInfo
+
+    _et = ZoneInfo("America/New_York")
+    _now_utc = datetime.now(timezone.utc)
+
+    def _is_prekickoff(rec: dict) -> bool:
+        if rec.get("actual_home_score") is not None:
+            return False
+        gd, gt = rec.get("gameday"), rec.get("gametime")
+        if gd:
+            try:
+                t_str = str(gt)[:5] if gt and str(gt).strip() not in ("", "None", "nan") else "13:00"
+                ko_utc = datetime.strptime(f"{str(gd)[:10]} {t_str}", "%Y-%m-%d %H:%M").replace(tzinfo=_et).astimezone(timezone.utc)
+                return _now_utc < ko_utc
+            except ValueError:
+                pass
+        return True
+
+    risk_records = [r for r in records if _is_prekickoff(r)]
     if risk_records:
         first_open_week = min(int(r["week"]) for r in risk_records)
         active_slate_records = [r for r in risk_records if int(r["week"]) == first_open_week]
@@ -428,7 +443,7 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
     )
     clv_open_records = [
         r for r in records
-        if r.get("actual_home_score") is None and r.get("market_spread") is not None
+        if _is_prekickoff(r) and r.get("market_spread") is not None
     ]
     clv_path = append_clv_log(clv_open_records)
     clv_summary = compute_line_movement_and_clv()
@@ -565,23 +580,6 @@ def cmd_sgp(args: argparse.Namespace) -> dict:
                 f"+{float(s.get('ev_pct', 0)):.1f}%",
             )
         console.print(t)
-    return res
-
-
-def cmd_simulate_bankroll(args: argparse.Namespace) -> dict:
-    from nfl_pred.self_improving_simulation import RKLConfig, run_continuous_bankroll_simulation
-
-    cfg = RKLConfig(
-        initial_bankroll=float(getattr(args, "initial_bankroll", 100.0)),
-        base_kelly_fraction=float(getattr(args, "base_kelly", 0.25)),
-        base_min_ev_pct=float(getattr(args, "min_ev", 2.0)) / 100.0,
-    )
-    start_season = int(getattr(args, "start_season", 2017))
-    res = run_continuous_bankroll_simulation(cfg=cfg, start_sim_season=start_season)
-    console.print(f"\n[bold green]=== CONTINUOUS WALK-FORWARD BANKROLL SIMULATION ===[/bold green]")
-    console.print(f"Initial: ${res['initial_bankroll_usd']:.2f} -> Final: [bold cyan]${res['final_bankroll_usd']:.2f}[/bold cyan] ({res['compounded_return_pct']:+.2f}%)")
-    console.print(f"Net Profit: ${res['total_profit_usd']:.2f} · CAGR: {res['cagr_pct']:+.2f}% · Sharpe: {res['sharpe_ratio']:.2f}")
-    console.print(f"Record: {res['graded_record']} ({res['overall_win_rate_pct']:.1f}%) · Max DD: {res['max_drawdown_pct']:.1f}%")
     return res
 
 

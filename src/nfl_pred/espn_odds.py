@@ -95,7 +95,17 @@ def fetch_espn_scoreboard_odds(season: int | None = None, week: int | None = Non
             }
         )
 
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    # When auto-discovering active slate (week is None), also peek next week (up to W18)
+    # so upcoming Tuesday/early openers (>=48h lead) are captured automatically before active week ends.
+    if week is None and season is None and 1 <= wk < 18:
+        try:
+            next_df = fetch_espn_scoreboard_odds(season=yr, week=wk + 1)
+            if not next_df.empty:
+                df = pd.concat([df, next_df], ignore_index=True)
+        except Exception:
+            pass
+    return df
 
 
 def snapshot_live_espn_odds(season: int | None = None, week: int | None = None) -> dict:
@@ -316,9 +326,9 @@ def snapshot_forward_openers(season: int | None = None, week: int | None = None)
             "away_ml": None if pd.isna(row.away_ml) else float(row.away_ml),
             "is_valid_opener": is_pre_kickoff,
         }
-        if is_pre_kickoff:
+        if is_pre_kickoff and (rec["spread"] is not None or rec["over_under"] is not None):
             records.append(rec)
-        else:
+        elif not is_pre_kickoff:
             invalid_games.append(f"{row.away_team}@{row.home_team}")
 
     payload_str = json.dumps(records, sort_keys=True, indent=2)

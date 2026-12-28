@@ -33,10 +33,11 @@ jobs:
       - name: Set up Python & install dependencies
         run: uv sync
 
-      - name: Sync latest NFL data, odds, backtest, RL agent, and predictions
+      - name: Sync latest NFL data, odds, openers, backtest, RL agent, and predictions
         run: |
           uv run nfl-pred sync --force
           uv run nfl-pred snapshot-odds || true
+          uv run nfl-pred snapshot-openers || true
           uv run nfl-pred backtest
           uv run python src/nfl_pred/self_improving_simulation.py --bankroll 1000.0 --start-year 2026 --mode closing --max-disagreement 2.5 --max-ev 0.10 --flat-staking
           uv run nfl-pred predict
