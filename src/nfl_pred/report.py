@@ -87,9 +87,11 @@ def _fmt_matchup_full(matchup: str) -> str:
 
 
 def _build_filtered_picks(predictions: list[dict]) -> list[dict]:
-    """Apply disagreement ceiling (<= 2.5 pts, 2%-10% EV) for paper-trading picks."""
+    """Apply disagreement ceiling (<= 2.5 pts, 2%-10% EV) for upcoming paper-trading picks."""
     picks: list[dict] = []
     for p in predictions:
+        if p.get("actual_home_score") is not None and pd.notna(p.get("actual_home_score")):
+            continue
         a_full = full_team_name(p.get("away_team"))
         h_full = full_team_name(p.get("home_team"))
         ms = p.get("market_spread")
@@ -281,6 +283,12 @@ def render_html_report(
         for d in unique_ist_dates
     )
 
+    unique_weeks = sorted({int(p["week"]) for _, _, _, p in preds_with_ist})
+    week_buttons = "".join(
+        f'<button class="filter-btn week-btn" data-week="{w}" onclick="filterByWeek({w}, this)">Week {w}</button>'
+        for w in unique_weeks
+    )
+
     cards_html = []
     for _, ist_date, ist_disp, p in preds_with_ist:
         hp = p["pred_home_win_prob"] * 100.0
@@ -296,31 +304,40 @@ def render_html_report(
         inj_h = ", ".join(f"{x['player']} ({x['pos']} {x['status']})" for x in p.get("home_notable_injuries", [])) or "None major"
         act_a = p.get("actual_away_score")
         act_h = p.get("actual_home_score")
-        if act_a is not None and act_h is not None and pd.notna(act_a) and pd.notna(act_h):
-            top_badge = f'<span class="badge good">FINAL {int(act_a)}–{int(act_h)}</span>'
+        is_final = act_a is not None and act_h is not None and pd.notna(act_a) and pd.notna(act_h)
+        hc_val = p.get("home_cover_prob")
+        sp_val = p.get("spread_push_prob")
+        if is_final:
+            top_badge = f'<span class="badge good" data-role="badge">FINAL {int(act_a)}–{int(act_h)}</span>'
+        elif hc_val is not None and pd.notna(hc_val):
+            sp_num = float(sp_val) if sp_val is not None and pd.notna(sp_val) else 0.0
+            top_badge = f'<span class="badge neutral" data-role="badge">Cover {float(hc_val)*100:.1f}% · Push {sp_num*100:.1f}%</span>'
         else:
-            top_badge = f'<span class="badge neutral">Cover {p.get("home_cover_prob", 0.5)*100:.1f}% · Push {p.get("spread_push_prob", 0.0)*100:.1f}%</span>'
+            top_badge = '<span class="badge neutral" data-role="badge">Odds Pending</span>'
+        ms_attr = "" if p.get("market_spread") is None or pd.isna(p.get("market_spread")) else f"{float(p['market_spread']):.2f}"
+        mt_attr = "" if p.get("market_total") is None or pd.isna(p.get("market_total")) else f"{float(p['market_total']):.2f}"
         cards_html.append(
             f"""
-            <article class="card" data-ist-date="{html.escape(ist_date)}">
+            <article class="card" data-game-id="{html.escape(str(p['game_id']))}" data-season="{int(p['season'])}" data-week="{int(p['week'])}" data-home="{html.escape(str(p['home_team']))}" data-away="{html.escape(str(p['away_team']))}" data-home-full="{html.escape(h_full)}" data-away-full="{html.escape(a_full)}" data-pred-margin="{float(p['pred_margin']):.4f}" data-pred-total="{float(p['pred_total']):.4f}" data-market-spread="{ms_attr}" data-market-total="{mt_attr}" data-ist-date="{html.escape(ist_date)}" data-final="{1 if is_final else 0}">
               <div class="card-top">
                 <span class="meta">Season {p['season']} · Week {p['week']} · <strong>{html.escape(ist_disp)}</strong></span>
                 {top_badge}
               </div>
+              <div class="live-strip" data-role="live-strip" style="display:none;"></div>
               <div class="matchup">
-                <div><strong>{html.escape(a_full)}</strong> <span class="score">{p['pred_away_score']:.1f}</span><div class="qb">QB: {html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}</div></div>
+                <div><strong>{html.escape(a_full)}</strong> <span class="score" data-role="away-score">{p['pred_away_score']:.1f}</span><div class="qb">QB: {html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score">{p['pred_home_score']:.1f}</span> <strong>{html.escape(h_full)}</strong><div class="qb">QB: {html.escape(str(p.get('home_qb_name') or p.get('home_qb_id') or 'TBD'))}</div></div>
+                <div class="right"><span class="score" data-role="home-score">{p['pred_home_score']:.1f}</span> <strong>{html.escape(h_full)}</strong><div class="qb">QB: {html.escape(str(p.get('home_qb_name') or p.get('home_qb_id') or 'TBD'))}</div></div>
               </div>
               <div class="bar-wrap">
-                <div class="bar-away" style="width:{ap:.1f}%" title="{html.escape(a_full)} {ap:.1f}%">{html.escape(a_full)} {ap:.1f}%</div>
-                <div class="bar-home" style="width:{hp:.1f}%" title="{html.escape(h_full)} {hp:.1f}%">{html.escape(h_full)} {hp:.1f}%</div>
+                <div class="bar-away" data-role="bar-away" style="width:{ap:.1f}%" title="{html.escape(a_full)} {ap:.1f}%">{html.escape(a_full)} {ap:.1f}%</div>
+                <div class="bar-home" data-role="bar-home" style="width:{hp:.1f}%" title="{html.escape(h_full)} {hp:.1f}%">{html.escape(h_full)} {hp:.1f}%</div>
               </div>
               <div class="metrics">
-                <div><span>Model Spread</span><strong>{_fmt_spread(p['pred_margin'], p['home_team'])}</strong></div>
-                <div><span>Market Spread</span><strong>{_fmt_spread(p.get('market_spread'), p['home_team'])}</strong></div>
-                <div><span>Model Total</span><strong>{p['pred_total']:.1f}</strong></div>
-                <div><span>Market Total</span><strong>{f"{p['market_total']:.1f}" if p.get('market_total') is not None and pd.notna(p.get('market_total')) else 'N/A'}</strong></div>
+                <div><span data-role="lbl-margin">Model Spread</span><strong data-role="val-margin">{_fmt_spread(p['pred_margin'], p['home_team'])}</strong></div>
+                <div><span>Market Spread</span><strong data-role="val-mkt-spread">{_fmt_spread(p.get('market_spread'), p['home_team'])}</strong></div>
+                <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">{p['pred_total']:.1f}</strong></div>
+                <div><span>Market Total</span><strong data-role="val-mkt-total">{f"{p['market_total']:.1f}" if p.get('market_total') is not None and pd.notna(p.get('market_total')) else 'N/A'}</strong></div>
               </div>
               <div class="ci">90% Margin CI: [{p['margin_p05']:+.1f}, {p['margin_p95']:+.1f}] · 90% Total CI: [{p['total_p05']:.1f}, {p['total_p95']:.1f}]</div>
               <div class="ci">Injuries — {p['away_team']}: {html.escape(inj_a)} | {p['home_team']}: {html.escape(inj_h)}</div>
@@ -392,7 +409,11 @@ def render_html_report(
   .badge {{ font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:999px; float:right; }}
   .badge.good {{ background:rgba(34,197,94,0.18); color:#86efac; }}
   .badge.bad {{ background:rgba(239,68,68,0.2); color:#fca5a5; }}
+  .badge.live {{ background:rgba(239,68,68,0.25); color:#fecaca; border:1px solid rgba(239,68,68,0.65); animation:pulseLive 1.8s infinite; }}
   .badge.neutral {{ background:rgba(148,163,184,0.15); color:var(--muted); }}
+  @keyframes pulseLive {{ 0%, 100% {{ opacity:1; }} 50% {{ opacity:0.68; }} }}
+  .live-strip {{ background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.35); border-radius:8px; padding:6px 10px; margin-bottom:8px; font-size:0.77rem; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }}
+  .live-banner {{ max-width:1320px; margin:0 auto 14px; background:var(--panel); border:1px solid rgba(56,189,248,0.35); border-radius:10px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:0.82rem; }}
   .matchup {{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; margin-bottom:8px; font-size:1.08rem; }}
   .matchup .right {{ text-align:right; }}
   .matchup .at {{ color:var(--muted); font-size:0.88rem; }}
@@ -426,17 +447,65 @@ def render_html_report(
   {bench_html}
   {risk_html}
   {player_html}
+  <section class="live-banner">
+    <div>
+      <strong>⚡ Real-Time Live In-Play Conditional Engine (Brownian Bridge):</strong>
+      <span id="live-status-text" class="sub">Polling ESPN live scoreboard every 30s — updates scores, clock, possession EP, live Win %, Live Cover %, and projected final scores in-browser.</span>
+    </div>
+    <button class="filter-btn" onclick="refreshLiveInPlay(true)">↻ Refresh Live Now</button>
+  </section>
   <section class="filter-bar">
-    <span class="sub" style="margin-right:4px;"><strong>Match Day (IST):</strong></span>
-    <button class="filter-btn active" onclick="filterByDate('ALL', this)">All Upcoming ({len(cards_html)})</button>
+    <span class="sub" style="margin-right:4px;"><strong>Filter:</strong></span>
+    <button class="filter-btn active" onclick="filterByDate('ALL', this)">All Games ({len(cards_html)})</button>
+    <button class="filter-btn" id="btn-live-only" onclick="filterLiveOnly(this)">🔴 Live In-Play (0)</button>
+    {week_buttons}
     <button class="filter-btn" onclick="filterToday(this)">Today (IST)</button>
     <button class="filter-btn" onclick="filterTomorrow(this)">Tomorrow (IST)</button>
     {date_buttons}
   </section>
   <section class="grid" id="match-grid">{''.join(cards_html)}</section>
   <script>
+    const ESPN_ALIASES = {{ WSH: 'WAS', JAC: 'JAX', LA: 'LAR', OAK: 'LV', SD: 'LAC', STL: 'LAR' }};
+    function normTeam(t) {{
+      const s = String(t || '').toUpperCase().trim();
+      return ESPN_ALIASES[s] || s;
+    }}
+    function normCdf(z) {{
+      // Abramowitz & Stegun normal CDF accurate to 1e-7
+      const t = 1.0 / (1.0 + 0.2316419 * Math.abs(z));
+      const d = 0.3989422804014327 * Math.exp(-0.5 * z * z);
+      const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+      return z >= 0 ? 1.0 - p : p;
+    }}
+    function remainingFrac(period, clockSec, state) {{
+      if (state === 'pre') return 1.0;
+      if (state === 'post') return 0.0;
+      const p = Math.max(1, Number(period) || 1);
+      const clk = Math.max(0, Math.min(900, Number(clockSec) || 0));
+      if (p <= 4) return Math.max(0, Math.min(1, ((4 - p) * 900 + clk) / 3600.0));
+      return Math.max(0.02, Math.min(0.12, (clk / 600.0) * 0.12));
+    }}
+    function estimatePossEP(possSide, yardsToGoal, down, dist) {{
+      if (possSide !== 'home' && possSide !== 'away') return 0.0;
+      let ep = 1.5;
+      if (Number.isFinite(yardsToGoal)) {{
+        const ytg = Math.max(1, Math.min(99, yardsToGoal));
+        ep = 5.95 - 0.058 * ytg;
+        if (down === 4) ep *= (Number.isFinite(dist) && dist <= 2 ? 0.45 : 0.15);
+        else if (down === 3 && Number.isFinite(dist) && dist >= 8) ep *= 0.72;
+        ep = Math.max(-0.5, Math.min(6.2, ep));
+      }}
+      return possSide === 'home' ? ep : -ep;
+    }}
+    function escHtml(s) {{
+      return String(s || '').replace(/[&<>"']/g, ch => ({{ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }}[ch]));
+    }}
+    function fmtSpread(val, home) {{
+      if (val === null || val === undefined || Number.isNaN(val)) return 'N/A';
+      return val >= 0 ? `${{home}} -${{val.toFixed(1)}}` : `${{home}} +${{Math.abs(val).toFixed(1)}}`;
+    }}
     function setActive(btn) {{
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
     }}
     function istDateString(offsetDays) {{
@@ -449,8 +518,171 @@ def render_html_report(
         c.style.display = (dateStr === 'ALL' || c.dataset.istDate === dateStr) ? '' : 'none';
       }});
     }}
+    function filterByWeek(weekNum, btn) {{
+      setActive(btn);
+      document.querySelectorAll('#match-grid .card').forEach(c => {{
+        c.style.display = (Number(c.dataset.week) === Number(weekNum)) ? '' : 'none';
+      }});
+    }}
+    function filterLiveOnly(btn) {{
+      setActive(btn);
+      document.querySelectorAll('#match-grid .card').forEach(c => {{
+        c.style.display = c.dataset.live === '1' ? '' : 'none';
+      }});
+    }}
     function filterToday(btn) {{ filterByDate(istDateString(0), btn); }}
     function filterTomorrow(btn) {{ filterByDate(istDateString(1), btn); }}
+
+    async function refreshLiveInPlay(manual) {{
+      const statusEl = document.getElementById('live-status-text');
+      const cards = Array.from(document.querySelectorAll('#match-grid .card'));
+      const weeks = [...new Set(cards.map(c => c.dataset.week).filter(Boolean))];
+      const byMatch = new Map();
+      try {{
+        const urls = ['https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard']
+          .concat(weeks.map(w => `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${{w}}`));
+        const resps = await Promise.all(urls.map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
+        for (const data of resps) {{
+          if (!data || !Array.isArray(data.events)) continue;
+          const wk = data.week ? data.week.number : null;
+          for (const ev of data.events) {{
+            const comp = (ev.competitions || [])[0];
+            if (!comp) continue;
+            const comps = comp.competitors || [];
+            const home = comps.find(x => x.homeAway === 'home');
+            const away = comps.find(x => x.homeAway === 'away');
+            if (!home || !away) continue;
+            const hAbbr = normTeam(home.team && home.team.abbreviation);
+            const aAbbr = normTeam(away.team && away.team.abbreviation);
+            byMatch.set(`${{wk || ''}}|${{aAbbr}}|${{hAbbr}}`, {{ ev, comp, home, away }});
+            byMatch.set(`${{aAbbr}}|${{hAbbr}}`, {{ ev, comp, home, away }});
+          }}
+        }}
+      }} catch (err) {{
+        if (statusEl) statusEl.textContent = 'Live feed unavailable (showing latest pre-computed model slate).';
+        return;
+      }}
+
+      let liveCount = 0;
+      let finalCount = 0;
+      for (const card of cards) {{
+        const keyW = `${{card.dataset.week}}|${{card.dataset.away}}|${{card.dataset.home}}`;
+        const keyN = `${{card.dataset.away}}|${{card.dataset.home}}`;
+        const item = byMatch.get(keyW) || byMatch.get(keyN);
+        if (!item) continue;
+
+        const st = (item.ev.status && item.ev.status.type && item.ev.status.type.state) || 'pre';
+        const detail = (item.ev.status && item.ev.status.type && item.ev.status.type.shortDetail) || '';
+        const period = item.ev.status ? item.ev.status.period : 1;
+        const clockSec = item.ev.status ? item.ev.status.clock : 900;
+        const hScore = Number(item.home.score || 0);
+        const aScore = Number(item.away.score || 0);
+        const preMargin = Number(card.dataset.predMargin || 0);
+        const preTotal = Number(card.dataset.predTotal || 44);
+        const sigma = 13.5;
+
+        // Pick up freshly posted ESPN odds if card lacked market lines
+        let mktSpread = card.dataset.marketSpread !== '' ? Number(card.dataset.marketSpread) : null;
+        let mktTotal = card.dataset.marketTotal !== '' ? Number(card.dataset.marketTotal) : null;
+        const odds0 = (item.comp.odds || [])[0];
+        if (odds0) {{
+          if (mktSpread === null && odds0.spread !== undefined && odds0.spread !== null && !Number.isNaN(Number(odds0.spread))) {{
+            mktSpread = -Number(odds0.spread);
+            card.querySelector('[data-role="val-mkt-spread"]').textContent = fmtSpread(mktSpread, card.dataset.home);
+          }}
+          if (mktTotal === null && odds0.overUnder !== undefined && odds0.overUnder !== null && !Number.isNaN(Number(odds0.overUnder))) {{
+            mktTotal = Number(odds0.overUnder);
+            card.querySelector('[data-role="val-mkt-total"]').textContent = mktTotal.toFixed(1);
+          }}
+        }}
+
+        const badge = card.querySelector('[data-role="badge"]');
+        const strip = card.querySelector('[data-role="live-strip"]');
+        const barA = card.querySelector('[data-role="bar-away"]');
+        const barH = card.querySelector('[data-role="bar-home"]');
+
+        if (st === 'in') {{
+          liveCount += 1;
+          card.dataset.live = '1';
+          const f = remainingFrac(period, clockSec, 'in');
+          const sit = item.comp.situation || {{}};
+          let possSide = null;
+          if (sit.possession) {{
+            if (String(sit.possession) === String(item.home.id)) possSide = 'home';
+            else if (String(sit.possession) === String(item.away.id)) possSide = 'away';
+          }}
+          const ytg = (sit.yardLine !== undefined && sit.yardLine !== null && !Number.isNaN(Number(sit.yardLine))) ? (100.0 - Number(sit.yardLine)) : NaN;
+          const possEP = estimatePossEP(possSide, ytg, sit.down, sit.distance);
+          const epEff = possEP * (0.65 + 0.35 * (1.0 - f));
+          const liveMargin = (hScore - aScore) + preMargin * f + epEff;
+          const liveSigma = Math.max(0.75, sigma * Math.sqrt(f));
+          const liveTotal = Math.max(hScore + aScore, (hScore + aScore) + preTotal * f);
+          const hw = Math.max(0.001, Math.min(0.999, normCdf(liveMargin / liveSigma))) * 100.0;
+          const aw = 100.0 - hw;
+          let projH = 0.5 * (liveTotal + liveMargin);
+          let projA = 0.5 * (liveTotal - liveMargin);
+          if (projH < hScore) {{ projH = hScore; projA = projH - liveMargin; }}
+          if (projA < aScore) {{ projA = aScore; projH = projA + liveMargin; }}
+          projH = Math.max(hScore, projH);
+          projA = Math.max(aScore, projA);
+
+          let badgeTxt = `🔴 LIVE · ${{detail}}`;
+          if (mktSpread !== null) {{
+            const hCov = Math.max(0.001, Math.min(0.999, normCdf((liveMargin - mktSpread) / liveSigma))) * 100.0;
+            badgeTxt += ` · Live Cover ${{hCov.toFixed(1)}}%`;
+          }}
+          badge.className = 'badge live';
+          badge.textContent = badgeTxt;
+
+          const possTeam = possSide === 'home' ? card.dataset.home : (possSide === 'away' ? card.dataset.away : '');
+          const downTxt = sit.downDistanceText || sit.shortDownDistanceText || (sit.lastPlay && sit.lastPlay.text ? sit.lastPlay.text.slice(0, 62) : '');
+          strip.style.display = 'flex';
+          strip.innerHTML = `<span><strong>LIVE SCORE: ${{escHtml(card.dataset.away)}} ${{aScore}} – ${{escHtml(card.dataset.home)}} ${{hScore}}</strong></span><span>${{possTeam ? 'Ball: ' + escHtml(possTeam) + ' · ' : ''}}${{escHtml(downTxt)}}</span>`;
+
+          card.querySelector('[data-role="away-score"]').textContent = `${{aScore}} (Proj ${{projA.toFixed(1)}})`;
+          card.querySelector('[data-role="home-score"]').textContent = `${{hScore}} (Proj ${{projH.toFixed(1)}})`;
+          card.querySelector('[data-role="lbl-margin"]').textContent = 'Live Proj Spread';
+          card.querySelector('[data-role="val-margin"]').textContent = fmtSpread(liveMargin, card.dataset.home);
+          card.querySelector('[data-role="lbl-total"]').textContent = 'Live Proj Total';
+          card.querySelector('[data-role="val-total"]').textContent = `${{(projH + projA).toFixed(1)}} (Now ${{hScore + aScore}})`;
+
+          barA.style.width = `${{aw.toFixed(1)}}%`;
+          barA.textContent = `${{card.dataset.awayFull}} ${{aw.toFixed(1)}}%`;
+          barH.style.width = `${{hw.toFixed(1)}}%`;
+          barH.textContent = `${{card.dataset.homeFull}} ${{hw.toFixed(1)}}%`;
+        }} else if (st === 'post') {{
+          finalCount += 1;
+          card.dataset.live = '0';
+          card.dataset.final = '1';
+          const diff = hScore - aScore;
+          const hw = diff > 0 ? 100.0 : (diff < 0 ? 0.0 : 50.0);
+          const aw = 100.0 - hw;
+          let atsTag = '';
+          if (mktSpread !== null) {{
+            atsTag = diff > mktSpread ? ` · ${{card.dataset.home}} Covered` : (diff < mktSpread ? ` · ${{card.dataset.away}} Covered` : ' · Push');
+          }}
+          badge.className = 'badge good';
+          badge.textContent = `${{detail || 'FINAL'}} ${{aScore}}–${{hScore}}${{atsTag}}`;
+          strip.style.display = 'none';
+          barA.style.width = `${{aw.toFixed(1)}}%`;
+          barA.textContent = `${{card.dataset.awayFull}} ${{aw.toFixed(0)}}%`;
+          barH.style.width = `${{hw.toFixed(1)}}%`;
+          barH.textContent = `${{card.dataset.homeFull}} ${{hw.toFixed(0)}}%`;
+        }}
+      }}
+
+      const liveBtn = document.getElementById('btn-live-only');
+      if (liveBtn) liveBtn.textContent = `🔴 Live In-Play (${{liveCount}})`;
+      const istNow = new Intl.DateTimeFormat('en-IN', {{
+        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit'
+      }}).format(new Date());
+      if (statusEl) {{
+        statusEl.textContent = `Active: ${{liveCount}} Live · ${{finalCount}} Final (synced via ESPN @ ${{istNow}} IST · auto-updates every 30s)`;
+      }}
+    }}
+
+    refreshLiveInPlay(false);
+    setInterval(() => refreshLiveInPlay(false), 30000);
   </script>
 </body>
 </html>
