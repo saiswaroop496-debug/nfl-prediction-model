@@ -311,31 +311,37 @@ def render_html_report(
         sp_val = p.get("spread_push_prob")
         if is_final:
             top_badge = f'<span class="badge good" data-role="badge">FINAL {int(act_a)}–{int(act_h)}</span>'
-            away_score_disp = f"{int(act_a)} <small style='font-size:0.7rem;color:var(--muted);font-weight:400;'>(Proj {p['pred_away_score']:.1f})</small>"
-            home_score_disp = f"{int(act_h)} <small style='font-size:0.7rem;color:var(--muted);font-weight:400;'>(Proj {p['pred_home_score']:.1f})</small>"
+            away_score_disp = f"{int(act_a)}"
+            home_score_disp = f"{int(act_h)}"
+            away_qb_prefix = f"Proj {p['pred_away_score']:.1f} · "
+            home_qb_prefix = f"Proj {p['pred_home_score']:.1f} · "
         elif hc_val is not None and pd.notna(hc_val):
             sp_num = float(sp_val) if sp_val is not None and pd.notna(sp_val) else 0.0
             top_badge = f'<span class="badge neutral" data-role="badge">Cover {float(hc_val)*100:.1f}% · Push {sp_num*100:.1f}%</span>'
             away_score_disp = f"{p['pred_away_score']:.1f}"
             home_score_disp = f"{p['pred_home_score']:.1f}"
+            away_qb_prefix = ""
+            home_qb_prefix = ""
         else:
             top_badge = '<span class="badge neutral" data-role="badge">Odds Pending</span>'
             away_score_disp = f"{p['pred_away_score']:.1f}"
             home_score_disp = f"{p['pred_home_score']:.1f}"
+            away_qb_prefix = ""
+            home_qb_prefix = ""
         ms_attr = "" if p.get("market_spread") is None or pd.isna(p.get("market_spread")) else f"{float(p['market_spread']):.2f}"
         mt_attr = "" if p.get("market_total") is None or pd.isna(p.get("market_total")) else f"{float(p['market_total']):.2f}"
         cards_html.append(
             f"""
-            <article class="card" data-game-id="{html.escape(str(p['game_id']))}" data-season="{int(p['season'])}" data-week="{int(p['week'])}" data-home="{html.escape(str(p['home_team']))}" data-away="{html.escape(str(p['away_team']))}" data-home-full="{html.escape(h_full)}" data-away-full="{html.escape(a_full)}" data-pre-home="{p['pred_home_score']:.1f}" data-pre-away="{p['pred_away_score']:.1f}" data-pred-margin="{float(p['pred_margin']):.4f}" data-pred-total="{float(p['pred_total']):.4f}" data-market-spread="{ms_attr}" data-market-total="{mt_attr}" data-ist-date="{html.escape(ist_date)}" data-final="{1 if is_final else 0}">
+            <article class="card" data-game-id="{html.escape(str(p['game_id']))}" data-season="{int(p['season'])}" data-week="{int(p['week'])}" data-home="{html.escape(str(p['home_team']))}" data-away="{html.escape(str(p['away_team']))}" data-home-full="{html.escape(h_full)}" data-away-full="{html.escape(a_full)}" data-pre-home="{p['pred_home_score']:.1f}" data-pre-away="{p['pred_away_score']:.1f}" data-away-qb="{html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}" data-home-qb="{html.escape(str(p.get('home_qb_name') or p.get('home_qb_id') or 'TBD'))}" data-pred-margin="{float(p['pred_margin']):.4f}" data-pred-total="{float(p['pred_total']):.4f}" data-market-spread="{ms_attr}" data-market-total="{mt_attr}" data-ist-date="{html.escape(ist_date)}" data-final="{1 if is_final else 0}">
               <div class="card-top">
                 <span class="meta">Season {p['season']} · Week {p['week']} · <strong>{html.escape(ist_disp)}</strong></span>
                 {top_badge}
               </div>
               <div class="live-strip" data-role="live-strip" style="display:none;"></div>
               <div class="matchup">
-                <div><strong>{html.escape(a_full)}</strong> <span class="score" data-role="away-score">{away_score_disp}</span><div class="qb">QB: {html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}</div></div>
+                <div><strong>{html.escape(a_full)}</strong> <span class="score" data-role="away-score">{away_score_disp}</span><div class="qb" data-role="away-sub">{away_qb_prefix}QB: {html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score" data-role="home-score">{home_score_disp}</span> <strong>{html.escape(h_full)}</strong><div class="qb">QB: {html.escape(str(p.get('home_qb_name') or p.get('home_qb_id') or 'TBD'))}</div></div>
+                <div class="right"><span class="score" data-role="home-score">{home_score_disp}</span> <strong>{html.escape(h_full)}</strong><div class="qb" data-role="home-sub">{home_qb_prefix}QB: {html.escape(str(p.get('home_qb_name') or p.get('home_qb_id') or 'TBD'))}</div></div>
               </div>
               <div class="bar-wrap">
                 <div class="bar-away" data-role="bar-away" style="width:{ap:.1f}%" title="{html.escape(a_full)} {ap:.1f}%">{html.escape(a_full)} {ap:.1f}%</div>
@@ -648,13 +654,17 @@ def render_html_report(
           strip.style.display = 'flex';
           strip.innerHTML = `<span><strong>LIVE SCORE: ${{escHtml(card.dataset.away)}} ${{aScore}} – ${{escHtml(card.dataset.home)}} ${{hScore}}</strong></span><span>${{possTeam ? 'Ball: ' + escHtml(possTeam) + ' · ' : ''}}${{escHtml(downTxt)}}</span>`;
 
-          card.querySelector('[data-role="away-score"]').textContent = `${{aScore}} (Proj ${{projA.toFixed(1)}})`;
-          card.querySelector('[data-role="home-score"]').textContent = `${{hScore}} (Proj ${{projH.toFixed(1)}})`;
+          card.querySelector('[data-role="away-score"]').textContent = `${{aScore}}`;
+          card.querySelector('[data-role="home-score"]').textContent = `${{hScore}}`;
+          card.querySelector('[data-role="away-sub"]').textContent = `Live Proj ${{projA.toFixed(1)}} (Pre ${{card.dataset.preAway || ''}}) · QB: ${{card.dataset.awayQb || 'TBD'}}`;
+          card.querySelector('[data-role="home-sub"]').textContent = `Live Proj ${{projH.toFixed(1)}} (Pre ${{card.dataset.preHome || ''}}) · QB: ${{card.dataset.homeQb || 'TBD'}}`;
           card.querySelector('[data-role="lbl-margin"]').textContent = 'Live Proj Spread';
           card.querySelector('[data-role="val-margin"]').textContent = fmtSpread(liveMargin, card.dataset.home);
           card.querySelector('[data-role="lbl-total"]').textContent = 'Live Proj Total';
           card.querySelector('[data-role="val-total"]').textContent = `${{(projH + projA).toFixed(1)}} (Now ${{hScore + aScore}})`;
 
+          barA.style.display = aw <= 0.1 ? 'none' : 'flex';
+          barH.style.display = hw <= 0.1 ? 'none' : 'flex';
           barA.style.width = `${{aw.toFixed(1)}}%`;
           barA.textContent = `${{card.dataset.awayFull}} ${{aw.toFixed(1)}}%`;
           barH.style.width = `${{hw.toFixed(1)}}%`;
@@ -675,8 +685,12 @@ def render_html_report(
           strip.style.display = 'none';
           const preA = card.dataset.preAway || '';
           const preH = card.dataset.preHome || '';
-          card.querySelector('[data-role="away-score"]').innerHTML = `${{aScore}} <small style="font-size:0.7rem;color:var(--muted);font-weight:400;">(Proj ${{escHtml(preA)}})</small>`;
-          card.querySelector('[data-role="home-score"]').innerHTML = `${{hScore}} <small style="font-size:0.7rem;color:var(--muted);font-weight:400;">(Proj ${{escHtml(preH)}})</small>`;
+          card.querySelector('[data-role="away-score"]').textContent = `${{aScore}}`;
+          card.querySelector('[data-role="home-score"]').textContent = `${{hScore}}`;
+          card.querySelector('[data-role="away-sub"]').textContent = `Proj ${{preA}} · QB: ${{card.dataset.awayQb || 'TBD'}}`;
+          card.querySelector('[data-role="home-sub"]').textContent = `Proj ${{preH}} · QB: ${{card.dataset.homeQb || 'TBD'}}`;
+          barA.style.display = aw <= 0.1 ? 'none' : 'flex';
+          barH.style.display = hw <= 0.1 ? 'none' : 'flex';
           barA.style.width = `${{aw.toFixed(1)}}%`;
           barA.textContent = `${{card.dataset.awayFull}} ${{aw.toFixed(0)}}%`;
           barH.style.width = `${{hw.toFixed(1)}}%`;
