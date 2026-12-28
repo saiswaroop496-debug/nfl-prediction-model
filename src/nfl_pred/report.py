@@ -58,7 +58,9 @@ def append_clv_log(predictions: list[dict]) -> Path:
 def _fmt_spread(val: float | None, home_team: str) -> str:
     if val is None or pd.isna(val):
         return "N/A"
-    return f"{home_team} -{val:.1f}" if val >= 0 else f"{home_team} +{abs(val):.1f}"
+    if abs(float(val)) < 0.05:
+        return f"{home_team} PK"
+    return f"{home_team} -{val:.1f}" if val > 0 else f"{home_team} +{abs(val):.1f}"
 
 
 def _to_ist_kickoff(gameday: str | None, gametime: str | None) -> tuple[str, str, str]:
@@ -211,10 +213,10 @@ def render_html_report(
         risk_html = f"""
         <section class="panel">
           <div class="panel-head">
-            <h2>Institutional Portfolio Sizing (0.25x Fractional Kelly · Min EV +{portfolio_summary['min_ev_pct']:.1f}%)</h2>
-            <span class="badge neutral">{portfolio_summary['qualified_positions']} Positions · Slate Exposure: {portfolio_summary['total_exposure_pct']:.2f}% (${portfolio_summary['total_exposure_usd']:.0f})</span>
+            <h2>Shadow Paper-Portfolio Sizing (Active Uncompleted Week · 0.25x Kelly · Min EV +{portfolio_summary['min_ev_pct']:.1f}%)</h2>
+            <span class="badge neutral">{portfolio_summary['qualified_positions']} Positions · Paper Exposure: {portfolio_summary['total_exposure_pct']:.2f}% (${portfolio_summary['total_exposure_usd']:.0f} of $10k Paper Bankroll · Capital Gate [BLOCKED])</span>
           </div>
-          {'<table><thead><tr><th>Matchup</th><th>Market</th><th>Selection</th><th>Odds</th><th>Model Prob</th><th>Push %</th><th>EV %</th><th>Stake %</th><th>Stake ($)</th></tr></thead><tbody>' + rows_html + '</tbody></table>' if rows_html else '<div class="sub">No positions meet the minimum EV threshold.</div>'}
+          {'<table><thead><tr><th>Matchup</th><th>Market</th><th>Selection</th><th>Odds</th><th>Model Prob</th><th>Push %</th><th>EV %</th><th>Stake %</th><th>Paper Stake ($)</th></tr></thead><tbody>' + rows_html + '</tbody></table>' if rows_html else '<div class="sub">No positions meet the minimum EV threshold on the active open week.</div>'}
         </section>
         """
 
@@ -309,25 +311,31 @@ def render_html_report(
         sp_val = p.get("spread_push_prob")
         if is_final:
             top_badge = f'<span class="badge good" data-role="badge">FINAL {int(act_a)}–{int(act_h)}</span>'
+            away_score_disp = f"{int(act_a)} <small style='font-size:0.7rem;color:var(--muted);font-weight:400;'>(Proj {p['pred_away_score']:.1f})</small>"
+            home_score_disp = f"{int(act_h)} <small style='font-size:0.7rem;color:var(--muted);font-weight:400;'>(Proj {p['pred_home_score']:.1f})</small>"
         elif hc_val is not None and pd.notna(hc_val):
             sp_num = float(sp_val) if sp_val is not None and pd.notna(sp_val) else 0.0
             top_badge = f'<span class="badge neutral" data-role="badge">Cover {float(hc_val)*100:.1f}% · Push {sp_num*100:.1f}%</span>'
+            away_score_disp = f"{p['pred_away_score']:.1f}"
+            home_score_disp = f"{p['pred_home_score']:.1f}"
         else:
             top_badge = '<span class="badge neutral" data-role="badge">Odds Pending</span>'
+            away_score_disp = f"{p['pred_away_score']:.1f}"
+            home_score_disp = f"{p['pred_home_score']:.1f}"
         ms_attr = "" if p.get("market_spread") is None or pd.isna(p.get("market_spread")) else f"{float(p['market_spread']):.2f}"
         mt_attr = "" if p.get("market_total") is None or pd.isna(p.get("market_total")) else f"{float(p['market_total']):.2f}"
         cards_html.append(
             f"""
-            <article class="card" data-game-id="{html.escape(str(p['game_id']))}" data-season="{int(p['season'])}" data-week="{int(p['week'])}" data-home="{html.escape(str(p['home_team']))}" data-away="{html.escape(str(p['away_team']))}" data-home-full="{html.escape(h_full)}" data-away-full="{html.escape(a_full)}" data-pred-margin="{float(p['pred_margin']):.4f}" data-pred-total="{float(p['pred_total']):.4f}" data-market-spread="{ms_attr}" data-market-total="{mt_attr}" data-ist-date="{html.escape(ist_date)}" data-final="{1 if is_final else 0}">
+            <article class="card" data-game-id="{html.escape(str(p['game_id']))}" data-season="{int(p['season'])}" data-week="{int(p['week'])}" data-home="{html.escape(str(p['home_team']))}" data-away="{html.escape(str(p['away_team']))}" data-home-full="{html.escape(h_full)}" data-away-full="{html.escape(a_full)}" data-pre-home="{p['pred_home_score']:.1f}" data-pre-away="{p['pred_away_score']:.1f}" data-pred-margin="{float(p['pred_margin']):.4f}" data-pred-total="{float(p['pred_total']):.4f}" data-market-spread="{ms_attr}" data-market-total="{mt_attr}" data-ist-date="{html.escape(ist_date)}" data-final="{1 if is_final else 0}">
               <div class="card-top">
                 <span class="meta">Season {p['season']} · Week {p['week']} · <strong>{html.escape(ist_disp)}</strong></span>
                 {top_badge}
               </div>
               <div class="live-strip" data-role="live-strip" style="display:none;"></div>
               <div class="matchup">
-                <div><strong>{html.escape(a_full)}</strong> <span class="score" data-role="away-score">{p['pred_away_score']:.1f}</span><div class="qb">QB: {html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}</div></div>
+                <div><strong>{html.escape(a_full)}</strong> <span class="score" data-role="away-score">{away_score_disp}</span><div class="qb">QB: {html.escape(str(p.get('away_qb_name') or p.get('away_qb_id') or 'TBD'))}</div></div>
                 <div class="at">@</div>
-                <div class="right"><span class="score" data-role="home-score">{p['pred_home_score']:.1f}</span> <strong>{html.escape(h_full)}</strong><div class="qb">QB: {html.escape(str(p.get('home_qb_name') or p.get('home_qb_id') or 'TBD'))}</div></div>
+                <div class="right"><span class="score" data-role="home-score">{home_score_disp}</span> <strong>{html.escape(h_full)}</strong><div class="qb">QB: {html.escape(str(p.get('home_qb_name') or p.get('home_qb_id') or 'TBD'))}</div></div>
               </div>
               <div class="bar-wrap">
                 <div class="bar-away" data-role="bar-away" style="width:{ap:.1f}%" title="{html.escape(a_full)} {ap:.1f}%">{html.escape(a_full)} {ap:.1f}%</div>
@@ -502,7 +510,8 @@ def render_html_report(
     }}
     function fmtSpread(val, home) {{
       if (val === null || val === undefined || Number.isNaN(val)) return 'N/A';
-      return val >= 0 ? `${{home}} -${{val.toFixed(1)}}` : `${{home}} +${{Math.abs(val).toFixed(1)}}`;
+      if (Math.abs(val) < 0.05) return `${{home}} PK`;
+      return val > 0 ? `${{home}} -${{val.toFixed(1)}}` : `${{home}} +${{Math.abs(val).toFixed(1)}}`;
     }}
     function setActive(btn) {{
       document.querySelectorAll('.filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
@@ -664,6 +673,10 @@ def render_html_report(
           badge.className = 'badge good';
           badge.textContent = `${{detail || 'FINAL'}} ${{aScore}}–${{hScore}}${{atsTag}}`;
           strip.style.display = 'none';
+          const preA = card.dataset.preAway || '';
+          const preH = card.dataset.preHome || '';
+          card.querySelector('[data-role="away-score"]').innerHTML = `${{aScore}} <small style="font-size:0.7rem;color:var(--muted);font-weight:400;">(Proj ${{escHtml(preA)}})</small>`;
+          card.querySelector('[data-role="home-score"]').innerHTML = `${{hScore}} <small style="font-size:0.7rem;color:var(--muted);font-weight:400;">(Proj ${{escHtml(preH)}})</small>`;
           barA.style.width = `${{aw.toFixed(1)}}%`;
           barA.textContent = `${{card.dataset.awayFull}} ${{aw.toFixed(0)}}%`;
           barH.style.width = `${{hw.toFixed(1)}}%`;

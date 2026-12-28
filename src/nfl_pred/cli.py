@@ -385,7 +385,16 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
 
     console.print(table)
 
-    risk_positions, portfolio_summary = build_slate_risk_recommendations(records, risk_cfg=risk_cfg)
+    risk_records = [
+        r for r in records
+        if r.get("actual_home_score") is None
+    ]
+    if risk_records:
+        first_open_week = min(int(r["week"]) for r in risk_records)
+        active_slate_records = [r for r in risk_records if int(r["week"]) == first_open_week]
+    else:
+        active_slate_records = []
+    risk_positions, portfolio_summary = build_slate_risk_recommendations(active_slate_records, risk_cfg=risk_cfg)
     run_id = f"{target_season}_w{target_week:02d}_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
     run_dir = freeze_immutable_run(run_id, records, risk_positions, portfolio_summary, model_path)
 
@@ -417,7 +426,11 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
         player_projections=player_projs,
         rl_sim_summary=rl_sim_summary,
     )
-    clv_path = append_clv_log(records)
+    clv_open_records = [
+        r for r in records
+        if r.get("actual_home_score") is None and r.get("market_spread") is not None
+    ]
+    clv_path = append_clv_log(clv_open_records)
     clv_summary = compute_line_movement_and_clv()
     (REPORTS_DIR / "clv_and_line_movement.json").write_text(json.dumps(clv_summary, indent=2, default=str), encoding="utf-8")
 

@@ -448,6 +448,12 @@ class CorrelatedSGPEngine:
         return recommendations
 
 
+def _sf(val, default: float) -> float:
+    if val is None or pd.isna(val):
+        return float(default)
+    return float(val)
+
+
 def scan_sgp_opportunities(
     min_ev_pct: float = 2.0,
     output_path: Path | None = None,
@@ -468,6 +474,8 @@ def scan_sgp_opportunities(
     all_recommendations: list[SGPRecommendation] = []
 
     for game in predictions:
+        if game.get("market_spread") is None or game.get("market_total") is None:
+            continue
         gid = game["game_id"]
         home = game["home_team"]
         away = game["away_team"]
@@ -498,34 +506,34 @@ def scan_sgp_opportunities(
             "game_id": gid,
             "home_team": home,
             "away_team": away,
-            "pred_margin": float(game.get("pred_margin", 0.0)),
-            "sigma_margin": float(game.get("pred_sigma_margin", 13.3)),
-            "pred_total": float(game.get("pred_total", 45.0)),
-            "sigma_total": float(game.get("pred_sigma_total", 13.5)),
-            "market_spread": float(game.get("market_spread", 0.0)),
-            "market_total": float(game.get("market_total", 45.0)),
+            "pred_margin": _sf(game.get("pred_margin"), 0.0),
+            "sigma_margin": _sf(game.get("pred_sigma_margin"), 13.3),
+            "pred_total": _sf(game.get("pred_total"), 45.0),
+            "sigma_total": _sf(game.get("pred_sigma_total"), 13.5),
+            "market_spread": _sf(game.get("market_spread"), 0.0),
+            "market_total": _sf(game.get("market_total"), 45.0),
             "home_qb_name": hq.get("player_name", f"{home} QB"),
-            "home_qb_pass": float(hq.get("proj_passing_yards", 240.0)),
+            "home_qb_pass": _sf(hq.get("proj_passing_yards"), 240.0),
             "home_qb_pass_p10": hq.get("proj_passing_yards_p10"),
             "home_qb_pass_p90": hq.get("proj_passing_yards_p90"),
             "away_qb_name": aq.get("player_name", f"{away} QB"),
-            "away_qb_pass": float(aq.get("proj_passing_yards", 240.0)),
+            "away_qb_pass": _sf(aq.get("proj_passing_yards"), 240.0),
             "away_qb_pass_p10": aq.get("proj_passing_yards_p10"),
             "away_qb_pass_p90": aq.get("proj_passing_yards_p90"),
             "home_rb_name": hr.get("player_name", f"{home} RB1"),
-            "home_rb_rush": float(hr.get("proj_rushing_yards", 65.0)),
+            "home_rb_rush": _sf(hr.get("proj_rushing_yards"), 65.0),
             "home_rb_rush_p10": hr.get("proj_rushing_yards_p10"),
             "home_rb_rush_p90": hr.get("proj_rushing_yards_p90"),
             "away_rb_name": ar.get("player_name", f"{away} RB1"),
-            "away_rb_rush": float(ar.get("proj_rushing_yards", 65.0)),
+            "away_rb_rush": _sf(ar.get("proj_rushing_yards"), 65.0),
             "away_rb_rush_p10": ar.get("proj_rushing_yards_p10"),
             "away_rb_rush_p90": ar.get("proj_rushing_yards_p90"),
             "home_wr_name": hw.get("player_name", f"{home} WR1"),
-            "home_wr_rec": float(hw.get("proj_receiving_yards", 65.0)),
+            "home_wr_rec": _sf(hw.get("proj_receiving_yards"), 65.0),
             "home_wr_rec_p10": hw.get("proj_receiving_yards_p10"),
             "home_wr_rec_p90": hw.get("proj_receiving_yards_p90"),
             "away_wr_name": aw.get("player_name", f"{away} WR1"),
-            "away_wr_rec": float(aw.get("proj_receiving_yards", 65.0)),
+            "away_wr_rec": _sf(aw.get("proj_receiving_yards"), 65.0),
             "away_wr_rec_p10": aw.get("proj_receiving_yards_p10"),
             "away_wr_rec_p90": aw.get("proj_receiving_yards_p90"),
         }

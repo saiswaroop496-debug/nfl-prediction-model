@@ -493,8 +493,8 @@ class InstitutionalServerState:
             row["market_total"] = float(req["market_total"])
 
         pred = self.model.predict_components(row).iloc[0]
-        hc = float(pred.get("home_cover_prob", 0.5))
-        sp = float(pred.get("spread_push_prob", 0.0))
+        hc = float(pred["home_cover_prob"]) if pred.get("home_cover_prob") is not None else 0.5
+        sp = float(pred["spread_push_prob"]) if pred.get("spread_push_prob") is not None else 0.0
         ac = max(0.0, 1.0 - hc - sp)
         ev_h, k_h = expected_value_and_kelly(hc, sp, self.risk_cfg.default_spread_odds, self.risk_cfg.kelly_fraction, self.risk_cfg.max_single_bet_pct)
         ev_a, k_a = expected_value_and_kelly(ac, sp, self.risk_cfg.default_spread_odds, self.risk_cfg.kelly_fraction, self.risk_cfg.max_single_bet_pct)

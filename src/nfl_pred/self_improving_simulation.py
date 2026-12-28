@@ -486,8 +486,8 @@ def run_continuous_bankroll_simulation(
                 current_train = current_train[current_train["is_completed"]]
                 if len(current_train) >= 200:
                     current_model = NFLEnsembleModel(sim_paths=200).fit(current_train)
-                    if hasattr(current_model, "weights_m_"):
-                        agent.model_weights = [round(float(w), 3) for w in current_model.weights_m_]
+                    if hasattr(current_model, "margin_weights_"):
+                        agent.model_weights = [round(float(w), 3) for w in current_model.margin_weights_]
                 weeks_since_retrain = 0
             else:
                 weeks_since_retrain += 1
@@ -832,8 +832,14 @@ def run_continuous_bankroll_simulation(
             "season_max_dd_pct": s_max_dd,
         })
 
-    # 7. Live 2026 Week 11 Allocations with HARD SLATE EXPOSURE CLAMP (15%)
-    live_w11_df = df[(df["season"] == 2026) & (df["week"] == 11)].copy()
+    # 7. Active Next Uncompleted Slate Allocations with HARD SLATE EXPOSURE CLAMP (15%)
+    upcoming_df = df[~df["is_completed"]].copy()
+    if not upcoming_df.empty:
+        next_s = int(upcoming_df["season"].min())
+        next_w = int(upcoming_df[upcoming_df["season"] == next_s]["week"].min())
+        live_w11_df = upcoming_df[(upcoming_df["season"] == next_s) & (upcoming_df["week"] == next_w)].copy()
+    else:
+        live_w11_df = pd.DataFrame()
     live_allocations: list[dict[str, Any]] = []
 
     if not live_w11_df.empty:
@@ -1014,7 +1020,11 @@ def run_continuous_bankroll_simulation(
         "brier_score_model": round(brier_model, 4),
         "brier_score_market": 0.2500,
         "avg_clv_pts": round(avg_total_clv, 2),
-        "simulation_seasons": f"{start_sim_season} - 2026 Week 10",
+        "simulation_seasons": (
+            f"{start_sim_season} - {weekly_snapshots[-1].season} Week {weekly_snapshots[-1].week}"
+            if weekly_snapshots
+            else f"{start_sim_season}"
+        ),
         "dispersion_diagnostics": disp_diag,
         "paired_closing_market_test": paired_test,
         "blend_weight_test": blend_test,

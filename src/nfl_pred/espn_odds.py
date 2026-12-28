@@ -171,6 +171,17 @@ def compute_line_movement_and_clv(odds_hist: pd.DataFrame | None = None) -> dict
         return {"matchups": [], "steam_moves_count": 0, "clv_summary": {"tracked_picks": 0}}
 
     df = odds_hist.sort_values("snapshot_at").copy()
+    # Filter strictly pre-kickoff scheduled snapshots so in-play/final lines NEVER pollute CLV
+    if "status" in df.columns:
+        live_or_final = {"STATUS_IN_PROGRESS", "STATUS_FINAL", "STATUS_HALFTIME", "STATUS_END_PERIOD"}
+        df = df[~df["status"].astype(str).isin(live_or_final)].copy()
+    if "game_date_utc" in df.columns:
+        snap_dt = pd.to_datetime(df["snapshot_at"], format="ISO8601", utc=True, errors="coerce")
+        kick_dt = pd.to_datetime(df["game_date_utc"], format="ISO8601", utc=True, errors="coerce")
+        pre_mask = snap_dt.isna() | kick_dt.isna() | (snap_dt < kick_dt)
+        df = df.loc[pre_mask].copy()
+    if df.empty:
+        return {"matchups": [], "steam_moves_count": 0, "clv_summary": {"tracked_picks": 0}}
     moves: list[dict] = []
     latest_by_matchup: dict[tuple[int, int, str, str], dict] = {}
 

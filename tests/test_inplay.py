@@ -103,3 +103,41 @@ def test_render_html_report_handles_none_market_lines(tmp_path, monkeypatch) -> 
     assert "Odds Pending" in html_txt
     assert "2026_18_ATL_CAR" in html_txt
     assert "espn.com/apis/site/v2/sports/football/nfl/scoreboard" in html_txt
+
+
+def test_compute_clv_ignores_post_kickoff_and_live_snapshots() -> None:
+    """Post-kickoff / live in-progress odds snapshots must NEVER enter CLV calculations."""
+    from nfl_pred.espn_odds import compute_line_movement_and_clv
+
+    odds_hist = pd.DataFrame(
+        [
+            {
+                "snapshot_at": "2026-12-23T15:00:00+00:00",
+                "season": 2026,
+                "week": 16,
+                "home_team": "DAL",
+                "away_team": "JAX",
+                "spread": 3.5,
+                "over_under": 55.5,
+                "status": "STATUS_SCHEDULED",
+                "game_date_utc": "2026-12-28T01:15Z",
+            },
+            # Post-kickoff / live spike — MUST be ignored!
+            {
+                "snapshot_at": "2026-12-28T02:15:00+00:00",
+                "season": 2026,
+                "week": 16,
+                "home_team": "DAL",
+                "away_team": "JAX",
+                "spread": -14.5,
+                "over_under": 48.5,
+                "status": "STATUS_IN_PROGRESS",
+                "game_date_utc": "2026-12-28T01:15Z",
+            },
+        ]
+    )
+    res = compute_line_movement_and_clv(odds_hist)
+    assert len(res["matchups"]) == 1
+    assert res["matchups"][0]["current_spread"] == 3.5
+    assert res["matchups"][0]["spread_move"] == 0.0
+
