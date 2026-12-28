@@ -34,6 +34,12 @@
   @keyframes pulseLive { 0%, 100% { opacity:1; } 50% { opacity:0.68; } }
   .live-strip { background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.35); border-radius:8px; padding:6px 10px; margin-bottom:8px; font-size:0.77rem; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
   .live-banner { max-width:1320px; margin:0 auto 14px; background:var(--panel); border:1px solid rgba(56,189,248,0.35); border-radius:10px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:0.82rem; }
+  .ot-grid { display:grid; grid-template-columns:1.25fr 1fr; gap:14px; }
+  @media (max-width: 960px) { .ot-grid { grid-template-columns:1fr; } }
+  .ot-form { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:rgba(8,13,26,0.45); border-radius:8px; padding:10px; font-size:0.78rem; }
+  .ot-form label { display:block; color:var(--muted); }
+  .ot-form input, .ot-form select { width:100%; margin-top:3px; padding:5px 7px; border-radius:6px; border:1px solid var(--border); background:#0b1325; color:var(--text); font-size:0.8rem; }
+  .ot-out { margin-top:10px; background:rgba(8,13,26,0.55); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:0.8rem; }
   .matchup { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; margin-bottom:8px; font-size:1.08rem; }
   .matchup .right { text-align:right; }
   .matchup .at { color:var(--muted); font-size:0.88rem; }
@@ -60,9 +66,9 @@
 <body>
   <header>
     <h1>NFL Quantitative Desk — Total Institutional Forecast &amp; Props Report</h1>
-    <div class="sub">Generated Mon 28 Dec 2026, 12:47 PM IST (2026-12-28 07:17 UTC) · Auto-Retrained Daily · 3-Family Ensemble + Bayesian RL Agent</div>
+    <div class="sub">Generated Mon 28 Dec 2026, 03:07 PM IST (2026-12-28 09:37 UTC) · Auto-Retrained Daily · 3-Family Ensemble + Bayesian RL Agent</div>
   </header>
-  <section class="gates"><div class="gate ok"><strong>GATE1 RAW DATA INTEGRITY</strong><span class="badge good">PASS</span><div class="sub">All 5 raw Parquet SHA-256 digests match manifest.</div></div><div class="gate ok"><strong>GATE2 AUDIT LEDGER CHAIN</strong><span class="badge good">PASS</span><div class="sub">Hash chain intact.</div></div><div class="gate ok"><strong>GATE3 BENCHMARK BEATS ELO</strong><span class="badge good">PASS</span><div class="sub">Beats Elo on Log-Loss, Brier, CRPS &amp; Margin MAE.</div></div><div class="gate ok"><strong>GATE4 CALIBRATION ACCURACY</strong><span class="badge good">PASS</span><div class="sub">ECE=0.0253 (&lt;0.04), Margin 90%CI=90.1%, Total 90%CI=91.4%.</div></div><div class="gate ok"><strong>GATE5 IMMUTABLE RUN INTEGRITY</strong><span class="badge good">PASS</span><div class="sub">Run 2026_w16_20261228T071753Z predictions &amp; risk hashes verified.</div></div><div class="gate ok"><strong>GATE6 ADVERSARIAL STRESS SUITE</strong><span class="badge good">PASS</span><div class="sub">All 5 adversarial stress tests passed.</div></div><div class="gate ok"><strong>GATE7 CONCEPT DRIFT DETECTOR</strong><span class="badge good">PASS</span><div class="sub">Stable regime (2026 total 45.8 vs hist 45.9, Δ=-0.1 pts, KS p=0.9685).</div></div></section>
+  <section class="gates"><div class="gate ok"><strong>GATE1 RAW DATA INTEGRITY</strong><span class="badge good">PASS</span><div class="sub">All 5 raw Parquet SHA-256 digests match manifest.</div></div><div class="gate ok"><strong>GATE2 AUDIT LEDGER CHAIN</strong><span class="badge good">PASS</span><div class="sub">Hash chain intact.</div></div><div class="gate ok"><strong>GATE3 BENCHMARK BEATS ELO</strong><span class="badge good">PASS</span><div class="sub">Beats Elo on Log-Loss, Brier, CRPS &amp; Margin MAE.</div></div><div class="gate ok"><strong>GATE4 CALIBRATION ACCURACY</strong><span class="badge good">PASS</span><div class="sub">ECE=0.0253 (&lt;0.04), Margin 90%CI=90.1%, Total 90%CI=91.4%.</div></div><div class="gate ok"><strong>GATE5 IMMUTABLE RUN INTEGRITY</strong><span class="badge good">PASS</span><div class="sub">Run 2026_w16_20261228T093731Z predictions &amp; risk hashes verified.</div></div><div class="gate ok"><strong>GATE6 ADVERSARIAL STRESS SUITE</strong><span class="badge good">PASS</span><div class="sub">All 5 adversarial stress tests passed.</div></div><div class="gate ok"><strong>GATE7 CONCEPT DRIFT DETECTOR</strong><span class="badge good">PASS</span><div class="sub">Stable regime (2026 total 45.8 vs hist 45.9, Δ=-0.1 pts, KS p=0.9685).</div></div></section>
   
         <section class="panel">
           <div class="panel-head">
@@ -120,6 +126,44 @@
         </section>
         
   
+  <section class="panel" id="ot-advisor-panel">
+    <div class="panel-head">
+      <h2>NFL Overtime Predictor, Live OT Radar &amp; 1xBet &quot;X&quot; / Bookset Hedge Advisor (5.66% NFL OT Base · +7.17 Avg OT Pts)</h2>
+      <span class="badge neutral" id="ot-settlement-note">Settlement Guard: Full-Game / Props Include OT · 1X2 / Q4 / 1H = Regulation Only</span>
+    </div>
+    <div class="ot-grid">
+      <div>
+        <div class="sub" style="margin-bottom:6px;">Auto-ranked live &amp; upcoming OT probability with 1xBet &quot;X&quot; (Reg Draw = OT occurs) breakeven odds. Click <strong>Bookset</strong> to load any game:</div>
+        <table>
+          <thead><tr><th>Matchup</th><th>Clock</th><th>Score</th><th>Live P(OT)</th><th>1xBet &quot;X&quot; BE</th><th>Alert</th><th></th></tr></thead>
+          <tbody id="ot-radar-tbody"><tr><td colspan="7" class="sub">Syncing live OT radar...</td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <div class="sub" style="margin-bottom:6px;" id="ot-selected-label"><strong>Bookset / &quot;X&quot; Insurance Calculator</strong> — Loading top OT game...</div>
+        <div class="ot-form">
+          <label>Live P(OT) %<input id="ot-in-pot" type="number" step="0.1" value="5.7" /></label>
+          <label>Position Held
+            <select id="ot-in-pos">
+              <option value="under">Under Total (Incl. OT Threat)</option>
+              <option value="spread">Point Spread (Incl. OT)</option>
+              <option value="reg_home">1X2 Home (Reg Only)</option>
+              <option value="reg_away">1X2 Away (Reg Only)</option>
+              <option value="over">Over Total (Incl. OT)</option>
+              <option value="home_ml">Home ML (2-Way Incl. OT)</option>
+              <option value="away_ml">Away ML (2-Way Incl. OT)</option>
+            </select>
+          </label>
+          <label>Your Stake<input id="ot-in-stake" type="number" step="10" value="100" /></label>
+          <label>Entry Odds (Dec)<input id="ot-in-entry" type="number" step="0.01" value="1.91" /></label>
+          <label>Live Opposite Hedge Odds (Dec)<input id="ot-in-hedge" type="number" step="0.01" value="0" /></label>
+          <label>1xBet &quot;X&quot; Reg-Draw Odds (Dec)<input id="ot-in-xodds" type="number" step="0.1" value="15.0" /></label>
+        </div>
+        <button class="filter-btn" style="margin-top:8px;width:100%;" onclick="computeNflOtBooksetPlan()">Compute OT Bookset &amp; &quot;X&quot; Hedge Plan</button>
+        <div class="ot-out" id="ot-plan-out">Select a matchup or click Compute OT Bookset &amp; &quot;X&quot; Hedge Plan.</div>
+      </div>
+    </div>
+  </section>
   <section class="live-banner">
     <div>
       <strong>⚡ Real-Time Live In-Play Conditional Engine (Brownian Bridge):</strong>
@@ -137,7 +181,7 @@
     <button class="filter-btn" data-date="2026-12-25" onclick="filterByDate('2026-12-25', this)">Fri 25 Dec</button><button class="filter-btn" data-date="2026-12-26" onclick="filterByDate('2026-12-26', this)">Sat 26 Dec</button><button class="filter-btn" data-date="2026-12-27" onclick="filterByDate('2026-12-27', this)">Sun 27 Dec</button><button class="filter-btn" data-date="2026-12-28" onclick="filterByDate('2026-12-28', this)">Mon 28 Dec</button><button class="filter-btn" data-date="2026-12-29" onclick="filterByDate('2026-12-29', this)">Tue 29 Dec</button><button class="filter-btn" data-date="2027-01-01" onclick="filterByDate('2027-01-01', this)">Fri 01 Jan</button><button class="filter-btn" data-date="2027-01-03" onclick="filterByDate('2027-01-03', this)">Sun 03 Jan</button><button class="filter-btn" data-date="2027-01-04" onclick="filterByDate('2027-01-04', this)">Mon 04 Jan</button><button class="filter-btn" data-date="2027-01-05" onclick="filterByDate('2027-01-05', this)">Tue 05 Jan</button><button class="filter-btn" data-date="2027-01-10" onclick="filterByDate('2027-01-10', this)">Sun 10 Jan</button>
   </section>
   <section class="grid" id="match-grid">
-            <article class="card" data-game-id="2026_16_HOU_PHI" data-season="2026" data-week="16" data-home="PHI" data-away="HOU" data-home-full="Philadelphia Eagles" data-away-full="Houston Texans" data-pre-home="17.4" data-pre-away="24.2" data-away-qb="C.J. Stroud" data-home-qb="Joe Milton III" data-pred-margin="-6.8400" data-pred-total="41.6000" data-market-spread="-6.50" data-market-total="35.50" data-ist-date="2026-12-25" data-final="1">
+            <article class="card" data-game-id="2026_16_HOU_PHI" data-season="2026" data-week="16" data-home="PHI" data-away="HOU" data-home-full="Philadelphia Eagles" data-away-full="Houston Texans" data-pre-home="17.4" data-pre-away="24.2" data-away-qb="C.J. Stroud" data-home-qb="Joe Milton III" data-pred-margin="-6.8400" data-pred-total="41.6000" data-p-ot="0.0332" data-market-spread="-6.50" data-market-total="35.50" data-ist-date="2026-12-25" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Fri 25 Dec · 06:45 AM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 17–13</span>
@@ -158,12 +202,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">41.6</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">35.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>3.32%</strong> (1xBet 'X' BE 30.12) · Total Over: 67.5% (Incl.OT) vs 66.8% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-27.8, +16.2] · 90% Total CI: [21.4, 65.5]</div>
               <div class="ci">Injuries — HOU: Henry To&#x27;oTo&#x27;o (LB Out), Ed Ingram (G Out), Tommy Togiai (DT Out) | PHI: Joe Milton III (QB Out), Riq Woolen (CB Out), Darius Cooper (WR Out), Byron Young (DT Out)</div>
               <ul class="drivers"><li><span>inj_qb_risk_diff</span><span class="neg">-1.27 pts</span></li><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.56 pts</span></li><li><span>elo_diff</span><span class="neg">-0.50 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_GB_CHI" data-season="2026" data-week="16" data-home="CHI" data-away="GB" data-home-full="Chicago Bears" data-away-full="Green Bay Packers" data-pre-home="25.9" data-pre-away="24.6" data-away-qb="Jordan Love" data-home-qb="Caleb Williams" data-pred-margin="1.2800" data-pred-total="50.4700" data-market-spread="3.50" data-market-total="47.50" data-ist-date="2026-12-25" data-final="1">
+            <article class="card" data-game-id="2026_16_GB_CHI" data-season="2026" data-week="16" data-home="CHI" data-away="GB" data-home-full="Chicago Bears" data-away-full="Green Bay Packers" data-pre-home="25.9" data-pre-away="24.6" data-away-qb="Jordan Love" data-home-qb="Caleb Williams" data-pred-margin="1.2800" data-pred-total="50.4700" data-p-ot="0.0851" data-market-spread="3.50" data-market-total="47.50" data-ist-date="2026-12-25" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Fri 25 Dec · 11:30 PM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 19–21</span>
@@ -184,12 +229,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">50.5</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">47.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>8.51%</strong> (1xBet 'X' BE 11.75) · Total Over: 58.7% (Incl.OT) vs 57.0% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-19.7, +24.3] · 90% Total CI: [30.3, 74.4]</div>
               <div class="ci">Injuries — GB: Brandon Cisse (CB Out), Collin Oliver (LB Out) | CHI: Kyler Gordon (CB Out), Clark Phillips III (CB Out)</div>
               <ul class="drivers"><li><span>away_qb_rating</span><span class="neg">-0.45 pts</span></li><li><span>elo_diff</span><span class="pos">+0.41 pts</span></li><li><span>away_short_week</span><span class="neg">-0.34 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.30 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_BUF_DEN" data-season="2026" data-week="16" data-home="DEN" data-away="BUF" data-home-full="Denver Broncos" data-away-full="Buffalo Bills" data-pre-home="24.3" data-pre-away="25.9" data-away-qb="Josh Allen" data-home-qb="Bo Nix" data-pred-margin="-1.6200" data-pred-total="50.2600" data-market-spread="-3.00" data-market-total="53.50" data-ist-date="2026-12-26" data-final="1">
+            <article class="card" data-game-id="2026_16_BUF_DEN" data-season="2026" data-week="16" data-home="DEN" data-away="BUF" data-home-full="Denver Broncos" data-away-full="Buffalo Bills" data-pre-home="24.3" data-pre-away="25.9" data-away-qb="Josh Allen" data-home-qb="Bo Nix" data-pred-margin="-1.6200" data-pred-total="50.2600" data-p-ot="0.0821" data-market-spread="-3.00" data-market-total="53.50" data-ist-date="2026-12-26" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Sat 26 Dec · 03:00 AM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 24–20</span>
@@ -210,12 +256,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">50.3</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">53.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>8.21%</strong> (1xBet 'X' BE 12.18) · Total Over: 39.9% (Incl.OT) vs 38.8% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-22.6, +21.4] · 90% Total CI: [30.0, 74.1]</div>
               <div class="ci">Injuries — BUF: Landon Jackson (DE Out) | DEN: Alex Singleton (LB Out), Jonathon Cooper (LB Out)</div>
               <ul class="drivers"><li><span>is_high_altitude</span><span class="pos">+0.57 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.52 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.45 pts</span></li><li><span>away_qb_rating</span><span class="neg">-0.38 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_LA_SEA" data-season="2026" data-week="16" data-home="SEA" data-away="LAR" data-home-full="Seattle Seahawks" data-away-full="Los Angeles Rams" data-pre-home="23.5" data-pre-away="20.1" data-away-qb="Matthew Stafford" data-home-qb="Sam Darnold" data-pred-margin="3.4200" data-pred-total="43.5300" data-market-spread="3.50" data-market-total="38.50" data-ist-date="2026-12-26" data-final="1">
+            <article class="card" data-game-id="2026_16_LA_SEA" data-season="2026" data-week="16" data-home="SEA" data-away="LAR" data-home-full="Seattle Seahawks" data-away-full="Los Angeles Rams" data-pre-home="23.5" data-pre-away="20.1" data-away-qb="Matthew Stafford" data-home-qb="Sam Darnold" data-pred-margin="3.4200" data-pred-total="43.5300" data-p-ot="0.0472" data-market-spread="3.50" data-market-total="38.50" data-ist-date="2026-12-26" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Sat 26 Dec · 06:45 AM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 13–20</span>
@@ -236,12 +283,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">43.5</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">38.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>4.72%</strong> (1xBet 'X' BE 21.19) · Total Over: 64.8% (Incl.OT) vs 63.6% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-17.6, +26.5] · 90% Total CI: [23.3, 67.4]</div>
               <div class="ci">Injuries — LAR: Davante Adams (WR Out) | SEA: Josh Jobe (CB Out), Zach Charbonnet (RB Out)</div>
               <ul class="drivers"><li><span>adj_pts_total_est</span><span class="pos">+0.43 pts</span></li><li><span>away_short_week</span><span class="neg">-0.34 pts</span></li><li><span>coach_margin_diff</span><span class="pos">+0.30 pts</span></li><li><span>qb_delta_diff</span><span class="pos">+0.29 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_CIN_IND" data-season="2026" data-week="16" data-home="IND" data-away="CIN" data-home-full="Indianapolis Colts" data-away-full="Cincinnati Bengals" data-pre-home="21.1" data-pre-away="27.6" data-away-qb="Joe Burrow" data-home-qb="Anthony Richardson" data-pred-margin="-6.4700" data-pred-total="48.6800" data-market-spread="-9.50" data-market-total="53.50" data-ist-date="2026-12-27" data-final="1">
+            <article class="card" data-game-id="2026_16_CIN_IND" data-season="2026" data-week="16" data-home="IND" data-away="CIN" data-home-full="Indianapolis Colts" data-away-full="Cincinnati Bengals" data-pre-home="21.1" data-pre-away="27.6" data-away-qb="Joe Burrow" data-home-qb="Anthony Richardson" data-pred-margin="-6.4700" data-pred-total="48.6800" data-p-ot="0.0546" data-market-spread="-9.50" data-market-total="53.50" data-ist-date="2026-12-27" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Sun 27 Dec · 03:00 AM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 41–23</span>
@@ -262,12 +310,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">48.7</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">53.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>5.46%</strong> (1xBet 'X' BE 18.32) · Total Over: 35.3% (Incl.OT) vs 34.9% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-27.5, +16.6] · 90% Total CI: [28.5, 72.6]</div>
               <div class="ci">Injuries — CIN: None major | IND: Justin Walley (CB Out)</div>
               <ul class="drivers"><li><span>qb_rating_diff</span><span class="neg">-0.79 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.68 pts</span></li><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>elo_diff</span><span class="neg">-0.58 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_WAS_MIN" data-season="2026" data-week="16" data-home="MIN" data-away="WAS" data-home-full="Minnesota Vikings" data-away-full="Washington Commanders" data-pre-home="23.7" data-pre-away="18.9" data-away-qb="Jayden Daniels" data-home-qb="Kirk Cousins" data-pred-margin="4.8000" data-pred-total="42.6300" data-market-spread="7.00" data-market-total="41.50" data-ist-date="2026-12-27" data-final="1">
+            <article class="card" data-game-id="2026_16_WAS_MIN" data-season="2026" data-week="16" data-home="MIN" data-away="WAS" data-home-full="Minnesota Vikings" data-away-full="Washington Commanders" data-pre-home="23.7" data-pre-away="18.9" data-away-qb="Jayden Daniels" data-home-qb="Kirk Cousins" data-pred-margin="4.8000" data-pred-total="42.6300" data-p-ot="0.0406" data-market-spread="7.00" data-market-total="41.50" data-ist-date="2026-12-27" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Sun 27 Dec · 06:30 AM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 17–10</span>
@@ -288,12 +337,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">42.6</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">41.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>4.06%</strong> (1xBet 'X' BE 24.63) · Total Over: 52.9% (Incl.OT) vs 52.5% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-16.2, +27.8] · 90% Total CI: [22.4, 66.5]</div>
               <div class="ci">Injuries — WAS: Treylon Burks (WR Out), Charles Omenihu (DE Out), Quan Martin (S Out) | MIN: Josh Oliver (TE Out), Kyle Van Noy (LB Out)</div>
               <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_pts_total_est</span><span class="pos">+0.65 pts</span></li><li><span>elo_diff</span><span class="pos">+0.53 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.43 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_ARI_NO" data-season="2026" data-week="16" data-home="NO" data-away="ARI" data-home-full="New Orleans Saints" data-away-full="Arizona Cardinals" data-pre-home="22.3" data-pre-away="21.1" data-away-qb="Kedon Slovis" data-home-qb="Spencer Rattler" data-pred-margin="1.1800" data-pred-total="43.4700" data-market-spread="7.50" data-market-total="44.50" data-ist-date="2026-12-27" data-final="1">
+            <article class="card" data-game-id="2026_16_ARI_NO" data-season="2026" data-week="16" data-home="NO" data-away="ARI" data-home-full="New Orleans Saints" data-away-full="Arizona Cardinals" data-pre-home="22.3" data-pre-away="21.1" data-away-qb="Kedon Slovis" data-home-qb="Spencer Rattler" data-pred-margin="1.1800" data-pred-total="43.4700" data-p-ot="0.0542" data-market-spread="7.50" data-market-total="44.50" data-ist-date="2026-12-27" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Sun 27 Dec · 11:30 PM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 16–41</span>
@@ -314,12 +364,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">43.5</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">44.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>5.42%</strong> (1xBet 'X' BE 18.45) · Total Over: 46.5% (Incl.OT) vs 45.8% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-19.8, +24.2] · 90% Total CI: [23.2, 67.4]</div>
               <div class="ci">Injuries — ARI: Kedon Slovis (QB Out) | NO: Tyler Shough (QB Out), Martin Emerson (CB Out)</div>
               <ul class="drivers"><li><span>inj_qb_risk_diff</span><span class="neg">-0.65 pts</span></li><li><span>away_qb_rating</span><span class="pos">+0.39 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.38 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.36 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_CAR_PIT" data-season="2026" data-week="16" data-home="PIT" data-away="CAR" data-home-full="Pittsburgh Steelers" data-away-full="Carolina Panthers" data-pre-home="21.7" data-pre-away="23.0" data-away-qb="Bryce Young" data-home-qb="Will Howard" data-pred-margin="-1.2800" data-pred-total="44.7700" data-market-spread="-3.00" data-market-total="42.50" data-ist-date="2026-12-27" data-final="1">
+            <article class="card" data-game-id="2026_16_CAR_PIT" data-season="2026" data-week="16" data-home="PIT" data-away="CAR" data-home-full="Pittsburgh Steelers" data-away-full="Carolina Panthers" data-pre-home="21.7" data-pre-away="23.0" data-away-qb="Bryce Young" data-home-qb="Will Howard" data-pred-margin="-1.2800" data-pred-total="44.7700" data-p-ot="0.0587" data-market-spread="-3.00" data-market-total="42.50" data-ist-date="2026-12-27" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Sun 27 Dec · 11:30 PM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 16–6</span>
@@ -340,12 +391,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">44.8</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">42.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>5.87%</strong> (1xBet 'X' BE 17.04) · Total Over: 56.5% (Incl.OT) vs 55.5% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-22.3, +21.8] · 90% Total CI: [24.5, 68.7]</div>
               <div class="ci">Injuries — CAR: Patrick Jones II (LB Out) | PIT: Mason Rudolph (QB Out), Mason McCormick (G Out), Pat Freiermuth (TE Out)</div>
               <ul class="drivers"><li><span>inj_qb_risk_diff</span><span class="neg">-0.90 pts</span></li><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.46 pts</span></li><li><span>qb_delta_diff</span><span class="neg">-0.44 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_CLE_BAL" data-season="2026" data-week="16" data-home="BAL" data-away="CLE" data-home-full="Baltimore Ravens" data-away-full="Cleveland Browns" data-pre-home="22.1" data-pre-away="21.1" data-away-qb="Shedeur Sanders" data-home-qb="Jacoby Brissett" data-pred-margin="1.0500" data-pred-total="43.2300" data-market-spread="3.00" data-market-total="42.50" data-ist-date="2026-12-27" data-final="1">
+            <article class="card" data-game-id="2026_16_CLE_BAL" data-season="2026" data-week="16" data-home="BAL" data-away="CLE" data-home-full="Baltimore Ravens" data-away-full="Cleveland Browns" data-pre-home="22.1" data-pre-away="21.1" data-away-qb="Shedeur Sanders" data-home-qb="Jacoby Brissett" data-pred-margin="1.0500" data-pred-total="43.2300" data-p-ot="0.0539" data-market-spread="3.00" data-market-total="42.50" data-ist-date="2026-12-27" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Sun 27 Dec · 11:30 PM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 20–23</span>
@@ -366,12 +418,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">43.2</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">42.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>5.39%</strong> (1xBet 'X' BE 18.55) · Total Over: 51.9% (Incl.OT) vs 51.0% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-20.0, +24.1] · 90% Total CI: [23.0, 67.1]</div>
               <div class="ci">Injuries — CLE: Tyson Campbell (CB Out) | BAL: Nate Wiggins (CB Doubtful), Jaylinn Hawkins (S Out), Mike Green (LB Out)</div>
               <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_expl_diff</span><span class="pos">+0.48 pts</span></li><li><span>home_inj_def</span><span class="neg">-0.42 pts</span></li><li><span>away_qb_rating</span><span class="pos">+0.38 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_LAC_MIA" data-season="2026" data-week="16" data-home="MIA" data-away="LAC" data-home-full="Miami Dolphins" data-away-full="Los Angeles Chargers" data-pre-home="18.3" data-pre-away="21.3" data-away-qb="Justin Herbert" data-home-qb="Kyle McCord" data-pred-margin="-3.0100" data-pred-total="39.5900" data-market-spread="-4.50" data-market-total="42.50" data-ist-date="2026-12-27" data-final="1">
+            <article class="card" data-game-id="2026_16_LAC_MIA" data-season="2026" data-week="16" data-home="MIA" data-away="LAC" data-home-full="Miami Dolphins" data-away-full="Los Angeles Chargers" data-pre-home="18.3" data-pre-away="21.3" data-away-qb="Justin Herbert" data-home-qb="Kyle McCord" data-pred-margin="-3.0100" data-pred-total="39.5900" data-p-ot="0.0372" data-market-spread="-4.50" data-market-total="42.50" data-ist-date="2026-12-27" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Sun 27 Dec · 11:30 PM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 22–20</span>
@@ -392,12 +445,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">39.6</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">42.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>3.72%</strong> (1xBet 'X' BE 26.88) · Total Over: 41.0% (Incl.OT) vs 40.7% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-24.0, +20.0] · 90% Total CI: [19.4, 63.5]</div>
               <div class="ci">Injuries — LAC: Tre Harris (WR Out), Daiyan Henley (LB Out) | MIA: Jonah Savaiinaea (G Out), Zayne Anderson (S Out)</div>
               <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.52 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.44 pts</span></li><li><span>adj_sr_diff</span><span class="neg">-0.40 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_NE_NYJ" data-season="2026" data-week="16" data-home="NYJ" data-away="NE" data-home-full="New York Jets" data-away-full="New England Patriots" data-pre-home="21.4" data-pre-away="21.6" data-away-qb="Tommy DeVito" data-home-qb="Geno Smith" data-pred-margin="-0.2300" data-pred-total="42.9500" data-market-spread="2.50" data-market-total="41.50" data-ist-date="2026-12-27" data-final="1">
+            <article class="card" data-game-id="2026_16_NE_NYJ" data-season="2026" data-week="16" data-home="NYJ" data-away="NE" data-home-full="New York Jets" data-away-full="New England Patriots" data-pre-home="21.4" data-pre-away="21.6" data-away-qb="Tommy DeVito" data-home-qb="Geno Smith" data-pred-margin="-0.2300" data-pred-total="42.9500" data-p-ot="0.0557" data-market-spread="2.50" data-market-total="41.50" data-ist-date="2026-12-27" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Sun 27 Dec · 11:30 PM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 0–34</span>
@@ -418,12 +472,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">43.0</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">41.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>5.57%</strong> (1xBet 'X' BE 17.95) · Total Over: 53.8% (Incl.OT) vs 53.1% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-21.2, +22.8] · 90% Total CI: [22.7, 66.8]</div>
               <div class="ci">Injuries — NE: Drake Maye (QB Out), Tommy DeVito (QB Questionable), Christian Gonzalez (CB Questionable) | NYJ: Dylan Parham (G Doubtful)</div>
               <ul class="drivers"><li><span>inj_qb_risk_diff</span><span class="pos">+1.38 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.73 pts</span></li><li><span>elo_diff</span><span class="neg">-0.63 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.54 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_TB_ATL" data-season="2026" data-week="16" data-home="ATL" data-away="TB" data-home-full="Atlanta Falcons" data-away-full="Tampa Bay Buccaneers" data-pre-home="19.1" data-pre-away="22.7" data-away-qb="Baker Mayfield" data-home-qb="Daniel Jones" data-pred-margin="-3.5700" data-pred-total="41.8600" data-market-spread="-3.00" data-market-total="40.50" data-ist-date="2026-12-27" data-final="1">
+            <article class="card" data-game-id="2026_16_TB_ATL" data-season="2026" data-week="16" data-home="ATL" data-away="TB" data-home-full="Atlanta Falcons" data-away-full="Tampa Bay Buccaneers" data-pre-home="19.1" data-pre-away="22.7" data-away-qb="Baker Mayfield" data-home-qb="Daniel Jones" data-pred-margin="-3.5700" data-pred-total="41.8600" data-p-ot="0.0418" data-market-spread="-3.00" data-market-total="40.50" data-ist-date="2026-12-27" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Sun 27 Dec · 11:30 PM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 26–9</span>
@@ -444,12 +499,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">41.9</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">40.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>4.18%</strong> (1xBet 'X' BE 23.92) · Total Over: 53.6% (Incl.OT) vs 53.1% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-24.6, +19.5] · 90% Total CI: [21.6, 65.7]</div>
               <div class="ci">Injuries — TB: Antoine Winfield Jr. (S Out), Bucky Irving (RB Out) | ATL: Drake London (WR Out), Billy Bowman Jr. (CB Out), Bijan Robinson (RB Out)</div>
               <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.49 pts</span></li><li><span>home_qb_delta</span><span class="neg">-0.42 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.37 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_TEN_LV" data-season="2026" data-week="16" data-home="LV" data-away="TEN" data-home-full="Las Vegas Raiders" data-away-full="Tennessee Titans" data-pre-home="23.6" data-pre-away="25.4" data-away-qb="Cam Ward" data-home-qb="Fernando Mendoza" data-pred-margin="-1.8800" data-pred-total="49.0200" data-market-spread="2.50" data-market-total="52.50" data-ist-date="2026-12-28" data-final="1">
+            <article class="card" data-game-id="2026_16_TEN_LV" data-season="2026" data-week="16" data-home="LV" data-away="TEN" data-home-full="Las Vegas Raiders" data-away-full="Tennessee Titans" data-pre-home="23.6" data-pre-away="25.4" data-away-qb="Cam Ward" data-home-qb="Fernando Mendoza" data-pred-margin="-1.8800" data-pred-total="49.0200" data-p-ot="0.0746" data-market-spread="2.50" data-market-total="52.50" data-ist-date="2026-12-28" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Mon 28 Dec · 02:35 AM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 10–16</span>
@@ -470,12 +526,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">49.0</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">52.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>7.46%</strong> (1xBet 'X' BE 13.40) · Total Over: 39.1% (Incl.OT) vs 38.3% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-22.9, +21.2] · 90% Total CI: [28.8, 72.9]</div>
               <div class="ci">Injuries — TEN: Carnell Tate (WR Out), John Franklin-Myers (DE Out) | LV: Jeremy Chinn (S Out), Michael Mayer (TE Out)</div>
               <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.60 pts</span></li><li><span>qb_delta_diff</span><span class="neg">-0.31 pts</span></li><li><span>is_dome</span><span class="neg">-0.31 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_SF_KC" data-season="2026" data-week="16" data-home="KC" data-away="SF" data-home-full="Kansas City Chiefs" data-away-full="San Francisco 49ers" data-pre-home="23.6" data-pre-away="25.1" data-away-qb="Brock Purdy" data-home-qb="Patrick Mahomes" data-pred-margin="-1.5500" data-pred-total="48.7100" data-market-spread="-1.50" data-market-total="47.50" data-ist-date="2026-12-28" data-final="1">
+            <article class="card" data-game-id="2026_16_SF_KC" data-season="2026" data-week="16" data-home="KC" data-away="SF" data-home-full="Kansas City Chiefs" data-away-full="San Francisco 49ers" data-pre-home="23.6" data-pre-away="25.1" data-away-qb="Brock Purdy" data-home-qb="Patrick Mahomes" data-pred-margin="-1.5500" data-pred-total="48.7100" data-p-ot="0.0747" data-market-spread="-1.50" data-market-total="47.50" data-ist-date="2026-12-28" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Mon 28 Dec · 02:55 AM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 9–20</span>
@@ -496,12 +553,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">48.7</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">47.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>7.47%</strong> (1xBet 'X' BE 13.39) · Total Over: 53.2% (Incl.OT) vs 52.0% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-22.5, +21.5] · 90% Total CI: [28.5, 72.6]</div>
               <div class="ci">Injuries — SF: Deommodore Lenoir (CB Out), Dominick Puni (G Out), Mike Evans (WR Out), Deebo Samuel Sr. (WR Out) | KC: Felix Anudike-Uzomah (DE Out)</div>
               <ul class="drivers"><li><span>away_qb_rating</span><span class="neg">-0.70 pts</span></li><li><span>elo_diff</span><span class="neg">-0.52 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.43 pts</span></li><li><span>rest_diff</span><span class="neg">-0.40 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_JAX_DAL" data-season="2026" data-week="16" data-home="DAL" data-away="JAX" data-home-full="Dallas Cowboys" data-away-full="Jacksonville Jaguars" data-pre-home="24.6" data-pre-away="29.0" data-away-qb="Trevor Lawrence" data-home-qb="Dak Prescott" data-pred-margin="-4.4800" data-pred-total="53.6000" data-market-spread="-3.00" data-market-total="57.50" data-ist-date="2026-12-28" data-final="1">
+            <article class="card" data-game-id="2026_16_JAX_DAL" data-season="2026" data-week="16" data-home="DAL" data-away="JAX" data-home-full="Dallas Cowboys" data-away-full="Jacksonville Jaguars" data-pre-home="24.6" data-pre-away="29.0" data-away-qb="Trevor Lawrence" data-home-qb="Dak Prescott" data-pred-margin="-4.4800" data-pred-total="53.6000" data-p-ot="0.0852" data-market-spread="-3.00" data-market-total="57.50" data-ist-date="2026-12-28" data-final="1">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Mon 28 Dec · 06:50 AM IST</strong></span>
                 <span class="badge good" data-role="badge">FINAL 30–24</span>
@@ -522,12 +580,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">53.6</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">57.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>8.52%</strong> (1xBet 'X' BE 11.74) · Total Over: 37.8% (Incl.OT) vs 36.9% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-25.5, +18.6] · 90% Total CI: [33.4, 77.5]</div>
               <div class="ci">Injuries — JAX: None major | DAL: None major</div>
               <ul class="drivers"><li><span>adj_pts_total_est</span><span class="neg">-0.86 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.80 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.75 pts</span></li><li><span>elo_diff</span><span class="neg">-0.74 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_16_NYG_DET" data-season="2026" data-week="16" data-home="DET" data-away="NYG" data-home-full="Detroit Lions" data-away-full="New York Giants" data-pre-home="31.3" data-pre-away="22.2" data-away-qb="J.J. McCarthy" data-home-qb="Jared Goff" data-pred-margin="9.1000" data-pred-total="53.4700" data-market-spread="6.50" data-market-total="50.50" data-ist-date="2026-12-29" data-final="0">
+            <article class="card" data-game-id="2026_16_NYG_DET" data-season="2026" data-week="16" data-home="DET" data-away="NYG" data-home-full="Detroit Lions" data-away-full="New York Giants" data-pre-home="31.3" data-pre-away="22.2" data-away-qb="J.J. McCarthy" data-home-qb="Jared Goff" data-pred-margin="9.1000" data-pred-total="53.4700" data-p-ot="0.0632" data-market-spread="6.50" data-market-total="50.50" data-ist-date="2026-12-29" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 16 · <strong>Tue 29 Dec · 06:45 AM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 57.9% · Push 0.0%</span>
@@ -548,12 +607,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">53.5</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">50.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>6.32%</strong> (1xBet 'X' BE 15.82) · Total Over: 58.7% (Incl.OT) vs 57.4% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-11.9, +32.1] · 90% Total CI: [33.2, 77.4]</div>
               <div class="ci">Injuries — NYG: Paulson Adebo (CB Out), Deonte Banks (CB Out), Jon Runyan (G Out), Darnell Mooney (WR Out) | DET: Blake Miller (T Out), Giovanni Manu (T Out), Thomas Harper (S Out)</div>
               <ul class="drivers"><li><span>qb_returning_diff</span><span class="pos">+0.65 pts</span></li><li><span>qb_rating_diff</span><span class="pos">+0.59 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.53 pts</span></li><li><span>elo_diff</span><span class="pos">+0.53 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_BAL_CIN" data-season="2026" data-week="17" data-home="CIN" data-away="BAL" data-home-full="Cincinnati Bengals" data-away-full="Baltimore Ravens" data-pre-home="28.0" data-pre-away="21.9" data-away-qb="Jacoby Brissett" data-home-qb="Joe Burrow" data-pred-margin="6.1700" data-pred-total="49.8900" data-market-spread="7.50" data-market-total="51.50" data-ist-date="2027-01-01" data-final="0">
+            <article class="card" data-game-id="2026_17_BAL_CIN" data-season="2026" data-week="17" data-home="CIN" data-away="BAL" data-home-full="Cincinnati Bengals" data-away-full="Baltimore Ravens" data-pre-home="28.0" data-pre-away="21.9" data-away-qb="Jacoby Brissett" data-home-qb="Joe Burrow" data-pred-margin="6.1700" data-pred-total="49.8900" data-p-ot="0.0602" data-market-spread="7.50" data-market-total="51.50" data-ist-date="2027-01-01" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Fri 01 Jan · 06:45 AM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 44.9% · Push 0.0%</span>
@@ -574,12 +634,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">49.9</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">51.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>6.02%</strong> (1xBet 'X' BE 16.61) · Total Over: 44.8% (Incl.OT) vs 44.0% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-14.8, +29.2] · 90% Total CI: [29.7, 73.8]</div>
               <div class="ci">Injuries — BAL: None major | CIN: None major</div>
               <ul class="drivers"><li><span>qb_returning_diff</span><span class="pos">+0.65 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.65 pts</span></li><li><span>qb_rating_diff</span><span class="pos">+0.64 pts</span></li><li><span>adj_expl_diff</span><span class="neg">-0.49 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_WAS_JAX" data-season="2026" data-week="17" data-home="JAX" data-away="WAS" data-home-full="Jacksonville Jaguars" data-away-full="Washington Commanders" data-pre-home="25.4" data-pre-away="17.3" data-away-qb="Jayden Daniels" data-home-qb="Trevor Lawrence" data-pred-margin="8.0400" data-pred-total="42.6600" data-market-spread="7.00" data-market-total="45.50" data-ist-date="2027-01-03" data-final="0">
+            <article class="card" data-game-id="2026_17_WAS_JAX" data-season="2026" data-week="17" data-home="JAX" data-away="WAS" data-home-full="Jacksonville Jaguars" data-away-full="Washington Commanders" data-pre-home="25.4" data-pre-away="17.3" data-away-qb="Jayden Daniels" data-home-qb="Trevor Lawrence" data-pred-margin="8.0400" data-pred-total="42.6600" data-p-ot="0.0329" data-market-spread="7.00" data-market-total="45.50" data-ist-date="2027-01-03" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Sun 03 Jan · 03:00 AM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 51.5% · Push 3.0%</span>
@@ -600,12 +661,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">42.7</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">45.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>3.29%</strong> (1xBet 'X' BE 30.40) · Total Over: 41.1% (Incl.OT) vs 41.0% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-13.0, +31.1] · 90% Total CI: [22.4, 66.5]</div>
               <div class="ci">Injuries — WAS: None major | JAX: None major</div>
               <ul class="drivers"><li><span>coach_margin_diff</span><span class="pos">+0.74 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.74 pts</span></li><li><span>elo_diff</span><span class="pos">+0.58 pts</span></li><li><span>adj_sr_diff</span><span class="pos">+0.38 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_KC_LAC" data-season="2026" data-week="17" data-home="LAC" data-away="KC" data-home-full="Los Angeles Chargers" data-away-full="Kansas City Chiefs" data-pre-home="17.2" data-pre-away="25.1" data-away-qb="Patrick Mahomes" data-home-qb="Justin Herbert" data-pred-margin="-7.9100" data-pred-total="42.2200" data-market-spread="-7.50" data-market-total="44.50" data-ist-date="2027-01-03" data-final="0">
+            <article class="card" data-game-id="2026_17_KC_LAC" data-season="2026" data-week="17" data-home="LAC" data-away="KC" data-home-full="Los Angeles Chargers" data-away-full="Kansas City Chiefs" data-pre-home="17.2" data-pre-away="25.1" data-away-qb="Patrick Mahomes" data-home-qb="Justin Herbert" data-pred-margin="-7.9100" data-pred-total="42.2200" data-p-ot="0.0323" data-market-spread="-7.50" data-market-total="44.50" data-ist-date="2027-01-03" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Sun 03 Jan · 06:30 AM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 47.9% · Push 0.0%</span>
@@ -626,12 +688,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">42.2</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">44.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>3.23%</strong> (1xBet 'X' BE 30.96) · Total Over: 42.9% (Incl.OT) vs 42.6% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-28.9, +15.1] · 90% Total CI: [22.0, 66.1]</div>
               <div class="ci">Injuries — KC: None major | LAC: None major</div>
               <ul class="drivers"><li><span>adj_pts_margin_est</span><span class="neg">-0.79 pts</span></li><li><span>elo_diff</span><span class="neg">-0.79 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.63 pts</span></li><li><span>adj_pts_total_est</span><span class="pos">+0.56 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_BUF_MIA" data-season="2026" data-week="17" data-home="MIA" data-away="BUF" data-home-full="Miami Dolphins" data-away-full="Buffalo Bills" data-pre-home="15.9" data-pre-away="28.5" data-away-qb="Josh Allen" data-home-qb="Kyle McCord" data-pred-margin="-12.6800" data-pred-total="44.4100" data-market-spread="-14.50" data-market-total="46.50" data-ist-date="2027-01-03" data-final="0">
+            <article class="card" data-game-id="2026_17_BUF_MIA" data-season="2026" data-week="17" data-home="MIA" data-away="BUF" data-home-full="Miami Dolphins" data-away-full="Buffalo Bills" data-pre-home="15.9" data-pre-away="28.5" data-away-qb="Josh Allen" data-home-qb="Kyle McCord" data-pred-margin="-12.6800" data-pred-total="44.4100" data-p-ot="0.0273" data-market-spread="-14.50" data-market-total="46.50" data-ist-date="2027-01-03" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Sun 03 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 55.4% · Push 0.0%</span>
@@ -652,12 +715,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">44.4</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">46.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>2.73%</strong> (1xBet 'X' BE 36.63) · Total Over: 43.4% (Incl.OT) vs 43.3% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-33.7, +10.4] · 90% Total CI: [24.2, 68.3]</div>
               <div class="ci">Injuries — BUF: None major | MIA: None major</div>
               <ul class="drivers"><li><span>elo_diff</span><span class="neg">-1.57 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-1.22 pts</span></li><li><span>qb_rating_diff</span><span class="neg">-1.01 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-1.00 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_IND_CLE" data-season="2026" data-week="17" data-home="CLE" data-away="IND" data-home-full="Cleveland Browns" data-away-full="Indianapolis Colts" data-pre-home="21.9" data-pre-away="17.0" data-away-qb="Anthony Richardson" data-home-qb="Shedeur Sanders" data-pred-margin="4.8900" data-pred-total="38.9100" data-market-spread="5.50" data-market-total="39.50" data-ist-date="2027-01-03" data-final="0">
+            <article class="card" data-game-id="2026_17_IND_CLE" data-season="2026" data-week="17" data-home="CLE" data-away="IND" data-home-full="Cleveland Browns" data-away-full="Indianapolis Colts" data-pre-home="21.9" data-pre-away="17.0" data-away-qb="Anthony Richardson" data-home-qb="Shedeur Sanders" data-pred-margin="4.8900" data-pred-total="38.9100" data-p-ot="0.0314" data-market-spread="5.50" data-market-total="39.50" data-ist-date="2027-01-03" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Sun 03 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 47.3% · Push 0.0%</span>
@@ -678,12 +742,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">38.9</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">39.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>3.14%</strong> (1xBet 'X' BE 31.85) · Total Over: 47.9% (Incl.OT) vs 47.6% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-16.1, +27.9] · 90% Total CI: [18.7, 62.8]</div>
               <div class="ci">Injuries — IND: None major | CLE: None major</div>
               <ul class="drivers"><li><span>qb_returning_diff</span><span class="pos">+0.65 pts</span></li><li><span>away_qb_rating</span><span class="pos">+0.49 pts</span></li><li><span>pressure_matchup_away</span><span class="neg">-0.46 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.32 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_LA_TB" data-season="2026" data-week="17" data-home="TB" data-away="LAR" data-home-full="Tampa Bay Buccaneers" data-away-full="Los Angeles Rams" data-pre-home="20.9" data-pre-away="23.0" data-away-qb="Matthew Stafford" data-home-qb="Baker Mayfield" data-pred-margin="-2.1400" data-pred-total="43.8700" data-market-spread="-3.50" data-market-total="40.50" data-ist-date="2027-01-03" data-final="0">
+            <article class="card" data-game-id="2026_17_LA_TB" data-season="2026" data-week="17" data-home="TB" data-away="LAR" data-home-full="Tampa Bay Buccaneers" data-away-full="Los Angeles Rams" data-pre-home="20.9" data-pre-away="23.0" data-away-qb="Matthew Stafford" data-home-qb="Baker Mayfield" data-pred-margin="-2.1400" data-pred-total="43.8700" data-p-ot="0.0524" data-market-spread="-3.50" data-market-total="40.50" data-ist-date="2027-01-03" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Sun 03 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 54.0% · Push 0.0%</span>
@@ -704,12 +769,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">43.9</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">40.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>5.24%</strong> (1xBet 'X' BE 19.08) · Total Over: 59.8% (Incl.OT) vs 58.8% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-23.1, +20.9] · 90% Total CI: [23.7, 67.8]</div>
               <div class="ci">Injuries — LAR: None major | TB: None major</div>
               <ul class="drivers"><li><span>elo_diff</span><span class="neg">-0.48 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.36 pts</span></li><li><span>adj_sr_diff</span><span class="neg">-0.36 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.34 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_MIN_NYJ" data-season="2026" data-week="17" data-home="NYJ" data-away="MIN" data-home-full="New York Jets" data-away-full="Minnesota Vikings" data-pre-home="20.7" data-pre-away="20.1" data-away-qb="Kirk Cousins" data-home-qb="Geno Smith" data-pred-margin="0.6400" data-pred-total="40.8000" data-market-spread="-3.50" data-market-total="38.50" data-ist-date="2027-01-03" data-final="0">
+            <article class="card" data-game-id="2026_17_MIN_NYJ" data-season="2026" data-week="17" data-home="NYJ" data-away="MIN" data-home-full="New York Jets" data-away-full="Minnesota Vikings" data-pre-home="20.7" data-pre-away="20.1" data-away-qb="Kirk Cousins" data-home-qb="Geno Smith" data-pred-margin="0.6400" data-pred-total="40.8000" data-p-ot="0.0470" data-market-spread="-3.50" data-market-total="38.50" data-ist-date="2027-01-03" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Sun 03 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 62.8% · Push 0.0%</span>
@@ -730,12 +796,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">40.8</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">38.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>4.70%</strong> (1xBet 'X' BE 21.28) · Total Over: 56.7% (Incl.OT) vs 55.8% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-20.4, +23.7] · 90% Total CI: [20.6, 64.7]</div>
               <div class="ci">Injuries — MIN: None major | NYJ: None major</div>
               <ul class="drivers"><li><span>adj_pts_total_est</span><span class="pos">+0.76 pts</span></li><li><span>pressure_matchup_away</span><span class="neg">-0.66 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.53 pts</span></li><li><span>elo_diff</span><span class="neg">-0.42 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_NO_ATL" data-season="2026" data-week="17" data-home="ATL" data-away="NO" data-home-full="Atlanta Falcons" data-away-full="New Orleans Saints" data-pre-home="19.4" data-pre-away="20.4" data-away-qb="Spencer Rattler" data-home-qb="Daniel Jones" data-pred-margin="-0.9900" data-pred-total="39.8100" data-market-spread="-3.00" data-market-total="44.50" data-ist-date="2027-01-03" data-final="0">
+            <article class="card" data-game-id="2026_17_NO_ATL" data-season="2026" data-week="17" data-home="ATL" data-away="NO" data-home-full="Atlanta Falcons" data-away-full="New Orleans Saints" data-pre-home="19.4" data-pre-away="20.4" data-away-qb="Spencer Rattler" data-home-qb="Daniel Jones" data-pred-margin="-0.9900" data-pred-total="39.8100" data-p-ot="0.0430" data-market-spread="-3.00" data-market-total="44.50" data-ist-date="2027-01-03" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Sun 03 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 54.4% · Push 3.1%</span>
@@ -756,12 +823,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">39.8</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">44.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>4.30%</strong> (1xBet 'X' BE 23.26) · Total Over: 35.7% (Incl.OT) vs 35.5% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-22.0, +22.0] · 90% Total CI: [19.6, 63.7]</div>
               <div class="ci">Injuries — NO: None major | ATL: None major</div>
               <ul class="drivers"><li><span>home_qb_rating</span><span class="neg">-0.39 pts</span></li><li><span>home_qb_delta</span><span class="neg">-0.38 pts</span></li><li><span>away_qb_rating</span><span class="pos">+0.37 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.30 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_NYG_DAL" data-season="2026" data-week="17" data-home="DAL" data-away="NYG" data-home-full="Dallas Cowboys" data-away-full="New York Giants" data-pre-home="28.1" data-pre-away="25.5" data-away-qb="J.J. McCarthy" data-home-qb="Dak Prescott" data-pred-margin="2.5900" data-pred-total="53.6900" data-market-spread="2.50" data-market-total="52.50" data-ist-date="2027-01-03" data-final="0">
+            <article class="card" data-game-id="2026_17_NYG_DAL" data-season="2026" data-week="17" data-home="DAL" data-away="NYG" data-home-full="Dallas Cowboys" data-away-full="New York Giants" data-pre-home="28.1" data-pre-away="25.5" data-away-qb="J.J. McCarthy" data-home-qb="Dak Prescott" data-pred-margin="2.5900" data-pred-total="53.6900" data-p-ot="0.0962" data-market-spread="2.50" data-market-total="52.50" data-ist-date="2027-01-03" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Sun 03 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 49.9% · Push 0.0%</span>
@@ -782,12 +850,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">53.7</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">52.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>9.62%</strong> (1xBet 'X' BE 10.40) · Total Over: 53.1% (Incl.OT) vs 51.5% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-18.4, +25.6] · 90% Total CI: [33.5, 77.6]</div>
               <div class="ci">Injuries — NYG: None major | DAL: None major</div>
               <ul class="drivers"><li><span>adj_pts_total_est</span><span class="neg">-0.97 pts</span></li><li><span>qb_returning_diff</span><span class="pos">+0.65 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.55 pts</span></li><li><span>qb_rating_diff</span><span class="pos">+0.44 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_PIT_TEN" data-season="2026" data-week="17" data-home="TEN" data-away="PIT" data-home-full="Tennessee Titans" data-away-full="Pittsburgh Steelers" data-pre-home="18.9" data-pre-away="19.5" data-away-qb="Will Howard" data-home-qb="Cam Ward" data-pred-margin="-0.5300" data-pred-total="38.4200" data-market-spread="-1.50" data-market-total="38.50" data-ist-date="2027-01-03" data-final="0">
+            <article class="card" data-game-id="2026_17_PIT_TEN" data-season="2026" data-week="17" data-home="TEN" data-away="PIT" data-home-full="Tennessee Titans" data-away-full="Pittsburgh Steelers" data-pre-home="18.9" data-pre-away="19.5" data-away-qb="Will Howard" data-home-qb="Cam Ward" data-pred-margin="-0.5300" data-pred-total="38.4200" data-p-ot="0.0404" data-market-spread="-1.50" data-market-total="38.50" data-ist-date="2027-01-03" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Sun 03 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 52.8% · Push 0.0%</span>
@@ -808,12 +877,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">38.4</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">38.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>4.04%</strong> (1xBet 'X' BE 24.75) · Total Over: 49.5% (Incl.OT) vs 48.9% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-21.5, +22.5] · 90% Total CI: [18.2, 62.3]</div>
               <div class="ci">Injuries — PIT: None major | TEN: None major</div>
               <ul class="drivers"><li><span>qb_delta_diff</span><span class="pos">+0.77 pts</span></li><li><span>elo_diff</span><span class="neg">-0.75 pts</span></li><li><span>away_qb_rating</span><span class="pos">+0.73 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.67 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_SEA_CAR" data-season="2026" data-week="17" data-home="CAR" data-away="SEA" data-home-full="Carolina Panthers" data-away-full="Seattle Seahawks" data-pre-home="22.2" data-pre-away="25.6" data-away-qb="Sam Darnold" data-home-qb="Bryce Young" data-pred-margin="-3.3900" data-pred-total="47.7200" data-market-spread="-3.50" data-market-total="45.50" data-ist-date="2027-01-03" data-final="0">
+            <article class="card" data-game-id="2026_17_SEA_CAR" data-season="2026" data-week="17" data-home="CAR" data-away="SEA" data-home-full="Carolina Panthers" data-away-full="Seattle Seahawks" data-pre-home="22.2" data-pre-away="25.6" data-away-qb="Sam Darnold" data-home-qb="Bryce Young" data-pred-margin="-3.3900" data-pred-total="47.7200" data-p-ot="0.0624" data-market-spread="-3.50" data-market-total="45.50" data-ist-date="2027-01-03" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Sun 03 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 49.9% · Push 0.0%</span>
@@ -834,12 +904,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">47.7</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">45.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>6.24%</strong> (1xBet 'X' BE 16.03) · Total Over: 56.4% (Incl.OT) vs 55.2% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-24.4, +19.7] · 90% Total CI: [27.5, 71.6]</div>
               <div class="ci">Injuries — SEA: None major | CAR: None major</div>
               <ul class="drivers"><li><span>coach_margin_diff</span><span class="neg">-0.92 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.52 pts</span></li><li><span>elo_diff</span><span class="neg">-0.44 pts</span></li><li><span>adj_sr_diff</span><span class="neg">-0.37 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_LV_ARI" data-season="2026" data-week="17" data-home="ARI" data-away="LV" data-home-full="Arizona Cardinals" data-away-full="Las Vegas Raiders" data-pre-home="21.5" data-pre-away="22.9" data-away-qb="Fernando Mendoza" data-home-qb="Kedon Slovis" data-pred-margin="-1.4900" data-pred-total="44.4100" data-market-spread="-5.50" data-market-total="46.50" data-ist-date="2027-01-04" data-final="0">
+            <article class="card" data-game-id="2026_17_LV_ARI" data-season="2026" data-week="17" data-home="ARI" data-away="LV" data-home-full="Arizona Cardinals" data-away-full="Las Vegas Raiders" data-pre-home="21.5" data-pre-away="22.9" data-away-qb="Fernando Mendoza" data-home-qb="Kedon Slovis" data-pred-margin="-1.4900" data-pred-total="44.4100" data-p-ot="0.0566" data-market-spread="-5.50" data-market-total="46.50" data-ist-date="2027-01-04" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Mon 04 Jan · 02:35 AM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 62.6% · Push 0.0%</span>
@@ -860,12 +931,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">44.4</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">46.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>5.66%</strong> (1xBet 'X' BE 17.67) · Total Over: 43.4% (Incl.OT) vs 42.6% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-22.5, +21.6] · 90% Total CI: [24.2, 68.3]</div>
               <div class="ci">Injuries — LV: None major | ARI: None major</div>
               <ul class="drivers"><li><span>adj_pts_total_est</span><span class="neg">-0.58 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.43 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.34 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.31 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_DET_CHI" data-season="2026" data-week="17" data-home="CHI" data-away="DET" data-home-full="Chicago Bears" data-away-full="Detroit Lions" data-pre-home="25.3" data-pre-away="25.7" data-away-qb="Jared Goff" data-home-qb="Caleb Williams" data-pred-margin="-0.3600" data-pred-total="51.0300" data-market-spread="3.50" data-market-total="51.50" data-ist-date="2027-01-04" data-final="0">
+            <article class="card" data-game-id="2026_17_DET_CHI" data-season="2026" data-week="17" data-home="CHI" data-away="DET" data-home-full="Chicago Bears" data-away-full="Detroit Lions" data-pre-home="25.3" data-pre-away="25.7" data-away-qb="Jared Goff" data-home-qb="Caleb Williams" data-pred-margin="-0.3600" data-pred-total="51.0300" data-p-ot="0.0932" data-market-spread="3.50" data-market-total="51.50" data-ist-date="2027-01-04" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Mon 04 Jan · 02:55 AM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 36.9% · Push 0.0%</span>
@@ -886,12 +958,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">51.0</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">51.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>9.32%</strong> (1xBet 'X' BE 10.73) · Total Over: 48.2% (Incl.OT) vs 46.6% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-21.4, +22.7] · 90% Total CI: [30.8, 74.9]</div>
               <div class="ci">Injuries — DET: None major | CHI: None major</div>
               <ul class="drivers"><li><span>adj_pts_total_est</span><span class="neg">-0.66 pts</span></li><li><span>away_qb_rating</span><span class="neg">-0.51 pts</span></li><li><span>qb_rating_diff</span><span class="neg">-0.36 pts</span></li><li><span>rest_diff</span><span class="pos">+0.30 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_PHI_SF" data-season="2026" data-week="17" data-home="SF" data-away="PHI" data-home-full="San Francisco 49ers" data-away-full="Philadelphia Eagles" data-pre-home="30.8" data-pre-away="16.9" data-away-qb="Joe Milton III" data-home-qb="Brock Purdy" data-pred-margin="13.8200" data-pred-total="47.7100" data-market-spread="17.50" data-market-total="44.50" data-ist-date="2027-01-04" data-final="0">
+            <article class="card" data-game-id="2026_17_PHI_SF" data-season="2026" data-week="17" data-home="SF" data-away="PHI" data-home-full="San Francisco 49ers" data-away-full="Philadelphia Eagles" data-pre-home="30.8" data-pre-away="16.9" data-away-qb="Joe Milton III" data-home-qb="Brock Purdy" data-pred-margin="13.8200" data-pred-total="47.7100" data-p-ot="0.0317" data-market-spread="17.50" data-market-total="44.50" data-ist-date="2027-01-04" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Mon 04 Jan · 02:55 AM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 37.5% · Push 0.0%</span>
@@ -912,12 +985,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">47.7</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">44.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>3.17%</strong> (1xBet 'X' BE 31.55) · Total Over: 59.4% (Incl.OT) vs 58.8% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-7.2, +36.9] · 90% Total CI: [27.5, 71.6]</div>
               <div class="ci">Injuries — PHI: None major | SF: None major</div>
               <ul class="drivers"><li><span>elo_diff</span><span class="pos">+1.18 pts</span></li><li><span>adj_off_epa_diff</span><span class="pos">+0.84 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.84 pts</span></li><li><span>qb_rating_diff</span><span class="pos">+0.83 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_DEN_NE" data-season="2026" data-week="17" data-home="NE" data-away="DEN" data-home-full="New England Patriots" data-away-full="Denver Broncos" data-pre-home="19.4" data-pre-away="22.4" data-away-qb="Bo Nix" data-home-qb="Tommy DeVito" data-pred-margin="-2.9200" data-pred-total="41.7900" data-market-spread="-3.00" data-market-total="38.50" data-ist-date="2027-01-04" data-final="0">
+            <article class="card" data-game-id="2026_17_DEN_NE" data-season="2026" data-week="17" data-home="NE" data-away="DEN" data-home-full="New England Patriots" data-away-full="Denver Broncos" data-pre-home="19.4" data-pre-away="22.4" data-away-qb="Bo Nix" data-home-qb="Tommy DeVito" data-pred-margin="-2.9200" data-pred-total="41.7900" data-p-ot="0.0434" data-market-spread="-3.00" data-market-total="38.50" data-ist-date="2027-01-04" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Mon 04 Jan · 06:50 AM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 47.9% · Push 3.6%</span>
@@ -938,12 +1012,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">41.8</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">38.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>4.34%</strong> (1xBet 'X' BE 23.04) · Total Over: 59.6% (Incl.OT) vs 58.8% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-23.9, +20.1] · 90% Total CI: [21.6, 65.7]</div>
               <div class="ci">Injuries — DEN: None major | NE: None major</div>
               <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>pressure_matchup_away</span><span class="neg">-0.61 pts</span></li><li><span>qb_rating_diff</span><span class="neg">-0.55 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.37 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_17_HOU_GB" data-season="2026" data-week="17" data-home="GB" data-away="HOU" data-home-full="Green Bay Packers" data-away-full="Houston Texans" data-pre-home="24.2" data-pre-away="20.1" data-away-qb="C.J. Stroud" data-home-qb="Jordan Love" data-pred-margin="4.1000" data-pred-total="44.2900" data-market-spread="3.50" data-market-total="45.50" data-ist-date="2027-01-05" data-final="0">
+            <article class="card" data-game-id="2026_17_HOU_GB" data-season="2026" data-week="17" data-home="GB" data-away="HOU" data-home-full="Green Bay Packers" data-away-full="Houston Texans" data-pre-home="24.2" data-pre-away="20.1" data-away-qb="C.J. Stroud" data-home-qb="Jordan Love" data-pred-margin="4.1000" data-pred-total="44.2900" data-p-ot="0.0475" data-market-spread="3.50" data-market-total="45.50" data-ist-date="2027-01-05" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 17 · <strong>Tue 05 Jan · 06:45 AM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Cover 51.6% · Push 0.0%</span>
@@ -964,12 +1039,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">44.3</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">45.5</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>4.75%</strong> (1xBet 'X' BE 21.05) · Total Over: 46.0% (Incl.OT) vs 45.4% (Reg-Only)</div>
               <div class="ci">90% Margin CI: [-16.9, +27.1] · 90% Total CI: [24.1, 68.2]</div>
               <div class="ci">Injuries — HOU: None major | GB: None major</div>
               <ul class="drivers"><li><span>qb_rating_diff</span><span class="pos">+0.40 pts</span></li><li><span>home_qb_rating</span><span class="pos">+0.35 pts</span></li><li><span>adj_expl_diff</span><span class="pos">+0.31 pts</span></li><li><span>adj_off_epa_diff</span><span class="pos">+0.26 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_ATL_CAR" data-season="2026" data-week="18" data-home="CAR" data-away="ATL" data-home-full="Carolina Panthers" data-away-full="Atlanta Falcons" data-pre-home="27.5" data-pre-away="18.9" data-away-qb="nan" data-home-qb="nan" data-pred-margin="8.5300" data-pred-total="46.3700" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_ATL_CAR" data-season="2026" data-week="18" data-home="CAR" data-away="ATL" data-home-full="Carolina Panthers" data-away-full="Atlanta Falcons" data-pre-home="27.5" data-pre-away="18.9" data-away-qb="nan" data-home-qb="nan" data-pred-margin="8.5300" data-pred-total="46.3700" data-p-ot="0.0409" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -990,12 +1066,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">46.4</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>4.09%</strong> (1xBet 'X' BE 24.45)</div>
               <div class="ci">90% Margin CI: [-12.5, +31.6] · 90% Total CI: [26.1, 70.3]</div>
               <div class="ci">Injuries — ATL: None major | CAR: None major</div>
               <ul class="drivers"><li><span>elo_diff</span><span class="pos">+0.69 pts</span></li><li><span>qb_returning_diff</span><span class="pos">+0.65 pts</span></li><li><span>qb_rating_diff</span><span class="pos">+0.56 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.53 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_CHI_MIN" data-season="2026" data-week="18" data-home="MIN" data-away="CHI" data-home-full="Minnesota Vikings" data-away-full="Chicago Bears" data-pre-home="20.8" data-pre-away="21.3" data-away-qb="nan" data-home-qb="nan" data-pred-margin="-0.5600" data-pred-total="42.0600" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_CHI_MIN" data-season="2026" data-week="18" data-home="MIN" data-away="CHI" data-home-full="Minnesota Vikings" data-away-full="Chicago Bears" data-pre-home="20.8" data-pre-away="21.3" data-away-qb="nan" data-home-qb="nan" data-pred-margin="-0.5600" data-pred-total="42.0600" data-p-ot="0.0514" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1016,12 +1093,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">42.1</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>5.14%</strong> (1xBet 'X' BE 19.46)</div>
               <div class="ci">90% Margin CI: [-21.6, +22.5] · 90% Total CI: [21.8, 66.0]</div>
               <div class="ci">Injuries — CHI: None major | MIN: None major</div>
               <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.53 pts</span></li><li><span>adj_pts_total_est</span><span class="pos">+0.49 pts</span></li><li><span>pressure_matchup_home</span><span class="pos">+0.38 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_CLE_CIN" data-season="2026" data-week="18" data-home="CIN" data-away="CLE" data-home-full="Cincinnati Bengals" data-away-full="Cleveland Browns" data-pre-home="26.6" data-pre-away="19.5" data-away-qb="nan" data-home-qb="nan" data-pred-margin="7.1500" data-pred-total="46.1500" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_CLE_CIN" data-season="2026" data-week="18" data-home="CIN" data-away="CLE" data-home-full="Cincinnati Bengals" data-away-full="Cleveland Browns" data-pre-home="26.6" data-pre-away="19.5" data-away-qb="nan" data-home-qb="nan" data-pred-margin="7.1500" data-pred-total="46.1500" data-p-ot="0.0441" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1042,12 +1120,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">46.1</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>4.41%</strong> (1xBet 'X' BE 22.68)</div>
               <div class="ci">90% Margin CI: [-13.9, +30.2] · 90% Total CI: [25.9, 70.0]</div>
               <div class="ci">Injuries — CLE: None major | CIN: None major</div>
               <ul class="drivers"><li><span>qb_rating_diff</span><span class="pos">+0.78 pts</span></li><li><span>adj_off_epa_diff</span><span class="pos">+0.66 pts</span></li><li><span>away_qb_rating</span><span class="pos">+0.41 pts</span></li><li><span>elo_diff</span><span class="pos">+0.37 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_DAL_WAS" data-season="2026" data-week="18" data-home="WAS" data-away="DAL" data-home-full="Washington Commanders" data-away-full="Dallas Cowboys" data-pre-home="26.5" data-pre-away="26.4" data-away-qb="nan" data-home-qb="nan" data-pred-margin="0.0800" data-pred-total="52.8200" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_DAL_WAS" data-season="2026" data-week="18" data-home="WAS" data-away="DAL" data-home-full="Washington Commanders" data-away-full="Dallas Cowboys" data-pre-home="26.5" data-pre-away="26.4" data-away-qb="nan" data-home-qb="nan" data-pred-margin="0.0800" data-pred-total="52.8200" data-p-ot="0.1062" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1068,12 +1147,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">52.8</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>10.62%</strong> (1xBet 'X' BE 9.42)</div>
               <div class="ci">90% Margin CI: [-20.9, +23.1] · 90% Total CI: [32.6, 76.7]</div>
               <div class="ci">Injuries — DAL: None major | WAS: None major</div>
               <ul class="drivers"><li><span>adj_pts_total_est</span><span class="neg">-0.85 pts</span></li><li><span>adj_off_epa_diff</span><span class="neg">-0.43 pts</span></li><li><span>qb_rating_diff</span><span class="neg">-0.40 pts</span></li><li><span>adj_expl_diff</span><span class="pos">+0.38 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_DET_GB" data-season="2026" data-week="18" data-home="GB" data-away="DET" data-home-full="Green Bay Packers" data-away-full="Detroit Lions" data-pre-home="24.6" data-pre-away="25.3" data-away-qb="nan" data-home-qb="nan" data-pred-margin="-0.6900" data-pred-total="49.9500" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_DET_GB" data-season="2026" data-week="18" data-home="GB" data-away="DET" data-home-full="Green Bay Packers" data-away-full="Detroit Lions" data-pre-home="24.6" data-pre-away="25.3" data-away-qb="nan" data-home-qb="nan" data-pred-margin="-0.6900" data-pred-total="49.9500" data-p-ot="0.0853" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1094,12 +1174,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">50.0</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>8.53%</strong> (1xBet 'X' BE 11.72)</div>
               <div class="ci">90% Margin CI: [-21.7, +22.4] · 90% Total CI: [29.7, 73.8]</div>
               <div class="ci">Injuries — DET: None major | GB: None major</div>
               <ul class="drivers"><li><span>away_qb_rating</span><span class="neg">-0.51 pts</span></li><li><span>adj_pts_total_est</span><span class="neg">-0.46 pts</span></li><li><span>elo_diff</span><span class="neg">-0.38 pts</span></li><li><span>home_qb_rating</span><span class="pos">+0.35 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_JAX_IND" data-season="2026" data-week="18" data-home="IND" data-away="JAX" data-home-full="Indianapolis Colts" data-away-full="Jacksonville Jaguars" data-pre-home="16.8" data-pre-away="25.6" data-away-qb="nan" data-home-qb="nan" data-pred-margin="-8.7800" data-pred-total="42.3300" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_JAX_IND" data-season="2026" data-week="18" data-home="IND" data-away="JAX" data-home-full="Indianapolis Colts" data-away-full="Jacksonville Jaguars" data-pre-home="16.8" data-pre-away="25.6" data-away-qb="nan" data-home-qb="nan" data-pred-margin="-8.7800" data-pred-total="42.3300" data-p-ot="0.0307" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1120,12 +1201,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">42.3</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>3.07%</strong> (1xBet 'X' BE 32.57)</div>
               <div class="ci">90% Margin CI: [-29.8, +14.3] · 90% Total CI: [22.1, 66.2]</div>
               <div class="ci">Injuries — JAX: None major | IND: None major</div>
               <ul class="drivers"><li><span>elo_diff</span><span class="neg">-1.01 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-0.92 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.88 pts</span></li><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_LAC_DEN" data-season="2026" data-week="18" data-home="DEN" data-away="LAC" data-home-full="Denver Broncos" data-away-full="Los Angeles Chargers" data-pre-home="26.0" data-pre-away="16.1" data-away-qb="nan" data-home-qb="nan" data-pred-margin="9.9100" data-pred-total="42.0900" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_LAC_DEN" data-season="2026" data-week="18" data-home="DEN" data-away="LAC" data-home-full="Denver Broncos" data-away-full="Los Angeles Chargers" data-pre-home="26.0" data-pre-away="16.1" data-away-qb="nan" data-home-qb="nan" data-pred-margin="9.9100" data-pred-total="42.0900" data-p-ot="0.0280" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1146,12 +1228,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">42.1</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>2.80%</strong> (1xBet 'X' BE 35.71)</div>
               <div class="ci">90% Margin CI: [-11.1, +33.0] · 90% Total CI: [21.9, 66.0]</div>
               <div class="ci">Injuries — LAC: None major | DEN: None major</div>
               <ul class="drivers"><li><span>elo_diff</span><span class="pos">+0.79 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.59 pts</span></li><li><span>is_high_altitude</span><span class="pos">+0.57 pts</span></li><li><span>pressure_matchup_home</span><span class="pos">+0.55 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_LV_KC" data-season="2026" data-week="18" data-home="KC" data-away="LV" data-home-full="Kansas City Chiefs" data-away-full="Las Vegas Raiders" data-pre-home="27.6" data-pre-away="15.5" data-away-qb="nan" data-home-qb="nan" data-pred-margin="12.1600" data-pred-total="43.0800" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_LV_KC" data-season="2026" data-week="18" data-home="KC" data-away="LV" data-home-full="Kansas City Chiefs" data-away-full="Las Vegas Raiders" data-pre-home="27.6" data-pre-away="15.5" data-away-qb="nan" data-home-qb="nan" data-pred-margin="12.1600" data-pred-total="43.0800" data-p-ot="0.0259" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1172,12 +1255,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">43.1</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>2.59%</strong> (1xBet 'X' BE 38.61)</div>
               <div class="ci">90% Margin CI: [-8.8, +35.2] · 90% Total CI: [22.9, 67.0]</div>
               <div class="ci">Injuries — LV: None major | KC: None major</div>
               <ul class="drivers"><li><span>adj_pts_margin_est</span><span class="pos">+0.83 pts</span></li><li><span>elo_diff</span><span class="pos">+0.81 pts</span></li><li><span>coach_margin_diff</span><span class="pos">+0.73 pts</span></li><li><span>qb_returning_diff</span><span class="pos">+0.65 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_MIA_NE" data-season="2026" data-week="18" data-home="NE" data-away="MIA" data-home-full="New England Patriots" data-away-full="Miami Dolphins" data-pre-home="23.2" data-pre-away="16.8" data-away-qb="nan" data-home-qb="nan" data-pred-margin="6.3400" data-pred-total="40.0300" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_MIA_NE" data-season="2026" data-week="18" data-home="NE" data-away="MIA" data-home-full="New England Patriots" data-away-full="Miami Dolphins" data-pre-home="23.2" data-pre-away="16.8" data-away-qb="nan" data-home-qb="nan" data-pred-margin="6.3400" data-pred-total="40.0300" data-p-ot="0.0308" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1198,12 +1282,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">40.0</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>3.08%</strong> (1xBet 'X' BE 32.47)</div>
               <div class="ci">90% Margin CI: [-14.7, +29.4] · 90% Total CI: [19.8, 63.9]</div>
               <div class="ci">Injuries — MIA: None major | NE: None major</div>
               <ul class="drivers"><li><span>elo_diff</span><span class="pos">+0.83 pts</span></li><li><span>coach_margin_diff</span><span class="pos">+0.72 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.67 pts</span></li><li><span>adj_sr_diff</span><span class="pos">+0.54 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_NYJ_BUF" data-season="2026" data-week="18" data-home="BUF" data-away="NYJ" data-home-full="Buffalo Bills" data-away-full="New York Jets" data-pre-home="28.4" data-pre-away="20.0" data-away-qb="nan" data-home-qb="nan" data-pred-margin="8.4600" data-pred-total="48.4400" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_NYJ_BUF" data-season="2026" data-week="18" data-home="BUF" data-away="NYJ" data-home-full="Buffalo Bills" data-away-full="New York Jets" data-pre-home="28.4" data-pre-away="20.0" data-away-qb="nan" data-home-qb="nan" data-pred-margin="8.4600" data-pred-total="48.4400" data-p-ot="0.0473" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1224,12 +1309,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">48.4</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>4.73%</strong> (1xBet 'X' BE 21.14)</div>
               <div class="ci">90% Margin CI: [-12.5, +31.5] · 90% Total CI: [28.2, 72.3]</div>
               <div class="ci">Injuries — NYJ: None major | BUF: None major</div>
               <ul class="drivers"><li><span>elo_diff</span><span class="pos">+0.99 pts</span></li><li><span>coach_margin_diff</span><span class="pos">+0.80 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.71 pts</span></li><li><span>qb_returning_diff</span><span class="pos">+0.65 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_PHI_NYG" data-season="2026" data-week="18" data-home="NYG" data-away="PHI" data-home-full="New York Giants" data-away-full="Philadelphia Eagles" data-pre-home="24.5" data-pre-away="17.7" data-away-qb="nan" data-home-qb="nan" data-pred-margin="6.7500" data-pred-total="42.2400" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_PHI_NYG" data-season="2026" data-week="18" data-home="NYG" data-away="PHI" data-home-full="New York Giants" data-away-full="Philadelphia Eagles" data-pre-home="24.5" data-pre-away="17.7" data-away-qb="nan" data-home-qb="nan" data-pred-margin="6.7500" data-pred-total="42.2400" data-p-ot="0.0348" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1250,12 +1336,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">42.2</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>3.48%</strong> (1xBet 'X' BE 28.74)</div>
               <div class="ci">90% Margin CI: [-14.2, +29.8] · 90% Total CI: [22.0, 66.1]</div>
               <div class="ci">Injuries — PHI: None major | NYG: None major</div>
               <ul class="drivers"><li><span>elo_diff</span><span class="pos">+0.50 pts</span></li><li><span>away_qb_rating</span><span class="pos">+0.44 pts</span></li><li><span>adj_off_epa_diff</span><span class="pos">+0.40 pts</span></li><li><span>qb_delta_diff</span><span class="pos">+0.35 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_PIT_BAL" data-season="2026" data-week="18" data-home="BAL" data-away="PIT" data-home-full="Baltimore Ravens" data-away-full="Pittsburgh Steelers" data-pre-home="20.4" data-pre-away="17.1" data-away-qb="nan" data-home-qb="nan" data-pred-margin="3.2700" data-pred-total="37.5300" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_PIT_BAL" data-season="2026" data-week="18" data-home="BAL" data-away="PIT" data-home-full="Baltimore Ravens" data-away-full="Pittsburgh Steelers" data-pre-home="20.4" data-pre-away="17.1" data-away-qb="nan" data-home-qb="nan" data-pred-margin="3.2700" data-pred-total="37.5300" data-p-ot="0.0318" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1276,12 +1363,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">37.5</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>3.18%</strong> (1xBet 'X' BE 31.45)</div>
               <div class="ci">90% Margin CI: [-17.7, +26.3] · 90% Total CI: [17.3, 61.4]</div>
               <div class="ci">Injuries — PIT: None major | BAL: None major</div>
               <ul class="drivers"><li><span>away_qb_rating</span><span class="pos">+0.73 pts</span></li><li><span>qb_delta_diff</span><span class="pos">+0.60 pts</span></li><li><span>rz_td_diff</span><span class="neg">-0.46 pts</span></li><li><span>qb_rating_diff</span><span class="pos">+0.43 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_SEA_LA" data-season="2026" data-week="18" data-home="LAR" data-away="SEA" data-home-full="Los Angeles Rams" data-away-full="Seattle Seahawks" data-pre-home="21.8" data-pre-away="21.5" data-away-qb="nan" data-home-qb="nan" data-pred-margin="0.3300" data-pred-total="43.2900" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_SEA_LA" data-season="2026" data-week="18" data-home="LAR" data-away="SEA" data-home-full="Los Angeles Rams" data-away-full="Seattle Seahawks" data-pre-home="21.8" data-pre-away="21.5" data-away-qb="nan" data-home-qb="nan" data-pred-margin="0.3300" data-pred-total="43.2900" data-p-ot="0.0566" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1302,12 +1390,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">43.3</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>5.66%</strong> (1xBet 'X' BE 17.67)</div>
               <div class="ci">90% Margin CI: [-20.7, +23.4] · 90% Total CI: [23.1, 67.2]</div>
               <div class="ci">Injuries — SEA: None major | LAR: None major</div>
               <ul class="drivers"><li><span>adj_pts_total_est</span><span class="pos">+0.49 pts</span></li><li><span>elo_diff</span><span class="neg">-0.34 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-0.32 pts</span></li><li><span>is_dome</span><span class="neg">-0.31 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_SF_ARI" data-season="2026" data-week="18" data-home="ARI" data-away="SF" data-home-full="Arizona Cardinals" data-away-full="San Francisco 49ers" data-pre-home="15.5" data-pre-away="30.0" data-away-qb="nan" data-home-qb="nan" data-pred-margin="-14.4700" data-pred-total="45.5100" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_SF_ARI" data-season="2026" data-week="18" data-home="ARI" data-away="SF" data-home-full="Arizona Cardinals" data-away-full="San Francisco 49ers" data-pre-home="15.5" data-pre-away="30.0" data-away-qb="nan" data-home-qb="nan" data-pred-margin="-14.4700" data-pred-total="45.5100" data-p-ot="0.0262" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1328,12 +1417,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">45.5</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>2.62%</strong> (1xBet 'X' BE 38.17)</div>
               <div class="ci">90% Margin CI: [-35.5, +8.6] · 90% Total CI: [25.3, 69.4]</div>
               <div class="ci">Injuries — SF: None major | ARI: None major</div>
               <ul class="drivers"><li><span>elo_diff</span><span class="neg">-1.39 pts</span></li><li><span>adj_pts_margin_est</span><span class="neg">-1.26 pts</span></li><li><span>qb_rating_diff</span><span class="neg">-1.20 pts</span></li><li><span>coach_margin_diff</span><span class="neg">-1.12 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_TB_NO" data-season="2026" data-week="18" data-home="NO" data-away="TB" data-home-full="New Orleans Saints" data-away-full="Tampa Bay Buccaneers" data-pre-home="20.6" data-pre-away="22.7" data-away-qb="nan" data-home-qb="nan" data-pred-margin="-2.1900" data-pred-total="43.3000" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_TB_NO" data-season="2026" data-week="18" data-home="NO" data-away="TB" data-home-full="New Orleans Saints" data-away-full="Tampa Bay Buccaneers" data-pre-home="20.6" data-pre-away="22.7" data-away-qb="nan" data-home-qb="nan" data-pred-margin="-2.1900" data-pred-total="43.3000" data-p-ot="0.0503" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1354,12 +1444,13 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">43.3</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>5.03%</strong> (1xBet 'X' BE 19.88)</div>
               <div class="ci">90% Margin CI: [-23.2, +20.9] · 90% Total CI: [23.1, 67.2]</div>
               <div class="ci">Injuries — TB: None major | NO: None major</div>
               <ul class="drivers"><li><span>qb_returning_diff</span><span class="neg">-0.66 pts</span></li><li><span>is_dome</span><span class="neg">-0.31 pts</span></li><li><span>home_qb_rating</span><span class="neg">-0.29 pts</span></li><li><span>adj_expl_diff</span><span class="neg">-0.27 pts</span></li></ul>
             </article>
             
-            <article class="card" data-game-id="2026_18_TEN_HOU" data-season="2026" data-week="18" data-home="HOU" data-away="TEN" data-home-full="Houston Texans" data-away-full="Tennessee Titans" data-pre-home="25.7" data-pre-away="17.5" data-away-qb="nan" data-home-qb="nan" data-pred-margin="8.2600" data-pred-total="43.2000" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
+            <article class="card" data-game-id="2026_18_TEN_HOU" data-season="2026" data-week="18" data-home="HOU" data-away="TEN" data-home-full="Houston Texans" data-away-full="Tennessee Titans" data-pre-home="25.7" data-pre-away="17.5" data-away-qb="nan" data-home-qb="nan" data-pred-margin="8.2600" data-pred-total="43.2000" data-p-ot="0.0337" data-market-spread="" data-market-total="" data-ist-date="2027-01-10" data-final="0">
               <div class="card-top">
                 <span class="meta">Season 2026 · Week 18 · <strong>Sun 10 Jan · 11:30 PM IST</strong></span>
                 <span class="badge neutral" data-role="badge">Odds Pending</span>
@@ -1380,6 +1471,7 @@
                 <div><span data-role="lbl-total">Model Total</span><strong data-role="val-total">43.2</strong></div>
                 <div><span>Market Total</span><strong data-role="val-mkt-total">N/A</strong></div>
               </div>
+              <div class="ci" data-role="ot-line">OT Risk: <strong>3.37%</strong> (1xBet 'X' BE 29.67)</div>
               <div class="ci">90% Margin CI: [-12.7, +31.3] · 90% Total CI: [23.0, 67.1]</div>
               <div class="ci">Injuries — TEN: None major | HOU: None major</div>
               <ul class="drivers"><li><span>coach_margin_diff</span><span class="pos">+0.81 pts</span></li><li><span>adj_pts_margin_est</span><span class="pos">+0.75 pts</span></li><li><span>elo_diff</span><span class="pos">+0.69 pts</span></li><li><span>adj_net_epa_diff</span><span class="pos">+0.39 pts</span></li></ul>
@@ -1425,6 +1517,70 @@
       if (val === null || val === undefined || Number.isNaN(val)) return 'N/A';
       if (Math.abs(val) < 0.05) return `${home} PK`;
       return val > 0 ? `${home} -${val.toFixed(1)}` : `${home} +${Math.abs(val).toFixed(1)}`;
+    }
+    function estimateNflPregameOtProb(preMargin, preTotal) {
+      const z = -2.6717 - 0.0677 * Math.abs(preMargin) + 0.0699 * Math.max(-15, Math.min(15, preTotal - 45.0));
+      const p = 1.0 / (1.0 + Math.exp(-Math.max(-20, Math.min(20, z))));
+      return Math.max(0.008, Math.min(0.18, p));
+    }
+    function estimateNflLiveOtProb(preMargin, preTotal, hScore, aScore, fRem, period, possEP) {
+      const diff = hScore - aScore;
+      if (Number(period) >= 5) return 1.0;
+      const f = Math.max(0.0, Math.min(1.0, fRem));
+      if (f <= 0.0) return Math.abs(diff) < 1e-6 ? 1.0 : 0.0;
+      if (f >= 0.999 && hScore === 0 && aScore === 0) return estimateNflPregameOtProb(preMargin, preTotal);
+      const pPre = estimateNflPregameOtProb(preMargin, preTotal);
+      const remMean = diff + preMargin * f + possEP * (0.65 + 0.35 * (1.0 - f));
+      const remSig = Math.max(1.0, 13.5 * Math.sqrt(f));
+      const bandProb = normCdf((0.5 - remMean) / remSig) - normCdf((-0.5 - remMean) / remSig);
+      let pDyn = Math.min(0.65, 1.44 * bandProb);
+      const absD = Math.abs(diff);
+      if (f <= 0.30 && (absD === 0 || absD === 3 || absD === 6 || absD === 7 || absD === 8)) {
+        const lateWt = (0.30 - f) / 0.30;
+        if (absD === 0) pDyn = Math.max(pDyn, 0.16 + 0.28 * lateWt);
+        else if (absD === 3) pDyn = Math.max(pDyn, 0.10 + 0.14 * lateWt);
+        else if (absD === 7 || absD === 8) pDyn = Math.max(pDyn, 0.06 + 0.10 * lateWt);
+      }
+      const wDyn = 1.0 - Math.pow(f, 0.75) * 0.45;
+      return Math.max(0.001, Math.min(0.75, (1.0 - wDyn) * pPre + wDyn * pDyn));
+    }
+    let CURRENT_OT_ROWS = [];
+    function loadOtGame(gameId, userClicked) {
+      const row = CURRENT_OT_ROWS.find(r => r.gameId === gameId) || CURRENT_OT_ROWS[0];
+      if (!row) return;
+      const lbl = document.getElementById('ot-selected-label');
+      if (userClicked) lbl.dataset.userLocked = '1';
+      lbl.innerHTML = `<strong>Bookset Advisor: ${escHtml(row.matchup)}</strong> (${escHtml(row.clock)} · Live P(OT) ${(row.pOt*100).toFixed(2)}%)`;
+      document.getElementById('ot-in-pot').value = (row.pOt * 100.0).toFixed(2);
+      computeNflOtBooksetPlan();
+    }
+    function computeNflOtBooksetPlan() {
+      const pot = Math.max(0.001, Math.min(0.999, (Number(document.getElementById('ot-in-pot').value) || 5.7) / 100.0));
+      const pos = document.getElementById('ot-in-pos').value || 'under';
+      const stk = Math.max(0, Number(document.getElementById('ot-in-stake').value) || 0);
+      const ent = Math.max(1.01, Number(document.getElementById('ot-in-entry').value) || 1.91);
+      const hedge = Number(document.getElementById('ot-in-hedge').value) || 0;
+      const xOdds = Number(document.getElementById('ot-in-xodds').value) || 0;
+      const xBe = (1.0 / pot).toFixed(2);
+      const xEv = xOdds > 1.0 ? ((pot * xOdds - 1.0) * 100.0).toFixed(2) : null;
+      const outEl = document.getElementById('ot-plan-out');
+      if (stk > 0 && hedge > 1.01) {
+        const gross = stk * ent;
+        const hStake = gross / hedge;
+        const gPnl = gross - stk - hStake;
+        if (gPnl > 0.01) {
+          outEl.innerHTML = `<span class="badge good">BOOKSET_LOCK</span> <strong>Lock Guaranteed +${gPnl.toFixed(2)}</strong><div class="sub" style="margin-top:4px;">Hedge opposite stake: <strong>${hStake.toFixed(2)}</strong> @ ${hedge.toFixed(2)} · 1xBet 'X' BE: ${xBe}${xEv !== null ? ` · X EV: ${Number(xEv)>=0?'+':''}${xEv}%` : ''}</div>`;
+          return;
+        }
+      }
+      const otVuln = (pos === 'under' || pos === 'reg_home' || pos === 'reg_away' || pos === 'spread');
+      if (stk > 0 && otVuln && pot >= 0.095 && xOdds > 1.05) {
+        const xStake = stk / (xOdds - 1.0);
+        const regNet = stk * (ent - 1.0) - xStake;
+        outEl.innerHTML = `<span class="badge live">INSURE_X</span> <strong>Protect Against OT (+7.17 Avg OT Pts)</strong><div class="sub" style="margin-top:4px;">Stake <strong>${xStake.toFixed(2)}</strong> on 1xBet 'X' @ ${xOdds.toFixed(2)} → 0.00 net loss if OT hits; Reg win net: ${regNet>=0?'+':''}${regNet.toFixed(2)} · X BE: ${xBe}</div>`;
+        return;
+      }
+      outEl.innerHTML = `<span class="badge neutral">HOLD</span> <strong>P(OT) ${(pot*100).toFixed(2)}% · 1xBet 'X' BE ${xBe}</strong><div class="sub" style="margin-top:4px;">${xEv !== null ? `X EV @ ${xOdds.toFixed(2)}: <strong class="${Number(xEv)>=0?'pos':'neg'}">${Number(xEv)>=0?'+':''}${xEv}%</strong> · ` : ''}Trigger BOOKSET_LOCK if live hedge locks profit, or INSURE_X if P(OT) ≥ 9.5% on Unders / Reg-Only bets.</div>`;
     }
     function setActive(btn) {
       document.querySelectorAll('.filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
@@ -1487,11 +1643,23 @@
 
       let liveCount = 0;
       let finalCount = 0;
+      const otRows = [];
       for (const card of cards) {
         const keyW = `${card.dataset.week}|${card.dataset.away}|${card.dataset.home}`;
         const keyN = `${card.dataset.away}|${card.dataset.home}`;
         const item = byMatch.get(keyW) || byMatch.get(keyN);
-        if (!item) continue;
+        const preMargin = Number(card.dataset.predMargin || 0);
+        const preTotal = Number(card.dataset.predTotal || 44);
+        const prePOt = Number(card.dataset.pOt || estimateNflPregameOtProb(preMargin, preTotal));
+        if (!item) {
+          if (card.dataset.final !== '1') {
+            otRows.push({
+              gameId: card.dataset.gameId, matchup: `${card.dataset.away} @ ${card.dataset.home}`,
+              clock: `W${card.dataset.week} Pre`, score: '—', pOt: prePOt, isLive: false, fRem: 1.0,
+            });
+          }
+          continue;
+        }
 
         const st = (item.ev.status && item.ev.status.type && item.ev.status.type.state) || 'pre';
         const detail = (item.ev.status && item.ev.status.type && item.ev.status.type.shortDetail) || '';
@@ -1499,8 +1667,6 @@
         const clockSec = item.ev.status ? item.ev.status.clock : 900;
         const hScore = Number(item.home.score || 0);
         const aScore = Number(item.away.score || 0);
-        const preMargin = Number(card.dataset.predMargin || 0);
-        const preTotal = Number(card.dataset.predTotal || 44);
         const sigma = 13.5;
 
         // Pick up freshly posted ESPN odds if card lacked market lines
@@ -1576,6 +1742,14 @@
           barA.textContent = `${card.dataset.awayFull} ${aw.toFixed(1)}%`;
           barH.style.width = `${hw.toFixed(1)}%`;
           barH.textContent = `${card.dataset.homeFull} ${hw.toFixed(1)}%`;
+
+          const livePOt = estimateNflLiveOtProb(preMargin, preTotal, hScore, aScore, f, period, possEP);
+          const otEl = card.querySelector('[data-role="ot-line"]');
+          if (otEl) otEl.innerHTML = `Live OT Risk: <strong>${(livePOt*100).toFixed(2)}%</strong> (1xBet 'X' BE ${(1.0/Math.max(0.001,livePOt)).toFixed(2)})`;
+          otRows.push({
+            gameId: card.dataset.gameId, matchup: `${card.dataset.away} @ ${card.dataset.home}`,
+            clock: `LIVE ${detail}`, score: `${aScore}–${hScore}`, pOt: livePOt, isLive: true, fRem: f,
+          });
         } else if (st === 'post') {
           finalCount += 1;
           card.dataset.live = '0';
@@ -1602,7 +1776,28 @@
           barA.textContent = `${card.dataset.awayFull} ${aw.toFixed(0)}%`;
           barH.style.width = `${hw.toFixed(1)}%`;
           barH.textContent = `${card.dataset.homeFull} ${hw.toFixed(0)}%`;
+        } else {
+          otRows.push({
+            gameId: card.dataset.gameId, matchup: `${card.dataset.away} @ ${card.dataset.home}`,
+            clock: `W${card.dataset.week} Pre`, score: '—', pOt: prePOt, isLive: false, fRem: 1.0,
+          });
         }
+      }
+
+      otRows.sort((a, b) => (Number(b.isLive) - Number(a.isLive)) || (b.pOt - a.pOt));
+      CURRENT_OT_ROWS = otRows;
+      const otTbody = document.getElementById('ot-radar-tbody');
+      if (otTbody) {
+        otTbody.innerHTML = otRows.slice(0, 8).map(r => {
+          const be = (1.0 / Math.max(0.001, r.pOt)).toFixed(2);
+          const isAlert = r.isLive && r.fRem <= 0.35 && r.pOt >= 0.12;
+          const badgeCls = isAlert ? 'live' : (r.pOt >= 0.065 ? 'bad' : 'neutral');
+          const alertTxt = isAlert ? 'BOOKSET ALERT' : (r.pOt >= 0.065 ? 'WATCH OT' : 'NORMAL');
+          return `<tr><td><strong>${escHtml(r.matchup)}</strong></td><td>${escHtml(r.clock)}</td><td>${escHtml(r.score)}</td><td><strong>${(r.pOt*100).toFixed(2)}%</strong></td><td>${be}</td><td><span class="badge ${badgeCls}">${alertTxt}</span></td><td><button class="filter-btn" style="padding:3px 9px;font-size:0.72rem;" onclick="loadOtGame('${escHtml(r.gameId)}', true)">Bookset</button></td></tr>`;
+        }).join('') || '<tr><td colspan="7" class="sub">All games on slate completed.</td></tr>';
+      }
+      if (otRows.length && !document.getElementById('ot-selected-label').dataset.userLocked) {
+        loadOtGame(otRows[0].gameId);
       }
 
       const liveBtn = document.getElementById('btn-live-only');
