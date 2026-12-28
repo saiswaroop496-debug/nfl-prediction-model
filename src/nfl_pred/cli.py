@@ -245,7 +245,11 @@ def cmd_predict(args: argparse.Namespace, backtest_summary: dict | None = None) 
         if not upcoming.empty:
             next_season = int(upcoming["season"].iloc[0])
             next_week = int(upcoming[upcoming["season"] == next_season]["week"].min())
-            target_mask = (feat_df["season"] == next_season) & (feat_df["week"] == next_week)
+            # Include all remaining upcoming games in the season (W16/W17/W18 — including matches after Dec 29)
+            # plus completed games from the active week so FINAL badges render accurately.
+            target_mask = (feat_df["season"] == next_season) & (
+                (~feat_df["is_completed"]) | (feat_df["week"] == next_week)
+            )
         else:
             latest_season = int(feat_df["season"].max())
             latest_week = int(feat_df[feat_df["season"] == latest_season]["week"].max())
