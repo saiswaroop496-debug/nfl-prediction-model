@@ -12,7 +12,7 @@
   "models": {
     "ensemble_pure_football": {
       "log_loss": 0.62289,
-      "brier": 0.21671,
+      "brier": 0.2167,
       "accuracy": 0.6519,
       "ece": 0.0253,
       "margin_mae": 9.943,
@@ -37,7 +37,7 @@
       "margin_mae": 9.949
     },
     "lgb_only": {
-      "log_loss": 0.62516,
+      "log_loss": 0.62515,
       "brier": 0.21777,
       "accuracy": 0.6494,
       "margin_mae": 10.0
@@ -67,7 +67,7 @@
     "log_loss": {
       "mean_diff": -0.01114,
       "ci95_low": -0.01872,
-      "ci95_high": -0.00357,
+      "ci95_high": -0.00358,
       "p_value_better": 0.0
     },
     "brier": {
@@ -157,7 +157,7 @@
     {
       "bin": "62\u201375%",
       "count": 391,
-      "pred_prob": 0.6838,
+      "pred_prob": 0.6839,
       "actual_win_rate": 0.6982
     },
     {
@@ -262,7 +262,7 @@
       "margin_abs_err": {
         "mean_diff": 0.01935,
         "ci95_low": -0.01367,
-        "ci95_high": 0.05208,
+        "ci95_high": 0.05207,
         "p_value_better": 0.88
       },
       "total_abs_err": {
