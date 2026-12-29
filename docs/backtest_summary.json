@@ -118,7 +118,7 @@
       "n_games": 1926,
       "n_weeks": 147,
       "mean_diff": 0.00674,
-      "ci95_low": 0.00367,
+      "ci95_low": 0.00368,
       "ci95_high": 0.00969,
       "p_value_better": 1.0
     }
@@ -157,7 +157,7 @@
     {
       "bin": "62\u201375%",
       "count": 391,
-      "pred_prob": 0.6838,
+      "pred_prob": 0.6839,
       "actual_win_rate": 0.6982
     },
     {
