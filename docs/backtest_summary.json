@@ -73,7 +73,7 @@
     "brier": {
       "mean_diff": -0.00504,
       "ci95_low": -0.00843,
-      "ci95_high": -0.00156,
+      "ci95_high": -0.00155,
       "p_value_better": 0.001
     },
     "margin_crps": {
@@ -157,7 +157,7 @@
     {
       "bin": "62\u201375%",
       "count": 391,
-      "pred_prob": 0.6839,
+      "pred_prob": 0.6838,
       "actual_win_rate": 0.6982
     },
     {
