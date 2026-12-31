@@ -14,7 +14,7 @@
       "log_loss": 0.62269,
       "brier": 0.21662,
       "accuracy": 0.6521,
-      "ece": 0.025,
+      "ece": 0.0254,
       "margin_mae": 9.939,
       "margin_rmse": 12.855,
       "margin_crps": 7.19,
@@ -71,7 +71,7 @@
       "p_value_better": 0.001
     },
     "brier": {
-      "mean_diff": -0.00504,
+      "mean_diff": -0.00505,
       "ci95_low": -0.00843,
       "ci95_high": -0.00156,
       "p_value_better": 0.001
@@ -118,7 +118,7 @@
       "n_games": 1926,
       "n_weeks": 147,
       "mean_diff": 0.00674,
-      "ci95_low": 0.00368,
+      "ci95_low": 0.00367,
       "ci95_high": 0.00969,
       "p_value_better": 1.0
     }
@@ -150,15 +150,15 @@
     },
     {
       "bin": "50\u201362%",
-      "count": 518,
-      "pred_prob": 0.5618,
-      "actual_win_rate": 0.5367
+      "count": 517,
+      "pred_prob": 0.5617,
+      "actual_win_rate": 0.5358
     },
     {
       "bin": "62\u201375%",
-      "count": 390,
-      "pred_prob": 0.684,
-      "actual_win_rate": 0.6974
+      "count": 391,
+      "pred_prob": 0.6838,
+      "actual_win_rate": 0.6982
     },
     {
       "bin": "75\u201387%",
