@@ -11,18 +11,18 @@
   "n_games": 1934,
   "models": {
     "ensemble_pure_football": {
-      "log_loss": 0.62256,
-      "brier": 0.21656,
-      "accuracy": 0.6523,
-      "ece": 0.0256,
+      "log_loss": 0.6226,
+      "brier": 0.21659,
+      "accuracy": 0.6513,
+      "ece": 0.0241,
       "margin_mae": 9.935,
-      "margin_rmse": 12.852,
-      "margin_crps": 7.189,
-      "total_mae": 10.537,
-      "total_rmse": 13.324,
+      "margin_rmse": 12.851,
+      "margin_crps": 7.188,
+      "total_mae": 10.538,
+      "total_rmse": 13.325,
       "total_crps": 7.497,
-      "margin_90ci_coverage": 0.9012,
-      "total_90ci_coverage": 0.9137
+      "margin_90ci_coverage": 0.9018,
+      "total_90ci_coverage": 0.9152
     },
     "ridge_only": {
       "log_loss": 0.62381,
@@ -31,16 +31,16 @@
       "margin_mae": 9.931
     },
     "huber_only": {
-      "log_loss": 0.62313,
+      "log_loss": 0.62312,
       "brier": 0.21691,
       "accuracy": 0.6497,
       "margin_mae": 9.941
     },
     "lgb_only": {
-      "log_loss": 0.62481,
-      "brier": 0.21763,
-      "accuracy": 0.6492,
-      "margin_mae": 9.997
+      "log_loss": 0.62465,
+      "brier": 0.21755,
+      "accuracy": 0.645,
+      "margin_mae": 9.994
     },
     "elo_baseline": {
       "log_loss": 0.63367,
@@ -65,27 +65,27 @@
   },
   "bootstrap_vs_elo": {
     "log_loss": {
-      "mean_diff": -0.01111,
-      "ci95_low": -0.0184,
-      "ci95_high": -0.00324,
-      "p_value_better": 0.002
+      "mean_diff": -0.01107,
+      "ci95_low": -0.01838,
+      "ci95_high": -0.00313,
+      "p_value_better": 0.003
     },
     "brier": {
-      "mean_diff": -0.00502,
-      "ci95_low": -0.00822,
-      "ci95_high": -0.00157,
-      "p_value_better": 0.002
+      "mean_diff": -0.005,
+      "ci95_low": -0.00816,
+      "ci95_high": -0.00156,
+      "p_value_better": 0.003
     },
     "margin_crps": {
-      "mean_diff": -0.09273,
-      "ci95_low": -0.15275,
-      "ci95_high": -0.03088,
+      "mean_diff": -0.09285,
+      "ci95_low": -0.15267,
+      "ci95_high": -0.02994,
       "p_value_better": 0.0
     },
     "margin_abs_err": {
-      "mean_diff": -0.15084,
-      "ci95_low": -0.24789,
-      "ci95_high": -0.05038,
+      "mean_diff": -0.15066,
+      "ci95_low": -0.24788,
+      "ci95_high": -0.05001,
       "p_value_better": 0.002
     }
   },
@@ -93,141 +93,141 @@
     "margin_mae": {
       "n_games": 1934,
       "n_weeks": 148,
-      "mean_diff": 0.23797,
-      "ci95_low": 0.1295,
-      "ci95_high": 0.35015,
+      "mean_diff": 0.23814,
+      "ci95_low": 0.13093,
+      "ci95_high": 0.34961,
       "p_value_better": 1.0
     },
     "margin_crps": {
       "n_games": 1934,
       "n_weeks": 148,
-      "mean_diff": 0.16756,
-      "ci95_low": 0.09433,
-      "ci95_high": 0.23706,
+      "mean_diff": 0.16744,
+      "ci95_low": 0.0944,
+      "ci95_high": 0.23658,
       "p_value_better": 1.0
     },
     "log_loss": {
       "n_games": 1927,
       "n_weeks": 148,
-      "mean_diff": 0.01579,
-      "ci95_low": 0.00873,
-      "ci95_high": 0.02254,
+      "mean_diff": 0.01583,
+      "ci95_low": 0.00885,
+      "ci95_high": 0.02256,
       "p_value_better": 1.0
     },
     "brier": {
       "n_games": 1927,
       "n_weeks": 148,
-      "mean_diff": 0.00677,
-      "ci95_low": 0.0037,
-      "ci95_high": 0.00976,
+      "mean_diff": 0.0068,
+      "ci95_low": 0.00375,
+      "ci95_high": 0.00975,
       "p_value_better": 1.0
     }
   },
   "calibration_bins": [
     {
       "bin": "0\u201312%",
-      "count": 7,
-      "pred_prob": 0.1031,
-      "actual_win_rate": 0.1429
+      "count": 6,
+      "pred_prob": 0.1005,
+      "actual_win_rate": 0.1667
     },
     {
       "bin": "12\u201325%",
-      "count": 105,
-      "pred_prob": 0.2019,
-      "actual_win_rate": 0.2762
+      "count": 102,
+      "pred_prob": 0.1995,
+      "actual_win_rate": 0.2745
     },
     {
       "bin": "25\u201337%",
-      "count": 258,
-      "pred_prob": 0.3209,
-      "actual_win_rate": 0.3101
+      "count": 263,
+      "pred_prob": 0.3201,
+      "actual_win_rate": 0.308
     },
     {
       "bin": "37\u201350%",
-      "count": 395,
-      "pred_prob": 0.44,
-      "actual_win_rate": 0.4076
+      "count": 398,
+      "pred_prob": 0.4408,
+      "actual_win_rate": 0.4121
     },
     {
       "bin": "50\u201362%",
-      "count": 517,
-      "pred_prob": 0.5616,
-      "actual_win_rate": 0.5358
+      "count": 514,
+      "pred_prob": 0.5623,
+      "actual_win_rate": 0.537
     },
     {
       "bin": "62\u201375%",
-      "count": 392,
-      "pred_prob": 0.6839,
-      "actual_win_rate": 0.699
+      "count": 391,
+      "pred_prob": 0.6841,
+      "actual_win_rate": 0.6957
     },
     {
       "bin": "75\u201387%",
-      "count": 228,
-      "pred_prob": 0.8037,
-      "actual_win_rate": 0.8289
+      "count": 229,
+      "pred_prob": 0.8041,
+      "actual_win_rate": 0.8297
     },
     {
       "bin": "87\u2013100%",
-      "count": 25,
-      "pred_prob": 0.8989,
-      "actual_win_rate": 0.92
+      "count": 24,
+      "pred_prob": 0.8997,
+      "actual_win_rate": 0.9167
     }
   ],
   "ats_diagnostics": {
     "all_games": {
       "bets": 1934,
-      "wins": 950,
-      "losses": 942,
+      "wins": 947,
+      "losses": 945,
       "pushes": 42,
-      "win_rate": 0.5021,
-      "roi_pct": -4.14
+      "win_rate": 0.5005,
+      "roi_pct": -4.44
     },
     "edge_ge_1_5": {
-      "bets": 1017,
-      "wins": 507,
-      "losses": 494,
+      "bets": 1016,
+      "wins": 501,
+      "losses": 499,
       "pushes": 16,
-      "win_rate": 0.5065,
-      "roi_pct": -3.31
+      "win_rate": 0.501,
+      "roi_pct": -4.35
     },
     "edge_ge_2_5": {
-      "bets": 594,
+      "bets": 593,
       "wins": 307,
-      "losses": 280,
+      "losses": 279,
       "pushes": 7,
-      "win_rate": 0.523,
-      "roi_pct": -0.15
+      "win_rate": 0.5239,
+      "roi_pct": 0.02
     },
     "edge_ge_3_5": {
-      "bets": 284,
-      "wins": 137,
-      "losses": 143,
+      "bets": 288,
+      "wins": 140,
+      "losses": 144,
       "pushes": 4,
-      "win_rate": 0.4893,
-      "roi_pct": -6.59
+      "win_rate": 0.493,
+      "roi_pct": -5.89
     }
   },
   "portfolio_simulation": {
-    "bets": 1277,
-    "wins": 620,
-    "losses": 633,
+    "bets": 1283,
+    "wins": 618,
+    "losses": 641,
     "pushes": 24,
-    "win_rate": 0.4948,
+    "win_rate": 0.4909,
     "initial_bankroll": 10000.0,
-    "final_bankroll": 5511.28,
-    "net_profit_usd": -4488.72,
-    "yield_roi_pct": -4.72,
-    "max_drawdown_pct": 49.52,
-    "annualized_sharpe": -0.48
+    "final_bankroll": 5251.0,
+    "net_profit_usd": -4749.0,
+    "yield_roi_pct": -5.07,
+    "max_drawdown_pct": 51.74,
+    "annualized_sharpe": -0.53
   },
   "sgp_copula_verification": {
     "n_games": 1934,
     "actual_hit_rate": 0.257,
-    "copula_mean_prob": 0.2585,
-    "copula_log_loss": 0.54654,
+    "copula_mean_prob": 0.2586,
+    "copula_log_loss": 0.54651,
     "copula_brier": 0.18211,
-    "naive_indep_log_loss": 0.54796,
-    "naive_indep_brier": 0.18267
+    "naive_indep_log_loss": 0.54788,
+    "naive_indep_brier": 0.18265
   },
   "beats_elo_log_loss": true,
   "beats_elo_brier": true,
@@ -244,31 +244,31 @@
       2026
     ],
     "n_games": 1665,
-    "hybrid_log_loss": 0.60984,
+    "hybrid_log_loss": 0.60979,
     "market_log_loss": 0.60949,
-    "hybrid_margin_mae": 9.702,
+    "hybrid_margin_mae": 9.699,
     "market_margin_mae": 9.682,
     "hybrid_total_mae": 10.361,
     "market_total_mae": 10.33,
-    "hybrid_margin_crps": 7.026,
+    "hybrid_margin_crps": 7.025,
     "market_margin_crps": 7.018,
     "bootstrap_vs_market": {
       "log_loss": {
-        "mean_diff": 0.00035,
-        "ci95_low": -0.00279,
-        "ci95_high": 0.00358,
-        "p_value_better": 0.58
+        "mean_diff": 0.00029,
+        "ci95_low": -0.00282,
+        "ci95_high": 0.00347,
+        "p_value_better": 0.57
       },
       "margin_abs_err": {
-        "mean_diff": 0.01964,
-        "ci95_low": -0.0103,
-        "ci95_high": 0.05143,
-        "p_value_better": 0.89
+        "mean_diff": 0.01682,
+        "ci95_low": -0.01258,
+        "ci95_high": 0.04849,
+        "p_value_better": 0.854
       },
       "total_abs_err": {
-        "mean_diff": 0.03163,
-        "ci95_low": -0.00544,
-        "ci95_high": 0.06894,
+        "mean_diff": 0.03167,
+        "ci95_low": -0.00533,
+        "ci95_high": 0.06908,
         "p_value_better": 0.955
       }
     }
